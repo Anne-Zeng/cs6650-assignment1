@@ -1,0 +1,86 @@
+name: skitrak-a3
+x-environment: &environment
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: skitrak
+  RABBITMQ_PASSWORD: ${A3_RABBIT_PASSWORD:?Use local-a3-up.sh or set A3_RABBIT_PASSWORD}
+  CONSUMER_URL: http://consumer:8081
+  LIFT_VERTICAL_FILE: /config/lift_vertical.json
+  ALLOW_DEMO_LIFTS: "false"
+  SEASON_ID: ${SEASON_ID:-2026}
+  TOP_N: "20"
+  BACKPRESSURE_HIGH_WATERMARK: "32"
+  BACKPRESSURE_LOW_WATERMARK: "16"
+  BACKPRESSURE_TOTAL_HIGH: "400"
+  BACKPRESSURE_TOTAL_LOW: "200"
+  BACKPRESSURE_MAX_WAIT_MS: "0"
+x-ingest: &ingest
+  build: {context: .., dockerfile: deployment/Dockerfile.server}
+  depends_on: {rabbitmq: {condition: service_healthy}, consumer: {condition: service_started}}
+  volumes: ["./config:/config:ro"]
+  stop_grace_period: 30s
+services:
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    hostname: a3-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: skitrak
+      RABBITMQ_DEFAULT_PASS: ${A3_RABBIT_PASSWORD:?required}
+    ports: ["127.0.0.1:18272:15672"]
+    volumes: ["a3-rabbit:/var/lib/rabbitmq"]
+    healthcheck: {test: [CMD, rabbitmq-diagnostics, -q, ping], interval: 5s, timeout: 5s, retries: 20}
+  postgres:
+    image: postgres:17
+    command: [postgres, -c, shared_preload_libraries=pg_stat_statements, -c, track_io_timing=on, -c, log_lock_waits=on, -c, deadlock_timeout=200ms, -c, "shared_buffers=${A3_PG_SHARED_BUFFERS:-384MB}"]
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: skitrak
+      POSTGRES_PASSWORD: ${A3_DB_PASSWORD:?Use local-a3-up.sh or set A3_DB_PASSWORD}
+      POSTGRES_DB: skitrak
+    ports: ["127.0.0.1:15433:5432"]
+    volumes:
+      - a3-postgres:/var/lib/postgresql/data
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ../database/init-extensions.sql:/docker-entrypoint-initdb.d/002-extensions.sql:ro
+    healthcheck: {test: [CMD-SHELL, "pg_isready -U skitrak -d skitrak"], interval: 3s, timeout: 3s, retries: 20}
+    stop_grace_period: 30s
+  consumer:
+    build: {context: .., dockerfile: deployment/Dockerfile.consumer-v3}
+    depends_on: {rabbitmq: {condition: service_healthy}, postgres: {condition: service_healthy}}
+    environment:
+      <<: *environment
+      DB_URL: jdbc:postgresql://postgres:5432/skitrak
+      DB_USER: skitrak
+      DB_PASSWORD: ${A3_DB_PASSWORD:?required}
+      STORE_DIR: /data/consumer-v3
+      JAVA_TOOL_OPTIONS: "-Xmx${A3_CONSUMER_HEAP:-640m}"
+      CONSUMER_THREADS: "10"
+      CONSUMER_DYNAMIC_SCALING: "false"
+      PREFETCH_COUNT: "32"
+      ACK_BATCH_SIZE: "16"
+#      后台攒到500条刷卡记录，就一起提交 PostgreSQL，不足一批时由 100 ms 的 flush 条件触发写入
+      DB_BATCH_SIZE: ${DB_BATCH_SIZE:-500}
+      DB_FLUSH_MS: ${DB_FLUSH_MS:-100}
+#      当前配置为 2 个写库线程、连接池上限 4 条
+      DB_WRITERS: ${DB_WRITERS:-2}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-4}
+      DB_TIMEOUT_MS: ${DB_TIMEOUT_MS:-2000}
+      DB_BREAKER_FAILURES: ${DB_BREAKER_FAILURES:-3}
+      DB_BREAKER_OPEN_MS: ${DB_BREAKER_OPEN_MS:-3000}
+      RESORT_REPORT_REFRESH_SECONDS: ${RESORT_REPORT_REFRESH_SECONDS:-300}
+      JOURNAL_MAX_PENDING_PER_RESORT: ${JOURNAL_MAX_PENDING_PER_RESORT:-1000}
+      QUERY_RATE_LIMIT: ${QUERY_RATE_LIMIT:-50}
+    ports: ["127.0.0.1:18281:8081"]
+    volumes: ["a3-consumer:/data/consumer-v3"]
+    stop_grace_period: 45s
+  ingest1:
+    <<: *ingest
+    environment: {<<: *environment, SERVER_ID: ingest-a3-1}
+    ports: ["127.0.0.1:18280:8080"]
+  ingest2:
+    <<: *ingest
+    environment: {<<: *environment, SERVER_ID: ingest-a3-2}
+    ports: ["127.0.0.1:18282:8080"]
+volumes:
+  a3-rabbit:
+  a3-consumer:
+  a3-postgres:

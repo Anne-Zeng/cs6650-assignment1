@@ -104,6 +104,17 @@ public final class HttpTransport implements AutoCloseable {
   }
 
   public int post(String url, String body, boolean retry, String eventId) throws IOException {
+    return postForResponse(url, body, retry, eventId).status;
+  }
+
+  /** Status plus the server's retry hint in ms (X-Retry-After-Ms, else Retry-After seconds; -1 if absent). */
+  public static final class Response {
+    public final int status;
+    public final long retryAfterMs;
+    Response(int status, long retryAfterMs) { this.status = status; this.retryAfterMs = retryAfterMs; }
+  }
+
+  public Response postForResponse(String url, String body, boolean retry, String eventId) throws IOException {
     String scheme = URI.create(url).getScheme();
     if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
       throw new IllegalArgumentException("An http:// or https:// URL is required");
@@ -122,11 +133,21 @@ public final class HttpTransport implements AutoCloseable {
         int status = response.getCode();
         // Fully consume response before returning the connection to the pool.
         EntityUtils.consume(response.getEntity());
-        return status;
+        return new Response(status, retryAfterMs(response));
       });
     } finally {
       samplePool();
     }
+  }
+
+  private static long retryAfterMs(org.apache.hc.core5.http.HttpResponse response) {
+    try {
+      org.apache.hc.core5.http.Header millis = response.getFirstHeader("X-Retry-After-Ms");
+      if (millis != null) return Long.parseLong(millis.getValue().trim());
+      org.apache.hc.core5.http.Header seconds = response.getFirstHeader("Retry-After");
+      if (seconds != null) return TimeUnit.SECONDS.toMillis(Long.parseLong(seconds.getValue().trim()));
+    } catch (NumberFormatException ignored) { /* HTTP-date form or garbage: no hint. */ }
+    return -1;
   }
 
   private void samplePool() {

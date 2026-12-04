@@ -1,0 +1,10 @@
+{
+  "sourceRun": "load-tests/results/final/stress-20261128T002007.657053Z",
+  "completedEvents": 1000000,
+  "endToEndSeconds": 1454.153403792,
+  "referenceRps": 687.6853551986311,
+  "fraction": 0.8,
+  "targetAttemptRps": 550.1482841589049,
+  "durationSeconds": 1800,
+  "scope": "Same local two-ingest proxy, unlimited 512-thread 1M stress, same database and final write path."
+}

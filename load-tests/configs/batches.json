@@ -1,0 +1,7 @@
+[
+ {"name":"batch100-flush100","batchSize":100,"flushMs":100},
+ {"name":"batch500-flush100","batchSize":500,"flushMs":100},
+ {"name":"batch1000-flush100","batchSize":1000,"flushMs":100},
+ {"name":"batch1000-flush500","batchSize":1000,"flushMs":500},
+ {"name":"batch5000-flush1000","batchSize":5000,"flushMs":1000}
+]

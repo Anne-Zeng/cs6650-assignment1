@@ -1,0 +1,38 @@
+{
+  "localOnly": true,
+  "passed": true,
+  "cases": [
+    {
+      "ingestNodes": 1,
+      "events": 1200,
+      "initialResponses": {
+        "201": 355,
+        "429": 845
+      },
+      "readyWithConsumerStopped": 355,
+      "allUniqueEventsAndTop20Verified": true
+    },
+    {
+      "ingestNodes": 2,
+      "events": 1200,
+      "initialResponses": {
+        "201": 369,
+        "429": 831
+      },
+      "readyWithConsumerStopped": 369,
+      "allUniqueEventsAndTop20Verified": true
+    },
+    {
+      "ingestNodes": 4,
+      "events": 1200,
+      "initialResponses": {
+        "201": 564,
+        "429": 636
+      },
+      "readyWithConsumerStopped": 564,
+      "allUniqueEventsAndTop20Verified": true
+    }
+  ],
+  "durableQuarantineVerified": true,
+  "postQuarantineCrossNodeWebSocketVerified": true
+}

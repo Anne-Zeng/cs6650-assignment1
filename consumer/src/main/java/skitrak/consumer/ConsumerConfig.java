@@ -7,7 +7,7 @@ final class ConsumerConfig {
   final int threads = Env.integer("CONSUMER_THREADS", 10, 1, 80);
   final int minThreads = Env.integer("CONSUMER_MIN_THREADS", Math.min(5, threads), 1, Math.min(10, threads));
   final boolean dynamicScaling = Env.bool("CONSUMER_DYNAMIC_SCALING", true);
-  final int prefetch = Env.integer("PREFETCH_COUNT", 50, 1, 10000);
+  final int prefetch = Env.integer("PREFETCH_COUNT", 32, 1, 10000);
   final int storeBatchSize = Env.integer("STORE_BATCH_SIZE", Math.min(32, prefetch), 1, prefetch);
   final int storeBatchWaitMs = Env.integer("STORE_BATCH_WAIT_MS", 10, 1, 100);
   final int ackBatchSize = Env.integer("ACK_BATCH_SIZE", 1, 1, prefetch);

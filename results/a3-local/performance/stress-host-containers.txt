@@ -1,0 +1,9 @@
+skitrak-a3-consumer-1 26.11% 1.61GiB / 3.828GiB
+skitrak-a3-ingest1-1 60.54% 333.4MiB / 3.828GiB
+skitrak-a3-ingest2-1 58.97% 318.2MiB / 3.828GiB
+skitrak-a3-postgres-1 73.13% 202.3MiB / 3.828GiB
+skitrak-a3-rabbitmq-1 43.91% 108.2MiB / 3.828GiB
+skitrak-a2-consumer-1 1.94% 77.54MiB / 3.828GiB
+skitrak-a2-ingest1-1 0.34% 101.1MiB / 3.828GiB
+skitrak-a2-ingest2-1 0.86% 95.07MiB / 3.828GiB
+skitrak-a2-rabbitmq-1 5.16% 62.84MiB / 3.828GiB

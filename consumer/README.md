@@ -8,7 +8,7 @@ Build from the repository root with `mvn -pl consumer -am package`, then run `ja
 
 Each resort has one active RabbitMQ subscription, a dedicated consumption channel, a dedicated confirmation channel, and one FIFO application lane. Lanes share a resizable executor and yield between events so five workers fairly service all ten resorts. Different resorts run concurrently; one resort never has overlapping aggregation. Configuring 15 or 20 workers does not create more than ten useful aggregation lanes.
 
-A resort coalesces up to32 deliveries into one ordered SQLite transaction, flushing a partial batch after roughly10ms. Each event still inserts its own inbox identity and updates the skier's day total. The stored snapshot/version and outbox are written only when top-N membership or displayed scores change. The timeout schedules a flush; it does not bound end-to-end latency under overload. Only business fields enter the identity fingerprint: a retry through a different ingest host may have a different server timestamp and server ID. Reusing an identity with different business fields is rejected. The in-memory score index is changed after the database commit, and is rebuilt from durable totals on restart.
+A resort groups up to32 deliveries into one ordered SQLite transaction, flushing a partial batch after roughly10ms. Each event still inserts its own inbox identity and updates the skier's day total. The stored snapshot/version and outbox are written only when top-N membership or displayed scores change. The timeout schedules a flush; it does not bound end-to-end latency under overload. Only business fields enter the identity fingerprint: a retry through a different ingest host may have a different server timestamp and server ID. Reusing an identity with different business fields is rejected. The in-memory score index is changed after the database commit, and is rebuilt from durable totals on restart.
 
 The resort lane publishes pending outbox rows in order, waits for confirmation of the complete published group, deletes only the confirmed prefix, then acknowledges the source deliveries. Every changed leaderboard still produces a snapshot; batching does not merge those changes into one notification. A crash after publishing and before deleting can duplicate a snapshot; subscribers must ignore versions they already accepted. A crash after a database commit and before ACK redelivers a swipe without double counting. Confirming a notification does not prove a WebSocket client received it; new subscriptions and backplane reconnections must bootstrap from the latest snapshot. Notification messages are transient; the authoritative snapshot and outbox are durable.
 
@@ -34,7 +34,7 @@ All endpoints accept GET. Responses are JSON, and `/metrics` remains available w
 | `CONSUMER_THREADS` | `10` | Configured executor cap, 1–80; instructor sweep: 5, 10, 15, 20. |
 | `CONSUMER_MIN_THREADS` | `min(5, cap)` | Lower bound for dynamic worker scaling, capped at ten. |
 | `CONSUMER_DYNAMIC_SCALING` | `true` | Resize the core pool using ready/inflight resort work; no same-resort parallelism. |
-| `PREFETCH_COUNT` | `50` | Maximum unacknowledged deliveries per resort. |
+| `PREFETCH_COUNT` | `32` | Maximum unacknowledged deliveries per resort. |
 | `ACK_BATCH_SIZE` | `1` | Contiguous completed deliveries per channel ACK, at most prefetch. |
 | `ACK_FLUSH_MS` | `25` | Flush partially completed ACK batches. |
 | `STORE_BATCH_SIZE` | `min(32,prefetch)` | Maximum events per durable transaction; use1 for the earlier behavior. |
@@ -53,9 +53,22 @@ Shared topology configuration also reads `QUEUE_TTL_MS` and `QUEUE_MAX_LENGTH`. 
 
 ## Partition errors and storage boundaries
 
-A malformed message or conflicting event identity pauses that resort without ACKing it or applying later swipes. `/health` becomes 503 and `/metrics.perResort[resort].error` identifies the cause. Other resorts continue. This deliberately preserves order instead of silently skipping a poison message. Inspect the error and the producer first; stop the consumer, retain a backup, and use a controlled single-resort recovery consumer to inspect/quarantine the offending delivery to its dead queue before restarting. Reconcile and replay quarantined data after correction. Do not purge raw queues or delete inbox rows to make health green.
+A malformed, conflicting or overflowing event is copied to `skitrak.dlx` using a mandatory,
+persistent publish and publisher confirmation, then the original delivery is ACKed. Original
+body/messageId and quarantine metadata are retained in `resort.N.dead`; this application copy
+uses `quarantine-*` headers rather than claiming RabbitMQ generated `x-death` metadata.
+Later valid swipes keep flowing. Metrics expose process-lifetime quarantine settlements;
+inspect the actual DLQ and reconcile business counts rather than treating quarantine as success.
 
-Transient database/publish failures retry in-place with bounded exponential delays. If the attempt budget is exhausted, connections are replaced and unacknowledged deliveries are replayed. This can pause all partitions briefly but does not run two writers for one resort.
+- Malformed JSON, failed validation and a resort/routing mismatch are rejected individually; valid messages in the same batch are still applied.
+- If a batch transaction fails permanently (conflicting payload for an existing eventId, arithmetic overflow) or exhausts its retries, the batch is re-applied one message per transaction so only the explicitly permanent culprit is quarantined.
+- Unknown database/storage failures are never classified using a probe write. They retain their
+  original messages and reconnect/redeliver after bounded in-place retry. Only explicit
+  malformed/conflicting/overflowing messages are quarantined.
+
+Skipping a quarantined swipe does not corrupt later totals because vertical totals are sums. Inspect `resort.N.dead`, fix the producer or data, and republish corrected messages to `skitrak.exchange` with the same eventId (the inbox makes a replay idempotent).
+
+Transient broadcast-publish failures and store-wide database outages retry in place with bounded exponential delays. If the attempt budget is exhausted, connections are replaced and unacknowledged deliveries are replayed. This can stall all partitions briefly but does not run two writers for one resort. A failure confined to one message is dead-lettered as described above.
 
 There is one OS ownership lock per resort. This application owns all ten local partitions; a second process must not open the same files. Moving a resort to another EC2 host requires stopping the old owner, transferring its complete consistent SQLite state or reattaching the persistent volume, then starting the new owner. RabbitMQ single-active-consumer alone does not move totals, dedupe state, or outbox ownership.
 
@@ -63,4 +76,14 @@ Use a persistent EBS-backed volume and backups for `STORE_DIR`. Restarting the s
 
 Run the consumer tests with `mvn -pl consumer -am test`. They verify restart persistence, dedupe/conflicts, transactional pending outbox recovery, ranking and day isolation, single-owner locks, fair ordered execution with fewer workers than resorts, and shutdown during a blocked connection attempt.
 
-Batch rollback invalidates the in-memory day cache and restores its processed counter; the next read rebuilds from the rolled-back database. A conflicting event inside a batch rolls back the whole batch and pauses the resort. Restart counts are rebuilt from inbox rows even when no snapshot rewrite was needed. SQLite FULL durability remains enabled.
+Batch rollback invalidates the in-memory day cache and restores its processed counter; the next read rebuilds from the rolled-back database. A conflicting event inside a batch rolls back the whole batch; the batch is then re-applied message by message and only the conflicting event is dead-lettered. Each Top-N change writes a distinct snapshot/version/outbox row, including intermediate changes in one transaction, and the store reuses prepared statements. Restart counts are rebuilt from inbox rows even when no snapshot rewrite was needed. SQLite FULL durability remains enabled.
+
+### Confirmed quarantine and metrics
+
+`ConfirmedDeadLetter` preserves the raw body/messageId and adds quarantine reason, time and
+original routing metadata. It confirms a persistent mandatory publication to `skitrak.dlx`
+before ACKing the original. A failed return/confirm leaves the original unacknowledged.
+A crash between confirm and ACK may produce duplicate quarantine copies; deduplicate by
+identity during investigation/replay. `deadLettered` is a process-lifetime settlement metric,
+not a durable unique business-success count. Quarantine does not count as successful aggregation.
+The broker's native DLX also remains configured for expiration; inspect `resort.N.dead` directly.

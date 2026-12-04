@@ -76,9 +76,24 @@ One FIFO lane owns each resort. A configurable shared worker pool fairly schedul
 the ten lanes; its core size may grow/shrink with queue/in-flight load. More than
 ten configured threads cannot increase ordered aggregation parallelism. Prefetch
 and contiguous per-channel ack batching are configurable; failures retry within
-the same lane. Poison/conflicting events pause that partition rather than silently
-skip events or reorder later swipes. Top-N uses all-skier totals plus a bounded
-ordered set; ties use numeric skier ID and changed displayed scores trigger updates.
+the same lane. Malformed or explicitly conflicting/overflowing messages are copied to
+`skitrak.dlx` as mandatory persistent messages and confirmed before their source delivery is
+acknowledged. Unknown SQL, storage and broadcast failures remain retryable; a probe write is
+not used to label healthy swipes as poison. Other valid messages continue in original order.
+Every Top-N change retains its own snapshot, version and outbox row, including intermediate
+changes within a database batch. Batched commits and grouped confirms amortize overhead
+without coalescing business updates.
+
+**Backpressure.** Each ingest uses fail-closed, sampled Ready watermarks (32/16 per resort,
+400/200 aggregate by default) and local admission reservations. These estimates reduce bursts
+but are not a distributed semaphore. On an empty/drained broker the deployment policy limits
+raw queues to 64 Ready messages each with reject-publish, giving a shared aggregate Ready
+cap of 640 across any number of ingest nodes. Existing queue arguments stay compatible;
+no queues are deleted. Default prefetch 32 adds at most 320 unacked deliveries across the ten
+active subscriptions. Higher prefetch changes the in-flight bound and must be measured.
+Stale or failed sampling rejects requests. Default gate waiting is zero to avoid tying up
+Tomcat workers; 429 clients retry the same eventId with bounded deadlines and AIMD.
+The cap prevents sustained Ready growth; it does not by itself prove lag below 100ms.
 
 Dynamic scaling is on by default (`CONSUMER_DYNAMIC_SCALING=true`, 5 to 10 workers).
 Each second the consumer sets the core size to the number of resorts with queued

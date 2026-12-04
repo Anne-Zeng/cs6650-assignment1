@@ -40,7 +40,8 @@ final class ConsumerRuntime implements AutoCloseable {
   private final AtomicLong[] failedAttempts = counters();
   private final LagHistogram[] lag = histograms();
   private final LagHistogram overallLag = new LagHistogram();
-  private final String[] partitionErrors = new String[Topology.RESORT_COUNT];
+  private final AtomicLong[] deadLettered = counters();
+  private final String[] lastDeadLetter = new String[Topology.RESORT_COUNT];
   private final AtomicLong reconnects = new AtomicLong();
   private final AtomicLong generationIDs = new AtomicLong();
   private final AtomicBoolean stopping = new AtomicBoolean();
@@ -93,9 +94,7 @@ final class ConsumerRuntime implements AutoCloseable {
     BrokerGeneration generation = current;
     if (stopping.get() || generation == null || generation.failed.get() || !generation.source.isOpen()
         || !generation.publisher.isOpen() || generation.initializing.get() != 0) return false;
-    synchronized (partitionErrors) {
-      for (String error : partitionErrors) if (error != null) return false;
-    }
+    // Dead-lettered messages are visible in metrics and resort.N.dead; they do not stall a resort.
     return true;
   }
 
@@ -103,7 +102,7 @@ final class ConsumerRuntime implements AutoCloseable {
     BrokerGeneration generation = current;
     Map<String, Object> metrics = new LinkedHashMap<>();
     Map<String, Object> perResort = new LinkedHashMap<>();
-    long processed = 0, duplicateCount = 0, pending = 0, failed = 0, inFlight = 0, ready = 0;
+    long processed = 0, duplicateCount = 0, pending = 0, failed = 0, inFlight = 0, ready = 0, dead = 0;
     for (int index = 0; index < stores.length; index++) {
       long resortProcessed = stores[index].processed();
       long resortPending = stores[index].pendingOutbox();
@@ -113,6 +112,7 @@ final class ConsumerRuntime implements AutoCloseable {
       duplicateCount += duplicates[index].get();
       pending += resortPending;
       failed += failedAttempts[index].get();
+      dead += deadLettered[index].get();
       inFlight += resortInflight;
       ready += resortReady;
       Map<String, Object> resort = new LinkedHashMap<>();
@@ -123,7 +123,8 @@ final class ConsumerRuntime implements AutoCloseable {
       resort.put("queueReady", resortReady);
       resort.put("laneBacklog", lanes[index].size());
       resort.putAll(lag[index].metrics());
-      synchronized (partitionErrors) { resort.put("error", partitionErrors[index]); }
+      resort.put("deadLettered", deadLettered[index].get());
+      resort.put("lastDeadLetter", lastDeadLetter[index]);
       perResort.put(Integer.toString(index + 1), resort);
     }
     metrics.put("healthy", healthy());
@@ -132,6 +133,7 @@ final class ConsumerRuntime implements AutoCloseable {
     metrics.put("duplicates", duplicateCount);
     metrics.put("pendingOutbox", pending);
     metrics.put("failedAttempts", failed);
+    metrics.put("deadLettered", dead);
     metrics.put("inFlight", inFlight);
     metrics.put("queueReady", ready);
     long sampledAt = generation == null ? 0 : generation.queueMetricsUpdatedAt.get();
@@ -214,11 +216,9 @@ final class ConsumerRuntime implements AutoCloseable {
         consume.basicQos(config.prefetch);
         Channel publish = publisher.createChannel();
         publish.confirmSelect();
-        final int partition = index;
         consume.addShutdownListener(signal -> generation.failed.set(true));
         publish.addShutdownListener(signal -> generation.failed.set(true));
         generation.partitions[index] = new Partition(consume, publish);
-        synchronized (partitionErrors) { partitionErrors[partition] = null; }
       }
       return generation;
     } catch (Exception failure) {
@@ -252,45 +252,142 @@ final class ConsumerRuntime implements AutoCloseable {
     }
   }
 
+  /**
+   * Applies one ordered batch. Messages that can never succeed are rejected without requeue,
+   * so the queue's dead-letter exchange moves them to {@code resort.N.dead} and the resort keeps
+   * flowing. Unclassified database failures are retried/reconnected instead, so healthy
+   * messages are never dead-lettered just because the database is temporarily unavailable.
+   */
   private void processBatch(BrokerGeneration generation, int partition, List<Delivery> deliveries) {
-    if (!isCurrent(generation) || partitionPaused(partition)) return;
+    if (!isCurrent(generation)) return;
+    List<Delivery> valid = new ArrayList<>(deliveries.size());
     List<SwipeMessage> messages = new ArrayList<>(deliveries.size());
-    try {
-      for (Delivery delivery : deliveries) {
-        SwipeMessage message = Json.decode(new String(delivery.getBody(), StandardCharsets.UTF_8), SwipeMessage.class);
-        if (message == null) throw new IllegalArgumentException("Null swipe message");
-        message.validate();
-        if (!message.resortID.equals(Integer.toString(partition + 1))) throw new IllegalArgumentException("Routing key/resort mismatch");
-        messages.add(message);
+    for (Delivery delivery : deliveries) {
+      SwipeMessage message;
+      try { message = decode(partition, delivery); }
+      catch (RuntimeException invalid) {
+        if (!deadLetter(generation, partition, delivery, "invalid message: " + invalid.getMessage())) return;
+        continue;
       }
-    } catch (RuntimeException invalid) {
-      pause(partition, "Invalid message; partition paused to preserve order: " + invalid);
-      return;
+      valid.add(delivery);
+      messages.add(message);
     }
+    if (messages.isEmpty()) return;
     for (int attempt = 0; attempt < config.retryAttempts && isCurrent(generation); attempt++) {
       try {
-        List<ConsumerStore.ApplyResult> results = stores[partition].applyBatch(messages);
-        for (int index=0; index<results.size(); index++) {
-          if (results.get(index).duplicate) duplicates[partition].incrementAndGet();
-          else recordLag(partition, messages.get(index).timestamp);
-        }
-        relay(generation, partition);
-        for (Delivery delivery : deliveries)
-          acknowledge(generation, partition, delivery.getEnvelope().getDeliveryTag());
+        record(partition, messages, stores[partition].applyBatch(messages));
+        relayAndAcknowledge(generation, partition, valid);
         return;
-      } catch (ConsumerStore.ConflictingEventException | ArithmeticException invalid) {
-        pause(partition, "Conflicting/corrupt message; partition paused to preserve order: " + invalid);
-        return;
+      } catch (ConsumerStore.ConflictingEventException | ArithmeticException permanent) {
+        // Conflicting eventId, wrong partition or overflow: find the culprit(s) one by one.
+        break;
       } catch (Exception failure) {
         failedAttempts[partition].incrementAndGet();
         brokerError = failure.toString();
         if (!retryDelay(attempt, generation)) return;
       }
     }
-    if (isCurrent(generation)) {
-      brokerError = "Retry budget exhausted for resort " + (partition + 1) + "; reconnecting before ordered redelivery";
-      generation.failed.set(true);
+    if (isCurrent(generation)) applyIndividually(generation, partition, valid, messages);
+  }
+
+  /** Isolation mode: every message gets its own transaction so one poison message cannot block others. */
+  private void applyIndividually(BrokerGeneration generation, int partition, List<Delivery> deliveries,
+      List<SwipeMessage> messages) {
+    List<Delivery> applied = new ArrayList<>(deliveries.size());
+    for (int index = 0; index < messages.size(); index++) {
+      Delivery delivery = deliveries.get(index);
+      SwipeMessage message = messages.get(index);
+      String failure = null;
+      boolean done = false, permanent = false;
+      for (int attempt = 0; attempt < config.retryAttempts && isCurrent(generation); attempt++) {
+        try {
+          List<SwipeMessage> single = java.util.Collections.singletonList(message);
+          record(partition, single, stores[partition].applyBatch(single));
+          done = true;
+          break;
+        } catch (ConsumerStore.ConflictingEventException | ArithmeticException invalid) {
+          failure = "permanent failure: " + invalid;
+          permanent = true;
+          break;
+        } catch (Exception transientFailure) {
+          failedAttempts[partition].incrementAndGet();
+          failure = "failed " + config.retryAttempts + " attempts: " + transientFailure;
+          if (attempt + 1 < config.retryAttempts && !retryDelay(attempt, generation)) return;
+        }
+      }
+      if (!isCurrent(generation)) return;
+      if (done) { applied.add(delivery); continue; }
+      if (!permanent) {
+        // The store itself is down, so this message is not the culprit. Keep it (and every later
+        // message) unacknowledged; reconnecting redelivers them in order once the store recovers.
+        brokerError = "Resort " + (partition + 1) + " store unavailable; reconnecting before redelivery";
+        generation.failed.set(true);
+        return;
+      }
+      // Only an explicitly classified permanent message error may be quarantined.
+      // AMQP allows rejecting one tag while earlier tags are still awaiting their (later) ack.
+      if (!deadLetter(generation, partition, delivery, failure)) return;
     }
+    if (!applied.isEmpty()) relayAndAcknowledge(generation, partition, applied);
+  }
+
+  private SwipeMessage decode(int partition, Delivery delivery) {
+    SwipeMessage message = Json.decode(new String(delivery.getBody(), StandardCharsets.UTF_8), SwipeMessage.class);
+    if (message == null) throw new IllegalArgumentException("Null swipe message");
+    message.validate();
+    if (!message.resortID.equals(Integer.toString(partition + 1))) throw new IllegalArgumentException("Routing key/resort mismatch");
+    return message;
+  }
+
+  private void record(int partition, List<SwipeMessage> messages, List<ConsumerStore.ApplyResult> results) {
+    for (int index = 0; index < results.size(); index++) {
+      if (results.get(index).duplicate) duplicates[partition].incrementAndGet();
+      else recordLag(partition, messages.get(index).timestamp);
+    }
+  }
+
+  /** Confirms committed snapshots, then acknowledges. Broker trouble reconnects, never dead-letters. */
+  private void relayAndAcknowledge(BrokerGeneration generation, int partition, List<Delivery> deliveries) {
+    for (int attempt = 0; ; attempt++) {
+      if (!isCurrent(generation)) return;
+      try { relay(generation, partition); break; }
+      catch (Exception failure) {
+        failedAttempts[partition].incrementAndGet();
+        brokerError = failure.toString();
+        if (attempt + 1 >= config.retryAttempts || !retryDelay(attempt, generation)) {
+          // Committed events are deduplicated by the inbox when redelivered after reconnect.
+          if (isCurrent(generation)) generation.failed.set(true);
+          return;
+        }
+      }
+    }
+    try {
+      for (Delivery delivery : deliveries)
+        acknowledge(generation, partition, delivery.getEnvelope().getDeliveryTag());
+    } catch (IOException failure) {
+      brokerError = failure.toString();
+    }
+  }
+
+  /** Confirm a persistent quarantine copy before settling the original delivery. */
+  private boolean deadLetter(BrokerGeneration generation, int partition, Delivery delivery, String reason) {
+    if (!isCurrent(generation)) return false;
+    Partition state = generation.partitions[partition];
+    try {
+      ConfirmedDeadLetter.publish(state.publish, delivery, partition + 1, reason, config.publishConfirmMs);
+      if (!isCurrent(generation)) return false;
+      state.consume.basicAck(delivery.getEnvelope().getDeliveryTag(), false);
+    } catch (Exception failure) {
+      brokerError = "Quarantine not confirmed/settled: " + failure.getClass().getSimpleName();
+      generation.failed.set(true);
+      return false;
+    }
+    state.inFlight.decrementAndGet();
+    deadLettered[partition].incrementAndGet();
+    lastDeadLetter[partition] = reason;
+    System.err.println("Resort " + (partition + 1) + " quarantined delivery "
+        + delivery.getEnvelope().getDeliveryTag() + " to resort." + (partition + 1) + ".dead");
+    return true;
   }
 
   private void relayWithRetry(BrokerGeneration generation, int partition) {
@@ -402,16 +499,6 @@ final class ConsumerRuntime implements AutoCloseable {
 
   private boolean isCurrent(BrokerGeneration generation) {
     return current == generation && !generation.failed.get() && !closing.get();
-  }
-
-  private boolean partitionPaused(int partition) {
-    synchronized (partitionErrors) { return partitionErrors[partition] != null; }
-  }
-
-  private void pause(int partition, String error) {
-    failedAttempts[partition].incrementAndGet();
-    synchronized (partitionErrors) { partitionErrors[partition] = error; }
-    System.err.println("Resort " + (partition + 1) + ": " + error);
   }
 
   @Override public void close() {

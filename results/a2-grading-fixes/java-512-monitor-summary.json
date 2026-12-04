@@ -1,0 +1,9 @@
+{
+  "samples": 79,
+  "rabbitErrors": 0,
+  "peakReady": 0,
+  "averageReady": 0,
+  "averageAckRate": 504.3898734177215,
+  "queueDepthTargetMet": true,
+  "note": "Depth alone does not prove no loss or lag <100ms. Preserve raw metrics and business reconciliation."
+}

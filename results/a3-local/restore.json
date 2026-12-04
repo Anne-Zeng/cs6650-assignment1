@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "separateDatabase": true,
+  "counts": {
+    "raw_count": 61149,
+    "raw_vertical": 13702499,
+    "summary_runs": 61149,
+    "summary_vertical": 13702499
+  },
+  "note": "Restored actual pg_dump into an isolated new DB; source database and volumes preserved."
+}

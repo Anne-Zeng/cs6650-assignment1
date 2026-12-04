@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "twoBlockedDatabaseReads": true,
+  "excessQuery429": true,
+  "healthMs": 3.8289579970296472,
+  "hotSnapshotMs": 17.63441599905491,
+  "releasedPermitsVerified": true,
+  "note": "Local contention regression, not report workload latency SLA evidence."
+}

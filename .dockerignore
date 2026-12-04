@@ -9,3 +9,7 @@
 !consumer/
 !consumer/target/
 !consumer/target/consumer.jar
+!deployment/Dockerfile.consumer-v3
+!consumer-v3/
+!consumer-v3/target/
+!consumer-v3/target/consumer-v3.jar

@@ -1,0 +1,394 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] skitrak-parent                                                     [pom]
+[INFO] skitrak-common                                                     [jar]
+[INFO] server-v2                                                          [war]
+[INFO] skitrak-consumer                                                   [jar]
+[INFO] client-v2                                                          [jar]
+[INFO] skitrak-consumer-v3                                                [jar]
+[INFO] 
+[INFO] -----------------< cs6650.assignment2:skitrak-parent >------------------
+[INFO] Building skitrak-parent 2.0-SNAPSHOT                               [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------< cs6650.assignment2:skitrak-common >------------------
+[INFO] Building skitrak-common 2.0-SNAPSHOT                               [2/6]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ skitrak-common ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ skitrak-common ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 8 source files with javac [debug release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ skitrak-common ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ skitrak-common ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ skitrak-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running skitrak.common.ContractsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.532 s -- in skitrak.common.ContractsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ skitrak-common ---
+[INFO] Building jar: /Users/anne/Desktop/CS6650distributedsystem/common/target/skitrak-common-2.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------------< cs6650.assignment2:server-v2 >--------------------
+[INFO] Building server-v2 2.0-SNAPSHOT                                    [3/6]
+[INFO]   from server-v2/pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ server-v2 ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/server-v2/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ server-v2 ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 12 source files with javac [debug release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ server-v2 ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/server-v2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ server-v2 ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 7 source files with javac [debug release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ server-v2 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running skitrak.server.QueueDepthGateTest
+Nov 27, 2026 3:31:17 PM skitrak.server.QueueDepthGate poll
+WARNING: queue_depth_sample_failure exception=IOException count=1
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.391 s -- in skitrak.server.QueueDepthGateTest
+[INFO] Running skitrak.server.SessionOutboxTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.295 s -- in skitrak.server.SessionOutboxTest
+[INFO] Running skitrak.server.SwipeValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in skitrak.server.SwipeValidatorTest
+[INFO] Running skitrak.server.LeaderboardSubscriptionsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in skitrak.server.LeaderboardSubscriptionsTest
+[INFO] Running skitrak.server.SwipePublisherTest
+Nov 27, 2026 3:31:18 PM skitrak.server.SwipePublisher recordFailure
+WARNING: swipe_publish_failure reason=BROKER_NACK phase=confirm exception=BrokerNackException categoryCount=1 poolAvailable=1 producerReady=true
+Nov 27, 2026 3:31:18 PM skitrak.server.SwipePublisher recordFailure
+WARNING: swipe_publish_failure reason=ACQUIRE_TIMEOUT phase=acquire exception=TimeoutException categoryCount=1 poolAvailable=0 producerReady=true
+Nov 27, 2026 3:31:18 PM skitrak.server.SwipePublisher recordFailure
+WARNING: swipe_publish_failure reason=CONFIRM_TIMEOUT phase=confirm exception=TimeoutException categoryCount=1 poolAvailable=0 producerReady=false
+Nov 27, 2026 3:31:18 PM skitrak.server.SwipePublisher recordFailure
+WARNING: swipe_publish_failure reason=BROKER_NACK phase=confirm exception=BrokerNackException categoryCount=1 poolAvailable=1 producerReady=true
+Nov 27, 2026 3:31:18 PM skitrak.server.SwipePublisher recordFailure
+WARNING: swipe_publish_failure reason=UNROUTABLE phase=confirm exception=UnroutableException categoryCount=1 poolAvailable=1 producerReady=true
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.250 s -- in skitrak.server.SwipePublisherTest
+[INFO] Running skitrak.server.LeaderboardHubTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in skitrak.server.LeaderboardHubTest
+[INFO] Running skitrak.server.ChannelPoolTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in skitrak.server.ChannelPoolTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ server-v2 ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [server-v2] in [/Users/anne/Desktop/CS6650distributedsystem/server-v2/target/ROOT]
+[INFO] Processing war project
+[INFO] Building war: /Users/anne/Desktop/CS6650distributedsystem/server-v2/target/ROOT.war
+[INFO] 
+[INFO] ----------------< cs6650.assignment2:skitrak-consumer >-----------------
+[INFO] Building skitrak-consumer 2.0-SNAPSHOT                             [4/6]
+[INFO]   from consumer/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ skitrak-consumer ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/consumer/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ skitrak-consumer ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 8 source files with javac [debug release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ skitrak-consumer ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/consumer/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ skitrak-consumer ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 8 source files with javac [debug release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ skitrak-consumer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running skitrak.consumer.ConfirmedDeadLetterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in skitrak.consumer.ConfirmedDeadLetterTest
+[INFO] Running skitrak.consumer.ResortBatcherTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in skitrak.consumer.ResortBatcherTest
+[INFO] Running skitrak.consumer.ConsumerLifecycleTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.812 s -- in skitrak.consumer.ConsumerLifecycleTest
+[INFO] Running skitrak.consumer.SerialLaneTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in skitrak.consumer.SerialLaneTest
+[INFO] Running skitrak.consumer.ConsumerStoreTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.330 s -- in skitrak.consumer.ConsumerStoreTest
+[INFO] Running skitrak.consumer.ConsumerDeadLetterTest
+Resort 1 quarantined delivery 1 to resort.1.dead
+Resort 1 quarantined delivery 2 to resort.1.dead
+Resort 1 quarantined delivery 1 to resort.1.dead
+Resort 1 quarantined delivery 2 to resort.1.dead
+Resort 1 quarantined delivery 3 to resort.1.dead
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.827 s -- in skitrak.consumer.ConsumerDeadLetterTest
+[INFO] Running skitrak.consumer.LagHistogramTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in skitrak.consumer.LagHistogramTest
+[INFO] Running skitrak.consumer.ConsumerBatchRuntimeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in skitrak.consumer.ConsumerBatchRuntimeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ skitrak-consumer ---
+[INFO] Building jar: /Users/anne/Desktop/CS6650distributedsystem/consumer/target/consumer.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ skitrak-consumer ---
+[INFO] Including cs6650.assignment2:skitrak-common:jar:2.0-SNAPSHOT in the shaded jar.
+[INFO] Including com.google.code.gson:gson:jar:2.10.1 in the shaded jar.
+[INFO] Including com.rabbitmq:amqp-client:jar:5.24.0 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:1.7.36 in the shaded jar.
+[INFO] Including org.xerial:sqlite-jdbc:jar:3.50.3.0 in the shaded jar.
+[WARNING] amqp-client-5.24.0.jar, consumer.jar, gson-2.10.1.jar, skitrak-common-2.0-SNAPSHOT.jar, slf4j-api-1.7.36.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] gson-2.10.1.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /Users/anne/Desktop/CS6650distributedsystem/consumer/target/consumer.jar with /Users/anne/Desktop/CS6650distributedsystem/consumer/target/skitrak-consumer-2.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --------------------< cs6650.assignment2:client-v2 >--------------------
+[INFO] Building client-v2 2.0-SNAPSHOT                                    [5/6]
+[INFO]   from client-v2/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ client-v2 ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/client-v2/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ client-v2 ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 16 source files with javac [debug release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ client-v2 ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/client-v2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ client-v2 ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 8 source files with javac [debug release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ client-v2 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running BackpressureTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.827 s -- in BackpressureTest
+[INFO] Running Assignment2ClientTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in Assignment2ClientTest
+[INFO] Running HttpTransportTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.618 s -- in HttpTransportTest
+[INFO] Running DrainVerifierTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.822 s -- in DrainVerifierTest
+[INFO] Running AttemptBufferTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in AttemptBufferTest
+[INFO] Running PushMetricsTest
+Push CSV saved to: /var/folders/rh/jbv6p_0n1m5gs194tzgzlf9w0000gn/T/push-metrics-4328792440308937886.csv
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in PushMetricsTest
+[INFO] Running Assignment3ClientTest
+
+--- Assignment 3 persisted core and analytics query results ---
+{
+  "persistedEvents": {
+    "count": 8
+  }
+}
+
+--- Assignment 3 persisted core and analytics query results ---
+{
+  "persistedEvents": {
+    "count": 8
+  }
+}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in Assignment3ClientTest
+[INFO] Running SwipeMetricsTest
+HTTP attempts recorded: 2050
+CSV saved to: /var/folders/rh/jbv6p_0n1m5gs194tzgzlf9w0000gn/T/swipe-metrics-831980158025800784.csv
+HTTP attempts recorded: 2050
+CSV saved to: /var/folders/rh/jbv6p_0n1m5gs194tzgzlf9w0000gn/T/swipe-metrics-9572390781868113644.csv
+HTTP attempts recorded: 2
+CSV saved to: /var/folders/rh/jbv6p_0n1m5gs194tzgzlf9w0000gn/T/swipe-retry-4863535667892037261/attempts.csv
+HTTP attempts recorded: 2
+CSV saved to: /var/folders/rh/jbv6p_0n1m5gs194tzgzlf9w0000gn/T/swipe-retry-6792995233058183315/attempts.csv
+HTTP CSV disabled: diagnostic off mode
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.812 s -- in SwipeMetricsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ client-v2 ---
+[INFO] Building jar: /Users/anne/Desktop/CS6650distributedsystem/client-v2/target/client-v2.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ client-v2 ---
+[INFO] Including org.apache.httpcomponents.client5:httpclient5:jar:5.6.4 in the shaded jar.
+[INFO] Including org.apache.httpcomponents.core5:httpcore5:jar:5.4.3 in the shaded jar.
+[INFO] Including org.apache.httpcomponents.core5:httpcore5-h2:jar:5.4.3 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:1.7.36 in the shaded jar.
+[INFO] Including com.google.code.gson:gson:jar:2.10.1 in the shaded jar.
+[WARNING] client-v2.jar, gson-2.10.1.jar, httpclient5-5.6.4.jar, httpcore5-5.4.3.jar, httpcore5-h2-5.4.3.jar, slf4j-api-1.7.36.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] httpclient5-5.6.4.jar, httpcore5-5.4.3.jar, httpcore5-h2-5.4.3.jar define 3 overlapping resources: 
+[WARNING]   - META-INF/DEPENDENCIES
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /Users/anne/Desktop/CS6650distributedsystem/client-v2/target/client-v2.jar with /Users/anne/Desktop/CS6650distributedsystem/client-v2/target/client-v2-2.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] ---------------< cs6650.assignment2:skitrak-consumer-v3 >---------------
+[INFO] Building skitrak-consumer-v3 2.0-SNAPSHOT                          [6/6]
+[INFO]   from consumer-v3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ skitrak-consumer-v3 ---
+[INFO] Copying 1 resource from ../database to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ skitrak-consumer-v3 ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 15 source files with javac [debug release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ skitrak-consumer-v3 ---
+[INFO] skip non existing resourceDirectory /Users/anne/Desktop/CS6650distributedsystem/consumer-v3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ skitrak-consumer-v3 ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 10 source files with javac [debug release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ skitrak-consumer-v3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running skitrak.consumerv3.ConfirmedDeadLetterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in skitrak.consumerv3.ConfirmedDeadLetterTest
+[INFO] Running skitrak.consumerv3.ResortBatcherTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in skitrak.consumerv3.ResortBatcherTest
+[INFO] Running skitrak.consumerv3.PostgresIntegrationTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.631 s -- in skitrak.consumerv3.PostgresIntegrationTest
+[INFO] Running skitrak.consumerv3.ConsumerLifecycleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in skitrak.consumerv3.ConsumerLifecycleTest
+[INFO] Running skitrak.consumerv3.SerialLaneTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in skitrak.consumerv3.SerialLaneTest
+[INFO] Running skitrak.consumerv3.ConsumerStoreTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.379 s -- in skitrak.consumerv3.ConsumerStoreTest
+[INFO] Running skitrak.consumerv3.PersistenceTest
+DB writer retained resort 1 batch: SQLException
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.685 s -- in skitrak.consumerv3.PersistenceTest
+[INFO] Running skitrak.consumerv3.ConsumerDeadLetterTest
+Resort 1 quarantined delivery 1 to resort.1.dead
+Resort 1 quarantined delivery 2 to resort.1.dead
+Resort 1 quarantined delivery 1 to resort.1.dead
+Resort 1 quarantined delivery 2 to resort.1.dead
+Resort 1 quarantined delivery 3 to resort.1.dead
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.625 s -- in skitrak.consumerv3.ConsumerDeadLetterTest
+[INFO] Running skitrak.consumerv3.LagHistogramTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in skitrak.consumerv3.LagHistogramTest
+[INFO] Running skitrak.consumerv3.ConsumerBatchRuntimeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in skitrak.consumerv3.ConsumerBatchRuntimeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ skitrak-consumer-v3 ---
+[INFO] Building jar: /Users/anne/Desktop/CS6650distributedsystem/consumer-v3/target/consumer-v3.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ skitrak-consumer-v3 ---
+[INFO] Including cs6650.assignment2:skitrak-common:jar:2.0-SNAPSHOT in the shaded jar.
+[INFO] Including com.google.code.gson:gson:jar:2.10.1 in the shaded jar.
+[INFO] Including com.rabbitmq:amqp-client:jar:5.24.0 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:1.7.36 in the shaded jar.
+[INFO] Including org.xerial:sqlite-jdbc:jar:3.50.3.0 in the shaded jar.
+[INFO] Including org.postgresql:postgresql:jar:42.7.13 in the shaded jar.
+[INFO] Including org.checkerframework:checker-qual:jar:3.55.1 in the shaded jar.
+[INFO] Including com.zaxxer:HikariCP:jar:5.1.0 in the shaded jar.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] HikariCP-5.1.0.jar, amqp-client-5.24.0.jar, checker-qual-3.55.1.jar, consumer-v3.jar, gson-2.10.1.jar, postgresql-42.7.13.jar, skitrak-common-2.0-SNAPSHOT.jar, slf4j-api-1.7.36.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] gson-2.10.1.jar, sqlite-jdbc-3.50.3.0.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /Users/anne/Desktop/CS6650distributedsystem/consumer-v3/target/consumer-v3.jar with /Users/anne/Desktop/CS6650distributedsystem/consumer-v3/target/skitrak-consumer-v3-2.0-SNAPSHOT-shaded.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for skitrak-parent 2.0-SNAPSHOT:
+[INFO] 
+[INFO] skitrak-parent ..................................... SUCCESS [  0.002 s]
+[INFO] skitrak-common ..................................... SUCCESS [  3.947 s]
+[INFO] server-v2 .......................................... SUCCESS [  4.584 s]
+[INFO] skitrak-consumer ................................... SUCCESS [  5.309 s]
+[INFO] client-v2 .......................................... SUCCESS [ 11.567 s]
+[INFO] skitrak-consumer-v3 ................................ SUCCESS [  8.011 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.481 s
+[INFO] Finished at: 2026-11-27T15:31:44-08:00
+[INFO] ------------------------------------------------------------------------

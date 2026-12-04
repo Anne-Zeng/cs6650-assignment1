@@ -1,0 +1,12 @@
+2026-11-27 23:01:41.325 UTC [26] LOG:  checkpoint complete: wrote 7103 buffers (43.4%); 0 WAL file(s) added, 0 removed, 29 recycled; write=269.548 s, sync=0.915 s, total=270.831 s; sync files=58, longest=0.224 s, average=0.016 s; distance=475476 kB, estimate=512705 kB; lsn=0/70240548, redo lsn=0/5D2ECB48
+2026-11-27 23:02:10.243 UTC [26] LOG:  checkpoint starting: time
+2026-11-27 23:06:42.022 UTC [26] LOG:  checkpoint complete: wrote 3941 buffers (24.1%); 0 WAL file(s) added, 0 removed, 21 recycled; write=269.394 s, sync=1.325 s, total=271.778 s; sync files=42, longest=0.242 s, average=0.032 s; distance=350309 kB, estimate=496465 kB; lsn=0/8E67EEA8, redo lsn=0/729062C0
+2026-11-27 23:07:10.556 UTC [26] LOG:  checkpoint starting: time
+2026-11-27 23:11:15.675 UTC [26] LOG:  checkpoint complete: wrote 3360 buffers (20.5%); 0 WAL file(s) added, 0 removed, 29 recycled; write=243.165 s, sync=1.052 s, total=245.120 s; sync files=33, longest=0.209 s, average=0.032 s; distance=479251 kB, estimate=494744 kB; lsn=0/AD901230, redo lsn=0/8FD0B020
+2026-11-27 23:11:48.521 UTC [26] LOG:  checkpoint starting: wal
+2026-11-27 23:15:19.583 UTC [26] LOG:  checkpoint complete: wrote 3079 buffers (18.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=210.156 s, sync=0.527 s, total=211.057 s; sync files=29, longest=0.118 s, average=0.019 s; distance=527589 kB, estimate=527589 kB; lsn=0/CDBA2BA0, redo lsn=0/B00445B0
+2026-11-27 23:16:42.496 UTC [26] LOG:  checkpoint starting: wal
+2026-11-27 23:21:12.985 UTC [26] LOG:  checkpoint complete: wrote 2616 buffers (16.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=269.528 s, sync=0.623 s, total=270.485 s; sync files=30, longest=0.081 s, average=0.021 s; distance=540466 kB, estimate=540466 kB; lsn=0/EAF05D28, redo lsn=0/D1010EF0
+2026-11-27 23:21:42.200 UTC [26] LOG:  checkpoint starting: time
+2026-11-27 23:26:12.487 UTC [26] LOG:  checkpoint complete: wrote 2505 buffers (15.3%); 0 WAL file(s) added, 0 removed, 27 recycled; write=269.859 s, sync=0.130 s, total=270.284 s; sync files=24, longest=0.054 s, average=0.006 s; distance=443308 kB, estimate=530750 kB; lsn=1/4373660, redo lsn=0/EC0FBF98
+2026-11-27 23:26:42.444 UTC [26] LOG:  checkpoint starting: time

@@ -32,22 +32,32 @@ public class SwipeGenerator implements Runnable {
     this.dayID = dayID;
   }
 
-  //生成事件并放入队列
+  static final class Sequence {
+    private final Random random;
+    private final int resortCount, seasonID, dayID;
+    private int remaining;
+
+    Sequence(int count, int resorts, int season, int day, long seed) {
+      remaining = count;
+      resortCount = resorts;
+      seasonID = season;
+      dayID = day;
+      random = new Random(seed);
+    }
+
+    synchronized int remaining() { return remaining; }
+
+    synchronized SwipeEvent next() {
+      if (remaining == 0) return null;
+      remaining--;
+      return new SwipeEvent(random.nextInt(resortCount) + 1, seasonID, dayID,
+          random.nextInt(100000) + 1, random.nextInt(360) + 1, random.nextInt(40) + 1);
+    }
+  }
+
   @Override
   public void run() {
-    Random random = new Random(seed);
-
-    for (int i = 0; i < eventCount; i++) {
-      SwipeEvent event = new SwipeEvent(
-          random.nextInt(resortCount) + 1,
-          seasonID,
-          dayID,
-          random.nextInt(100000) + 1,
-          random.nextInt(360) + 1,
-          random.nextInt(40) + 1
-      );
-
-      queue.add(event);
-    }
+    Sequence sequence = new Sequence(eventCount, resortCount, seasonID, dayID, seed);
+    for (SwipeEvent event; (event = sequence.next()) != null;) queue.add(event);
   }
 }

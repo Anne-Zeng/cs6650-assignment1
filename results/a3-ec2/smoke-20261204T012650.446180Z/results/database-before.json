@@ -1,0 +1,59 @@
+{
+  "consistency": "eventual; persisted data only; no default read-your-own-writes guarantee",
+  "snapshot": {
+    "queried_at": "2026-12-04T01:26:54.693122Z"
+  },
+  "window": {
+    "endExclusive": "2026-12-04T01:26:54.686419Z",
+    "timeBasis": "ingest reception timestamp; not synthetic run_minute",
+    "startInclusive": "2026-12-04T00:26:54.686419Z"
+  },
+  "scope": {
+    "dayID": 1,
+    "resortID": 1,
+    "skierID": 1,
+    "season": 2026,
+    "topN": 100
+  },
+  "skierStats": [],
+  "skierTotals": {
+    "runs": 0,
+    "vertical": 0
+  },
+  "favoriteLift": [],
+  "leaderboard": [],
+  "visitedResorts": [],
+  "activeSkiers": [
+    {
+      "unique_skiers": 0
+    }
+  ],
+  "swipesPerSecond": [],
+  "swipesPerMinute": [],
+  "mostActiveSkiers": [],
+  "yesterdayByResort": {
+    "timeZone": "UTC",
+    "resorts": [],
+    "date": "2026-12-03",
+    "lastUpdatedAt": "2026-12-04T01:25:44.113326Z"
+  },
+  "mostActiveResorts": [],
+  "participation": [],
+  "swipesPerSecondTruncated": false,
+  "swipesPerMinuteTruncated": false,
+  "persistedEvents": {
+    "count": 0
+  },
+  "queryLatencyMs": {
+    "skierStats": 5.166996,
+    "leaderboard": 1.876201,
+    "visitedResorts": 0.7937,
+    "activeSkiers": 4.920313,
+    "swipesPerSecond": 2.207323,
+    "swipesPerMinute": 0.830405,
+    "mostActiveSkiers": 0.836374,
+    "yesterdayByResort": 2.762448,
+    "mostActiveResorts": 0.962311,
+    "participation": 2.052157
+  }
+}

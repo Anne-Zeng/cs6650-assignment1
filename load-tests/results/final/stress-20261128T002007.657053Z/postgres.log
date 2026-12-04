@@ -1,0 +1,32 @@
+2026-11-28 00:20:55.316 UTC [26] LOG:  checkpoint complete: wrote 28287 buffers (57.6%); 0 WAL file(s) added, 0 removed, 33 recycled; write=124.635 s, sync=1.001 s, total=126.151 s; sync files=33, longest=0.237 s, average=0.031 s; distance=540477 kB, estimate=540826 kB; lsn=3/8EBB0E60, redo lsn=3/7100DDB0
+2026-11-28 00:21:27.102 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:22:39.298 UTC [26] LOG:  checkpoint complete: wrote 33608 buffers (68.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=69.023 s, sync=2.078 s, total=72.196 s; sync files=33, longest=0.437 s, average=0.063 s; distance=540830 kB, estimate=540830 kB; lsn=3/AFC49078, redo lsn=3/920357C8
+2026-11-28 00:23:02.358 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:24:28.342 UTC [26] LOG:  checkpoint complete: wrote 31709 buffers (64.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=85.206 s, sync=0.300 s, total=85.985 s; sync files=30, longest=0.081 s, average=0.010 s; distance=540580 kB, estimate=540805 kB; lsn=3/D0BB9CC0, redo lsn=3/B301E800
+2026-11-28 00:24:57.951 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:26:21.539 UTC [26] LOG:  checkpoint complete: wrote 32147 buffers (65.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=81.193 s, sync=1.088 s, total=83.589 s; sync files=34, longest=0.230 s, average=0.032 s; distance=540676 kB, estimate=540792 kB; lsn=3/F1C3FFF8, redo lsn=3/D401F868
+2026-11-28 00:26:44.502 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:29:55.042 UTC [26] LOG:  checkpoint complete: wrote 30997 buffers (63.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=189.238 s, sync=0.601 s, total=190.543 s; sync files=33, longest=0.105 s, average=0.019 s; distance=540671 kB, estimate=540780 kB; lsn=4/12C233E8, redo lsn=3/F501F800
+2026-11-28 00:30:54.801 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:32:04.809 UTC [26] LOG:  checkpoint complete: wrote 30853 buffers (62.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=68.621 s, sync=1.067 s, total=70.015 s; sync files=33, longest=0.487 s, average=0.033 s; distance=540593 kB, estimate=540761 kB; lsn=4/33C5CFE0, redo lsn=4/1600BF70
+2026-11-28 00:32:22.648 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:33:17.469 UTC [26] LOG:  checkpoint complete: wrote 32853 buffers (66.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=53.304 s, sync=1.342 s, total=54.822 s; sync files=34, longest=0.283 s, average=0.040 s; distance=540763 kB, estimate=540763 kB; lsn=4/54C98C78, redo lsn=4/37022EE8
+2026-11-28 00:33:39.742 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:34:42.552 UTC [26] LOG:  checkpoint complete: wrote 28989 buffers (59.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=61.310 s, sync=1.038 s, total=62.811 s; sync files=59, longest=0.531 s, average=0.018 s; distance=540999 kB, estimate=540999 kB; lsn=4/75D0EF90, redo lsn=4/58074D98
+2026-11-28 00:34:58.058 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:35:45.709 UTC [26] LOG:  checkpoint complete: wrote 28504 buffers (58.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=46.731 s, sync=0.380 s, total=47.653 s; sync files=40, longest=0.174 s, average=0.010 s; distance=540943 kB, estimate=540994 kB; lsn=4/96EC1088, redo lsn=4/790B8D10
+2026-11-28 00:35:49.499 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:36:27.998 UTC [26] LOG:  checkpoint complete: wrote 31136 buffers (63.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=37.468 s, sync=0.943 s, total=38.500 s; sync files=33, longest=0.241 s, average=0.029 s; distance=541586 kB, estimate=541586 kB; lsn=4/B7DECB80, redo lsn=4/9A19D7B0
+2026-11-28 00:36:43.500 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:37:42.867 UTC [26] LOG:  checkpoint complete: wrote 27055 buffers (55.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=57.399 s, sync=1.484 s, total=59.368 s; sync files=36, longest=0.529 s, average=0.042 s; distance=539237 kB, estimate=541351 kB; lsn=4/D8C6C730, redo lsn=4/BB036BB8
+2026-11-28 00:38:02.513 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:38:54.765 UTC [26] LOG:  checkpoint complete: wrote 27735 buffers (56.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.064 s, sync=1.054 s, total=52.253 s; sync files=34, longest=0.400 s, average=0.031 s; distance=540588 kB, estimate=541275 kB; lsn=4/F9C6D0D0, redo lsn=4/DC021E40
+2026-11-28 00:39:18.095 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:40:13.833 UTC [26] LOG:  checkpoint complete: wrote 28681 buffers (58.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=54.167 s, sync=0.793 s, total=55.739 s; sync files=33, longest=0.164 s, average=0.024 s; distance=540645 kB, estimate=541212 kB; lsn=5/1ACAE920, redo lsn=4/FD01B408
+2026-11-28 00:40:36.812 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:41:32.379 UTC [26] LOG:  checkpoint complete: wrote 27701 buffers (56.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=52.673 s, sync=1.359 s, total=55.568 s; sync files=31, longest=0.414 s, average=0.044 s; distance=540751 kB, estimate=541166 kB; lsn=5/3BD93028, redo lsn=5/1E02F158
+2026-11-28 00:41:51.619 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:42:41.194 UTC [26] LOG:  checkpoint complete: wrote 28089 buffers (57.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=48.167 s, sync=1.288 s, total=49.575 s; sync files=33, longest=0.253 s, average=0.040 s; distance=541145 kB, estimate=541164 kB; lsn=5/5CCD77E0, redo lsn=5/3F0A58F8
+2026-11-28 00:42:59.922 UTC [26] LOG:  checkpoint starting: wal
+2026-11-28 00:43:58.836 UTC [26] LOG:  checkpoint complete: wrote 27091 buffers (55.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=56.617 s, sync=1.000 s, total=58.915 s; sync files=31, longest=0.275 s, average=0.033 s; distance=540281 kB, estimate=541076 kB; lsn=5/7DC42F98, redo lsn=5/60044050
+2026-11-28 00:44:17.990 UTC [26] LOG:  checkpoint starting: wal

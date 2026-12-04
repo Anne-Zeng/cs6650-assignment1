@@ -1,0 +1,24 @@
+# Isolated grading-fix test stack: use -p skitrak-fixes, not the normal project volumes/ports.
+services:
+  rabbitmq:
+    ports: !override ["127.0.0.1:18172:15672"]
+  consumer:
+    ports: !override ["127.0.0.1:18181:8081"]
+  ingest1:
+    ports: !override ["127.0.0.1:18180:8080"]
+  ingest2:
+    ports: !override ["127.0.0.1:18182:8080"]
+  ingest3:
+    extends:
+      file: compose.yaml
+      service: ingest1
+    environment:
+      SERVER_ID: ingest3
+    ports: !override ["127.0.0.1:18183:8080"]
+  ingest4:
+    extends:
+      file: compose.yaml
+      service: ingest1
+    environment:
+      SERVER_ID: ingest4
+    ports: !override ["127.0.0.1:18184:8080"]

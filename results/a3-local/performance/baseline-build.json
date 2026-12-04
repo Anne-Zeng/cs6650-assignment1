@@ -1,0 +1,7 @@
+{
+  "client-v2/target/client-v2.jar": "6db91af7e654567db85f4e361b638546eada9bb50fdf9610117533298270bd3c",
+  "consumer-v3/target/consumer-v3.jar": "2bacb7cde5c24b6b8f5d57dbc692b300caeeb18e57010153b74c08b0b42909ae",
+  "server-v2/target/ROOT.war": "acd80d91b3da0941db894493a7d81a328c4da6d8e3689b1a0ffe50d2b0de3287",
+  "deployment/compose.a3.yaml": "5cd80203c954f459fbb498704407e16660235a176b759c2dffab49ce9d84394a",
+  "load-tests/configs/httpd-local.conf": "3069b1c79bbb04525b545895596b72fd5399d270dc5e31cde055b3121fc3f780"
+}

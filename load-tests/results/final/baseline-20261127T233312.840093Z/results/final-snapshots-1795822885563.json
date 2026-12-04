@@ -1,0 +1,1092 @@
+{
+  "1": {
+    "resortID": "1",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:23.249908Z",
+    "version": 883,
+    "processed": 229379,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "1099",
+        "vertical": 9587
+      },
+      {
+        "rank": 2,
+        "skierID": "40195",
+        "vertical": 9249
+      },
+      {
+        "rank": 3,
+        "skierID": "33602",
+        "vertical": 8966
+      },
+      {
+        "rank": 4,
+        "skierID": "2653",
+        "vertical": 8409
+      },
+      {
+        "rank": 5,
+        "skierID": "87938",
+        "vertical": 8357
+      },
+      {
+        "rank": 6,
+        "skierID": "34376",
+        "vertical": 7651
+      },
+      {
+        "rank": 7,
+        "skierID": "41467",
+        "vertical": 7366
+      },
+      {
+        "rank": 8,
+        "skierID": "13578",
+        "vertical": 7276
+      },
+      {
+        "rank": 9,
+        "skierID": "89211",
+        "vertical": 7225
+      },
+      {
+        "rank": 10,
+        "skierID": "94376",
+        "vertical": 7170
+      },
+      {
+        "rank": 11,
+        "skierID": "72177",
+        "vertical": 7103
+      },
+      {
+        "rank": 12,
+        "skierID": "91938",
+        "vertical": 7086
+      },
+      {
+        "rank": 13,
+        "skierID": "75452",
+        "vertical": 7052
+      },
+      {
+        "rank": 14,
+        "skierID": "92794",
+        "vertical": 6887
+      },
+      {
+        "rank": 15,
+        "skierID": "56048",
+        "vertical": 6778
+      },
+      {
+        "rank": 16,
+        "skierID": "95237",
+        "vertical": 6742
+      },
+      {
+        "rank": 17,
+        "skierID": "43794",
+        "vertical": 6633
+      },
+      {
+        "rank": 18,
+        "skierID": "61544",
+        "vertical": 6630
+      },
+      {
+        "rank": 19,
+        "skierID": "8592",
+        "vertical": 6609
+      },
+      {
+        "rank": 20,
+        "skierID": "24257",
+        "vertical": 6600
+      }
+    ]
+  },
+  "2": {
+    "resortID": "2",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:23.651371Z",
+    "version": 970,
+    "processed": 231118,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "72702",
+        "vertical": 8904
+      },
+      {
+        "rank": 2,
+        "skierID": "8068",
+        "vertical": 8682
+      },
+      {
+        "rank": 3,
+        "skierID": "98606",
+        "vertical": 8682
+      },
+      {
+        "rank": 4,
+        "skierID": "1036",
+        "vertical": 8304
+      },
+      {
+        "rank": 5,
+        "skierID": "71322",
+        "vertical": 8192
+      },
+      {
+        "rank": 6,
+        "skierID": "35686",
+        "vertical": 8088
+      },
+      {
+        "rank": 7,
+        "skierID": "876",
+        "vertical": 8047
+      },
+      {
+        "rank": 8,
+        "skierID": "90228",
+        "vertical": 7704
+      },
+      {
+        "rank": 9,
+        "skierID": "95778",
+        "vertical": 7572
+      },
+      {
+        "rank": 10,
+        "skierID": "38009",
+        "vertical": 7441
+      },
+      {
+        "rank": 11,
+        "skierID": "42866",
+        "vertical": 7408
+      },
+      {
+        "rank": 12,
+        "skierID": "96261",
+        "vertical": 7204
+      },
+      {
+        "rank": 13,
+        "skierID": "36758",
+        "vertical": 7127
+      },
+      {
+        "rank": 14,
+        "skierID": "74047",
+        "vertical": 7110
+      },
+      {
+        "rank": 15,
+        "skierID": "36499",
+        "vertical": 7005
+      },
+      {
+        "rank": 16,
+        "skierID": "48233",
+        "vertical": 6982
+      },
+      {
+        "rank": 17,
+        "skierID": "5192",
+        "vertical": 6930
+      },
+      {
+        "rank": 18,
+        "skierID": "86871",
+        "vertical": 6808
+      },
+      {
+        "rank": 19,
+        "skierID": "86210",
+        "vertical": 6800
+      },
+      {
+        "rank": 20,
+        "skierID": "5326",
+        "vertical": 6716
+      }
+    ]
+  },
+  "3": {
+    "resortID": "3",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:23.750989Z",
+    "version": 881,
+    "processed": 230259,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "63867",
+        "vertical": 9940
+      },
+      {
+        "rank": 2,
+        "skierID": "3791",
+        "vertical": 9570
+      },
+      {
+        "rank": 3,
+        "skierID": "32553",
+        "vertical": 8617
+      },
+      {
+        "rank": 4,
+        "skierID": "86629",
+        "vertical": 8409
+      },
+      {
+        "rank": 5,
+        "skierID": "62907",
+        "vertical": 8202
+      },
+      {
+        "rank": 6,
+        "skierID": "34988",
+        "vertical": 7855
+      },
+      {
+        "rank": 7,
+        "skierID": "40399",
+        "vertical": 7560
+      },
+      {
+        "rank": 8,
+        "skierID": "96068",
+        "vertical": 7420
+      },
+      {
+        "rank": 9,
+        "skierID": "21233",
+        "vertical": 7307
+      },
+      {
+        "rank": 10,
+        "skierID": "6047",
+        "vertical": 7226
+      },
+      {
+        "rank": 11,
+        "skierID": "83255",
+        "vertical": 7138
+      },
+      {
+        "rank": 12,
+        "skierID": "82371",
+        "vertical": 7057
+      },
+      {
+        "rank": 13,
+        "skierID": "24599",
+        "vertical": 6957
+      },
+      {
+        "rank": 14,
+        "skierID": "41463",
+        "vertical": 6926
+      },
+      {
+        "rank": 15,
+        "skierID": "30598",
+        "vertical": 6912
+      },
+      {
+        "rank": 16,
+        "skierID": "68129",
+        "vertical": 6897
+      },
+      {
+        "rank": 17,
+        "skierID": "90979",
+        "vertical": 6846
+      },
+      {
+        "rank": 18,
+        "skierID": "80308",
+        "vertical": 6792
+      },
+      {
+        "rank": 19,
+        "skierID": "5075",
+        "vertical": 6766
+      },
+      {
+        "rank": 20,
+        "skierID": "30967",
+        "vertical": 6711
+      }
+    ]
+  },
+  "4": {
+    "resortID": "4",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:22.959077Z",
+    "version": 949,
+    "processed": 232196,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "66763",
+        "vertical": 8657
+      },
+      {
+        "rank": 2,
+        "skierID": "81805",
+        "vertical": 8475
+      },
+      {
+        "rank": 3,
+        "skierID": "59883",
+        "vertical": 8354
+      },
+      {
+        "rank": 4,
+        "skierID": "15202",
+        "vertical": 8256
+      },
+      {
+        "rank": 5,
+        "skierID": "29621",
+        "vertical": 7968
+      },
+      {
+        "rank": 6,
+        "skierID": "35886",
+        "vertical": 7801
+      },
+      {
+        "rank": 7,
+        "skierID": "59139",
+        "vertical": 7734
+      },
+      {
+        "rank": 8,
+        "skierID": "83589",
+        "vertical": 7488
+      },
+      {
+        "rank": 9,
+        "skierID": "26360",
+        "vertical": 7395
+      },
+      {
+        "rank": 10,
+        "skierID": "16892",
+        "vertical": 7383
+      },
+      {
+        "rank": 11,
+        "skierID": "66062",
+        "vertical": 7314
+      },
+      {
+        "rank": 12,
+        "skierID": "96887",
+        "vertical": 7289
+      },
+      {
+        "rank": 13,
+        "skierID": "43096",
+        "vertical": 7257
+      },
+      {
+        "rank": 14,
+        "skierID": "87771",
+        "vertical": 7184
+      },
+      {
+        "rank": 15,
+        "skierID": "65536",
+        "vertical": 7063
+      },
+      {
+        "rank": 16,
+        "skierID": "59758",
+        "vertical": 7013
+      },
+      {
+        "rank": 17,
+        "skierID": "53522",
+        "vertical": 6987
+      },
+      {
+        "rank": 18,
+        "skierID": "75100",
+        "vertical": 6888
+      },
+      {
+        "rank": 19,
+        "skierID": "3212",
+        "vertical": 6825
+      },
+      {
+        "rank": 20,
+        "skierID": "17436",
+        "vertical": 6824
+      }
+    ]
+  },
+  "5": {
+    "resortID": "5",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:22.958833Z",
+    "version": 967,
+    "processed": 230469,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "56544",
+        "vertical": 11002
+      },
+      {
+        "rank": 2,
+        "skierID": "72391",
+        "vertical": 10016
+      },
+      {
+        "rank": 3,
+        "skierID": "84294",
+        "vertical": 9590
+      },
+      {
+        "rank": 4,
+        "skierID": "7374",
+        "vertical": 8858
+      },
+      {
+        "rank": 5,
+        "skierID": "47206",
+        "vertical": 7823
+      },
+      {
+        "rank": 6,
+        "skierID": "58187",
+        "vertical": 7651
+      },
+      {
+        "rank": 7,
+        "skierID": "55298",
+        "vertical": 7560
+      },
+      {
+        "rank": 8,
+        "skierID": "38058",
+        "vertical": 7555
+      },
+      {
+        "rank": 9,
+        "skierID": "7194",
+        "vertical": 7393
+      },
+      {
+        "rank": 10,
+        "skierID": "52149",
+        "vertical": 7250
+      },
+      {
+        "rank": 11,
+        "skierID": "9725",
+        "vertical": 7231
+      },
+      {
+        "rank": 12,
+        "skierID": "22849",
+        "vertical": 7219
+      },
+      {
+        "rank": 13,
+        "skierID": "54974",
+        "vertical": 7215
+      },
+      {
+        "rank": 14,
+        "skierID": "62820",
+        "vertical": 7146
+      },
+      {
+        "rank": 15,
+        "skierID": "95415",
+        "vertical": 7111
+      },
+      {
+        "rank": 16,
+        "skierID": "96025",
+        "vertical": 7055
+      },
+      {
+        "rank": 17,
+        "skierID": "72766",
+        "vertical": 6978
+      },
+      {
+        "rank": 18,
+        "skierID": "23603",
+        "vertical": 6968
+      },
+      {
+        "rank": 19,
+        "skierID": "46260",
+        "vertical": 6938
+      },
+      {
+        "rank": 20,
+        "skierID": "43423",
+        "vertical": 6927
+      }
+    ]
+  },
+  "6": {
+    "resortID": "6",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:23.526183Z",
+    "version": 983,
+    "processed": 231212,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "68478",
+        "vertical": 8848
+      },
+      {
+        "rank": 2,
+        "skierID": "11989",
+        "vertical": 8086
+      },
+      {
+        "rank": 3,
+        "skierID": "23587",
+        "vertical": 7606
+      },
+      {
+        "rank": 4,
+        "skierID": "42392",
+        "vertical": 7605
+      },
+      {
+        "rank": 5,
+        "skierID": "81822",
+        "vertical": 7376
+      },
+      {
+        "rank": 6,
+        "skierID": "2577",
+        "vertical": 7232
+      },
+      {
+        "rank": 7,
+        "skierID": "38107",
+        "vertical": 7213
+      },
+      {
+        "rank": 8,
+        "skierID": "56034",
+        "vertical": 7212
+      },
+      {
+        "rank": 9,
+        "skierID": "91284",
+        "vertical": 7162
+      },
+      {
+        "rank": 10,
+        "skierID": "93751",
+        "vertical": 7122
+      },
+      {
+        "rank": 11,
+        "skierID": "31241",
+        "vertical": 7088
+      },
+      {
+        "rank": 12,
+        "skierID": "59010",
+        "vertical": 7007
+      },
+      {
+        "rank": 13,
+        "skierID": "23824",
+        "vertical": 6935
+      },
+      {
+        "rank": 14,
+        "skierID": "4854",
+        "vertical": 6843
+      },
+      {
+        "rank": 15,
+        "skierID": "44853",
+        "vertical": 6809
+      },
+      {
+        "rank": 16,
+        "skierID": "93781",
+        "vertical": 6801
+      },
+      {
+        "rank": 17,
+        "skierID": "11416",
+        "vertical": 6788
+      },
+      {
+        "rank": 18,
+        "skierID": "55015",
+        "vertical": 6773
+      },
+      {
+        "rank": 19,
+        "skierID": "18319",
+        "vertical": 6745
+      },
+      {
+        "rank": 20,
+        "skierID": "34752",
+        "vertical": 6685
+      }
+    ]
+  },
+  "7": {
+    "resortID": "7",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:24.932032Z",
+    "version": 879,
+    "processed": 231848,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "27174",
+        "vertical": 11050
+      },
+      {
+        "rank": 2,
+        "skierID": "15444",
+        "vertical": 10178
+      },
+      {
+        "rank": 3,
+        "skierID": "44070",
+        "vertical": 8811
+      },
+      {
+        "rank": 4,
+        "skierID": "32505",
+        "vertical": 8550
+      },
+      {
+        "rank": 5,
+        "skierID": "94093",
+        "vertical": 8084
+      },
+      {
+        "rank": 6,
+        "skierID": "36607",
+        "vertical": 8082
+      },
+      {
+        "rank": 7,
+        "skierID": "60898",
+        "vertical": 8011
+      },
+      {
+        "rank": 8,
+        "skierID": "2851",
+        "vertical": 7853
+      },
+      {
+        "rank": 9,
+        "skierID": "18343",
+        "vertical": 7815
+      },
+      {
+        "rank": 10,
+        "skierID": "48266",
+        "vertical": 7782
+      },
+      {
+        "rank": 11,
+        "skierID": "47629",
+        "vertical": 7616
+      },
+      {
+        "rank": 12,
+        "skierID": "56120",
+        "vertical": 7497
+      },
+      {
+        "rank": 13,
+        "skierID": "92261",
+        "vertical": 7253
+      },
+      {
+        "rank": 14,
+        "skierID": "51401",
+        "vertical": 7204
+      },
+      {
+        "rank": 15,
+        "skierID": "12709",
+        "vertical": 7167
+      },
+      {
+        "rank": 16,
+        "skierID": "92267",
+        "vertical": 7146
+      },
+      {
+        "rank": 17,
+        "skierID": "47339",
+        "vertical": 7142
+      },
+      {
+        "rank": 18,
+        "skierID": "81250",
+        "vertical": 7132
+      },
+      {
+        "rank": 19,
+        "skierID": "23200",
+        "vertical": 7123
+      },
+      {
+        "rank": 20,
+        "skierID": "87452",
+        "vertical": 7098
+      }
+    ]
+  },
+  "8": {
+    "resortID": "8",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:22.930276Z",
+    "version": 858,
+    "processed": 229534,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "23360",
+        "vertical": 9195
+      },
+      {
+        "rank": 2,
+        "skierID": "91641",
+        "vertical": 9180
+      },
+      {
+        "rank": 3,
+        "skierID": "40340",
+        "vertical": 9104
+      },
+      {
+        "rank": 4,
+        "skierID": "66650",
+        "vertical": 8220
+      },
+      {
+        "rank": 5,
+        "skierID": "71077",
+        "vertical": 8190
+      },
+      {
+        "rank": 6,
+        "skierID": "94378",
+        "vertical": 7988
+      },
+      {
+        "rank": 7,
+        "skierID": "1122",
+        "vertical": 7758
+      },
+      {
+        "rank": 8,
+        "skierID": "61229",
+        "vertical": 7756
+      },
+      {
+        "rank": 9,
+        "skierID": "34230",
+        "vertical": 7697
+      },
+      {
+        "rank": 10,
+        "skierID": "76624",
+        "vertical": 7659
+      },
+      {
+        "rank": 11,
+        "skierID": "24355",
+        "vertical": 7456
+      },
+      {
+        "rank": 12,
+        "skierID": "2461",
+        "vertical": 7386
+      },
+      {
+        "rank": 13,
+        "skierID": "38832",
+        "vertical": 7170
+      },
+      {
+        "rank": 14,
+        "skierID": "98155",
+        "vertical": 7158
+      },
+      {
+        "rank": 15,
+        "skierID": "50091",
+        "vertical": 7073
+      },
+      {
+        "rank": 16,
+        "skierID": "15686",
+        "vertical": 7063
+      },
+      {
+        "rank": 17,
+        "skierID": "34949",
+        "vertical": 7038
+      },
+      {
+        "rank": 18,
+        "skierID": "25264",
+        "vertical": 6954
+      },
+      {
+        "rank": 19,
+        "skierID": "8059",
+        "vertical": 6946
+      },
+      {
+        "rank": 20,
+        "skierID": "58582",
+        "vertical": 6925
+      }
+    ]
+  },
+  "9": {
+    "resortID": "9",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:22.973261Z",
+    "version": 1006,
+    "processed": 232159,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "18605",
+        "vertical": 14658
+      },
+      {
+        "rank": 2,
+        "skierID": "41286",
+        "vertical": 9016
+      },
+      {
+        "rank": 3,
+        "skierID": "23998",
+        "vertical": 8220
+      },
+      {
+        "rank": 4,
+        "skierID": "90742",
+        "vertical": 7911
+      },
+      {
+        "rank": 5,
+        "skierID": "40207",
+        "vertical": 7861
+      },
+      {
+        "rank": 6,
+        "skierID": "60659",
+        "vertical": 7861
+      },
+      {
+        "rank": 7,
+        "skierID": "88615",
+        "vertical": 7826
+      },
+      {
+        "rank": 8,
+        "skierID": "83023",
+        "vertical": 7816
+      },
+      {
+        "rank": 9,
+        "skierID": "36114",
+        "vertical": 7760
+      },
+      {
+        "rank": 10,
+        "skierID": "94919",
+        "vertical": 7736
+      },
+      {
+        "rank": 11,
+        "skierID": "60686",
+        "vertical": 7616
+      },
+      {
+        "rank": 12,
+        "skierID": "5408",
+        "vertical": 7434
+      },
+      {
+        "rank": 13,
+        "skierID": "12821",
+        "vertical": 7265
+      },
+      {
+        "rank": 14,
+        "skierID": "69631",
+        "vertical": 7250
+      },
+      {
+        "rank": 15,
+        "skierID": "68593",
+        "vertical": 7233
+      },
+      {
+        "rank": 16,
+        "skierID": "66201",
+        "vertical": 7124
+      },
+      {
+        "rank": 17,
+        "skierID": "93945",
+        "vertical": 7120
+      },
+      {
+        "rank": 18,
+        "skierID": "61541",
+        "vertical": 7079
+      },
+      {
+        "rank": 19,
+        "skierID": "68736",
+        "vertical": 7058
+      },
+      {
+        "rank": 20,
+        "skierID": "62135",
+        "vertical": 6941
+      }
+    ]
+  },
+  "10": {
+    "resortID": "10",
+    "dayID": "1",
+    "serverTimestamp": "2026-11-27T23:41:22.958776Z",
+    "version": 907,
+    "processed": 232626,
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "53654",
+        "vertical": 10607
+      },
+      {
+        "rank": 2,
+        "skierID": "51207",
+        "vertical": 8470
+      },
+      {
+        "rank": 3,
+        "skierID": "96279",
+        "vertical": 8206
+      },
+      {
+        "rank": 4,
+        "skierID": "9937",
+        "vertical": 8085
+      },
+      {
+        "rank": 5,
+        "skierID": "99408",
+        "vertical": 7990
+      },
+      {
+        "rank": 6,
+        "skierID": "72279",
+        "vertical": 7568
+      },
+      {
+        "rank": 7,
+        "skierID": "44304",
+        "vertical": 7375
+      },
+      {
+        "rank": 8,
+        "skierID": "98122",
+        "vertical": 7279
+      },
+      {
+        "rank": 9,
+        "skierID": "68297",
+        "vertical": 7251
+      },
+      {
+        "rank": 10,
+        "skierID": "40124",
+        "vertical": 7248
+      },
+      {
+        "rank": 11,
+        "skierID": "36421",
+        "vertical": 7220
+      },
+      {
+        "rank": 12,
+        "skierID": "91474",
+        "vertical": 7200
+      },
+      {
+        "rank": 13,
+        "skierID": "54424",
+        "vertical": 7191
+      },
+      {
+        "rank": 14,
+        "skierID": "99554",
+        "vertical": 7064
+      },
+      {
+        "rank": 15,
+        "skierID": "39001",
+        "vertical": 7004
+      },
+      {
+        "rank": 16,
+        "skierID": "45788",
+        "vertical": 6997
+      },
+      {
+        "rank": 17,
+        "skierID": "27175",
+        "vertical": 6950
+      },
+      {
+        "rank": 18,
+        "skierID": "43910",
+        "vertical": 6912
+      },
+      {
+        "rank": 19,
+        "skierID": "41369",
+        "vertical": 6904
+      },
+      {
+        "rank": 20,
+        "skierID": "40605",
+        "vertical": 6902
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "run": "results/a3-ec2/smoke-20261204T012650.446180Z",
+    "events": 10000,
+    "passed": true,
+    "threads": 32,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": {
+      "ingest-a3-1": 10000
+    },
+    "firstAttemptEpoch": 1796347615.373,
+    "lastResponseEpoch": 1796347641.362,
+    "sendingSeconds": 25.993,
+    "httpRps": 384.71,
+    "endToEndRps": 372.03,
+    "drainSeconds": 0.661,
+    "attempts": 10000,
+    "throttles": 0,
+    "httpMs": [
+      54.743,
+      258.909,
+      463.24
+    ],
+    "writeMs": [
+      100,
+      200,
+      200
+    ],
+    "persistenceLagMs": [
+      500,
+      1000,
+      1000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 15.67398119122257,
+    "dbRowsBefore": 0,
+    "dbRowsAfter": 10000,
+    "dbRowDelta": 10000,
+    "journalCompleted": 10000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 9,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 1.167003,
+      "leaderboard": 0.988891,
+      "visitedResorts": 3.608437,
+      "activeSkiers": 12.908712,
+      "swipesPerSecond": 6.166672,
+      "swipesPerMinute": 6.464992,
+      "mostActiveSkiers": 8.250012,
+      "yesterdayByResort": 1.081578,
+      "mostActiveResorts": 6.466848,
+      "participation": 14.626501
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 20.93,
+        "cpuPeak": 28.14,
+        "memoryMiBFirst": 50.68,
+        "memoryMiBLast": 72.8,
+        "memoryMiBPeak": 72.8,
+        "blockIoDeltaGB": [
+          0.0,
+          0.0566
+        ]
+      },
+      "consumer": {
+        "cpuMean": 44.83857142857143,
+        "cpuPeak": 55.23,
+        "memoryMiBFirst": 99.58,
+        "memoryMiBLast": 128.4,
+        "memoryMiBPeak": 128.4,
+        "blockIoDeltaGB": [
+          0.0,
+          0.28703
+        ]
+      }
+    },
+    "quarterDbRps": [
+      110.03493797218145,
+      283.0398420754202,
+      537.9566801028674,
+      592.1263397856379
+    ],
+    "dbBytesStart": 8206003.0,
+    "dbBytesEnd": 17127091.0,
+    "dbQpsMedian": 298.01272333468876,
+    "hitRatioMedian": 0.998139737696139,
+    "peakReady": 0.0,
+    "peakUnacked": 33.0,
+    "peakReadyPerResort": 0,
+    "peakPending": 285.0,
+    "maxAgeMs": 618.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 2,
+    "hostMinFreeGiB": 9.633613586425781
+  }
+]

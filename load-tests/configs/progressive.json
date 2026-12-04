@@ -1,0 +1,6 @@
+{
+ "baseline":{"events":500000,"threads":128},
+ "stress":{"events":1000000,"threads":512},
+ "endurance":{"durationSeconds":1800,"fractionOfMeasuredSustainedThroughput":0.8},
+ "notes":"run.py uses 128 baseline and 512 stress threads by default. Endurance needs --max-throughput from a completed DB measurement."
+}

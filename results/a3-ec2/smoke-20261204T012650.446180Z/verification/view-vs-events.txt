@@ -1,0 +1,5 @@
+ resort_date_groups | raw_scans | view_scans | view_vertical | mismatched_groups 
+--------------------+-----------+------------+---------------+-------------------
+                 10 |     10000 |      10000 |       2241909 |                 0
+(1 row)
+

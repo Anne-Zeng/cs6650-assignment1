@@ -1,0 +1,186 @@
+Pager usage is off.
+Timing is on.
+BEGIN
+Time: 1.257 ms
+Time: 14.102 ms
+      relname       | n_live_tup | n_dead_tup |       last_autoanalyze        |        last_autovacuum        
+--------------------+------------+------------+-------------------------------+-------------------------------
+ swipe_events       |    5771008 |          0 | 2026-11-28 01:02:13.350321+00 | 2026-11-28 01:17:09.439883+00
+ skier_minute_masks |     149486 |       9343 | 2026-11-28 01:17:36.900104+00 | 2026-11-28 01:00:57.886172+00
+ mask_coverage      |          1 |          1 |                               | 
+(3 rows)
+
+Time: 16.299 ms
+Read path before planner tuning
+                                                                                           QUERY PLAN                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=383659740.44..383659740.45 rows=1 width=32) (actual time=356.885..356.889 rows=1 loops=1)
+   Buffers: shared hit=36494 read=4
+   I/O Timings: shared read=1.461
+   ->  HashAggregate  (cost=383659735.44..383659737.44 rows=200 width=36) (actual time=356.845..356.858 rows=98 loops=1)
+         Group Key: m.block_id
+         Batches: 1  Memory Usage: 64kB
+         Buffers: shared hit=36494 read=4
+         I/O Timings: shared read=1.461
+         ->  Append  (cost=48.92..383110690.11 rows=36603022 width=156) (actual time=205.085..333.629 rows=57036 loops=1)
+               Buffers: shared hit=36494 read=4
+               I/O Timings: shared read=1.461
+               CTE limits
+                 ->  Seq Scan on mask_coverage  (cost=0.00..48.50 rows=2200 width=16) (actual time=204.920..204.923 rows=1 loops=1)
+                       Buffers: shared hit=1
+               ->  Nested Loop  (cost=0.42..1121400.00 rows=36563022 width=156) (actual time=205.084..296.394 rows=56840 loops=1)
+                     Buffers: shared hit=33349
+                     ->  CTE Scan on limits  (cost=0.00..44.00 rows=2200 width=16) (actual time=204.927..204.931 rows=1 loops=1)
+                           Buffers: shared hit=1
+                     ->  Index Scan using skier_minute_masks_pkey on skier_minute_masks m  (cost=0.42..343.51 rows=16620 width=156) (actual time=0.125..80.827 rows=56840 loops=1)
+                           Index Cond: ((bucket >= limits.lo) AND (bucket < limits.hi))
+                           Buffers: shared hit=33348
+               ->  HashAggregate  (cost=381805526.50..381806226.50 rows=40000 width=52) (actual time=32.492..32.721 rows=196 loops=1)
+                     Group Key: date_trunc('minute'::text, e.ingested_at, 'UTC'::text), ((e.skier_id / 1024))::integer
+                     Batches: 1  Memory Usage: 1681kB
+                     Buffers: shared hit=3145 read=4
+                     I/O Timings: shared read=1.461
+                     ->  Result  (cost=0.43..286414500.00 rows=5450915800 width=20) (actual time=0.531..24.212 rows=32793 loops=1)
+                           Buffers: shared hit=3145 read=4
+                           I/O Timings: shared read=1.461
+                           ->  Append  (cost=0.43..191023473.50 rows=5450915800 width=16) (actual time=0.493..12.195 rows=32793 loops=1)
+                                 Buffers: shared hit=3145 read=4
+                                 I/O Timings: shared read=1.461
+                                 ->  Nested Loop  (cost=0.43..36524129.50 rows=1213447400 width=16) (actual time=0.493..7.517 rows=28856 loops=1)
+                                       Buffers: shared hit=144 read=4
+                                       I/O Timings: shared read=1.461
+                                       ->  CTE Scan on limits limits_1  (cost=0.00..44.00 rows=2200 width=8) (actual time=0.001..0.003 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e  (cost=0.43..11086.19 rows=551567 width=16) (actual time=0.449..5.397 rows=28856 loops=1)
+                                             Index Cond: ((ingested_at < limits_1.lo) AND (ingested_at >= '2026-11-28 00:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=144 read=4
+                                             I/O Timings: shared read=1.461
+                                 ->  Nested Loop  (cost=0.43..127244765.00 rows=4237468400 width=16) (actual time=0.093..2.791 rows=3937 loops=1)
+                                       Buffers: shared hit=3001
+                                       ->  CTE Scan on limits limits_2  (cost=0.00..44.00 rows=2200 width=16) (actual time=0.000..0.001 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e_1  (cost=0.43..38577.29 rows=1926122 width=16) (actual time=0.057..2.466 rows=3937 loops=1)
+                                             Index Cond: ((ingested_at >= GREATEST(limits_2.lo, limits_2.hi)) AND (ingested_at < '2026-11-28 01:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 3937
+                                             Buffers: shared hit=3001
+ Planning:
+   Buffers: shared hit=345 read=11
+   I/O Timings: shared read=5.172
+ Planning Time: 8.510 ms
+ JIT:
+   Functions: 25
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.798 ms (Deform 0.329 ms), Inlining 93.945 ms, Optimization 54.696 ms, Emission 56.325 ms, Total 206.764 ms
+ Execution Time: 430.016 ms
+(57 rows)
+
+Time: 442.032 ms
+Same limits and data, JIT disabled
+SET
+Time: 0.464 ms
+                                                                                           QUERY PLAN                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=383659740.44..383659740.45 rows=1 width=32) (actual time=69.367..69.371 rows=1 loops=1)
+   Buffers: shared hit=36498
+   ->  HashAggregate  (cost=383659735.44..383659737.44 rows=200 width=36) (actual time=69.347..69.360 rows=98 loops=1)
+         Group Key: m.block_id
+         Batches: 1  Memory Usage: 64kB
+         Buffers: shared hit=36498
+         ->  Append  (cost=48.92..383110690.11 rows=36603022 width=156) (actual time=0.038..56.524 rows=57036 loops=1)
+               Buffers: shared hit=36498
+               CTE limits
+                 ->  Seq Scan on mask_coverage  (cost=0.00..48.50 rows=2200 width=16) (actual time=0.014..0.016 rows=1 loops=1)
+                       Buffers: shared hit=1
+               ->  Nested Loop  (cost=0.42..1121400.00 rows=36563022 width=156) (actual time=0.038..21.771 rows=56840 loops=1)
+                     Buffers: shared hit=33349
+                     ->  CTE Scan on limits  (cost=0.00..44.00 rows=2200 width=16) (actual time=0.017..0.020 rows=1 loops=1)
+                           Buffers: shared hit=1
+                     ->  Index Scan using skier_minute_masks_pkey on skier_minute_masks m  (cost=0.42..343.51 rows=16620 width=156) (actual time=0.018..16.175 rows=56840 loops=1)
+                           Index Cond: ((bucket >= limits.lo) AND (bucket < limits.hi))
+                           Buffers: shared hit=33348
+               ->  HashAggregate  (cost=381805526.50..381806226.50 rows=40000 width=52) (actual time=30.954..31.178 rows=196 loops=1)
+                     Group Key: date_trunc('minute'::text, e.ingested_at, 'UTC'::text), ((e.skier_id / 1024))::integer
+                     Batches: 1  Memory Usage: 1681kB
+                     Buffers: shared hit=3149
+                     ->  Result  (cost=0.43..286414500.00 rows=5450915800 width=20) (actual time=0.038..21.783 rows=32793 loops=1)
+                           Buffers: shared hit=3149
+                           ->  Append  (cost=0.43..191023473.50 rows=5450915800 width=16) (actual time=0.027..8.083 rows=32793 loops=1)
+                                 Buffers: shared hit=3149
+                                 ->  Nested Loop  (cost=0.43..36524129.50 rows=1213447400 width=16) (actual time=0.027..4.632 rows=28856 loops=1)
+                                       Buffers: shared hit=148
+                                       ->  CTE Scan on limits limits_1  (cost=0.00..44.00 rows=2200 width=8) (actual time=0.000..0.002 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e  (cost=0.43..11086.19 rows=551567 width=16) (actual time=0.023..2.437 rows=28856 loops=1)
+                                             Index Cond: ((ingested_at < limits_1.lo) AND (ingested_at >= '2026-11-28 00:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=148
+                                 ->  Nested Loop  (cost=0.43..127244765.00 rows=4237468400 width=16) (actual time=0.028..1.398 rows=3937 loops=1)
+                                       Buffers: shared hit=3001
+                                       ->  CTE Scan on limits limits_2  (cost=0.00..44.00 rows=2200 width=16) (actual time=0.001..0.002 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e_1  (cost=0.43..38577.29 rows=1926122 width=16) (actual time=0.023..1.090 rows=3937 loops=1)
+                                             Index Cond: ((ingested_at >= GREATEST(limits_2.lo, limits_2.hi)) AND (ingested_at < '2026-11-28 01:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 3937
+                                             Buffers: shared hit=3001
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.674 ms
+ Execution Time: 70.020 ms
+(44 rows)
+
+Time: 71.313 ms
+Same limits and data, JIT enabled, repeat
+SET
+Time: 0.158 ms
+                                                                                           QUERY PLAN                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=383659740.44..383659740.45 rows=1 width=32) (actual time=444.587..444.595 rows=1 loops=1)
+   Buffers: shared hit=36498
+   ->  HashAggregate  (cost=383659735.44..383659737.44 rows=200 width=36) (actual time=444.537..444.555 rows=98 loops=1)
+         Group Key: m.block_id
+         Batches: 1  Memory Usage: 64kB
+         Buffers: shared hit=36498
+         ->  Append  (cost=48.92..383110690.11 rows=36603022 width=156) (actual time=336.464..421.810 rows=57036 loops=1)
+               Buffers: shared hit=36498
+               CTE limits
+                 ->  Seq Scan on mask_coverage  (cost=0.00..48.50 rows=2200 width=16) (actual time=336.356..336.367 rows=1 loops=1)
+                       Buffers: shared hit=1
+               ->  Nested Loop  (cost=0.42..1121400.00 rows=36563022 width=156) (actual time=336.464..375.605 rows=56840 loops=1)
+                     Buffers: shared hit=33349
+                     ->  CTE Scan on limits  (cost=0.00..44.00 rows=2200 width=16) (actual time=336.366..336.383 rows=1 loops=1)
+                           Buffers: shared hit=1
+                     ->  Index Scan using skier_minute_masks_pkey on skier_minute_masks m  (cost=0.42..343.51 rows=16620 width=156) (actual time=0.054..30.983 rows=56840 loops=1)
+                           Index Cond: ((bucket >= limits.lo) AND (bucket < limits.hi))
+                           Buffers: shared hit=33348
+               ->  HashAggregate  (cost=381805526.50..381806226.50 rows=40000 width=52) (actual time=40.549..40.855 rows=196 loops=1)
+                     Group Key: date_trunc('minute'::text, e.ingested_at, 'UTC'::text), ((e.skier_id / 1024))::integer
+                     Batches: 1  Memory Usage: 1681kB
+                     Buffers: shared hit=3149
+                     ->  Result  (cost=0.43..286414500.00 rows=5450915800 width=20) (actual time=0.226..27.945 rows=32793 loops=1)
+                           Buffers: shared hit=3149
+                           ->  Append  (cost=0.43..191023473.50 rows=5450915800 width=16) (actual time=0.162..11.015 rows=32793 loops=1)
+                                 Buffers: shared hit=3149
+                                 ->  Nested Loop  (cost=0.43..36524129.50 rows=1213447400 width=16) (actual time=0.162..6.287 rows=28856 loops=1)
+                                       Buffers: shared hit=148
+                                       ->  CTE Scan on limits limits_1  (cost=0.00..44.00 rows=2200 width=8) (actual time=0.004..0.005 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e  (cost=0.43..11086.19 rows=551567 width=16) (actual time=0.071..3.559 rows=28856 loops=1)
+                                             Index Cond: ((ingested_at < limits_1.lo) AND (ingested_at >= '2026-11-28 00:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=148
+                                 ->  Nested Loop  (cost=0.43..127244765.00 rows=4237468400 width=16) (actual time=0.087..2.019 rows=3937 loops=1)
+                                       Buffers: shared hit=3001
+                                       ->  CTE Scan on limits limits_2  (cost=0.00..44.00 rows=2200 width=16) (actual time=0.000..0.002 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e_1  (cost=0.43..38577.29 rows=1926122 width=16) (actual time=0.037..1.631 rows=3937 loops=1)
+                                             Index Cond: ((ingested_at >= GREATEST(limits_2.lo, limits_2.hi)) AND (ingested_at < '2026-11-28 01:18:07.155781+00'::timestamp with time zone))
+                                             Heap Fetches: 3937
+                                             Buffers: shared hit=3001
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.672 ms
+ JIT:
+   Functions: 25
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.105 ms (Deform 0.305 ms), Inlining 14.632 ms, Optimization 64.652 ms, Emission 257.229 ms, Total 337.618 ms
+ Execution Time: 445.975 ms
+(48 rows)
+
+Time: 447.347 ms
+COMMIT
+Time: 0.642 ms

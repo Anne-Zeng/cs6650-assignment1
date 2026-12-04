@@ -1,0 +1,8 @@
+FROM eclipse-temurin:11-jre
+WORKDIR /app
+RUN mkdir -p /data/consumer-v3 && chown -R 10001:10001 /data /app
+COPY consumer-v3/target/consumer-v3.jar /app/consumer-v3.jar
+USER 10001:10001
+ENV STORE_DIR=/data/consumer-v3 CONSUMER_PORT=8081
+EXPOSE 8081
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=70.0","-jar","/app/consumer-v3.jar"]

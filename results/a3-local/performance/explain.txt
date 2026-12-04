@@ -1,0 +1,122 @@
+ANALYZE
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on skier_day_stats  (cost=4.51..35.86 rows=8 width=24) (actual time=0.682..0.870 rows=14 loops=1)
+   Recheck Cond: ((skier_id = 1) AND (season = 2026))
+   Heap Blocks: exact=10
+   Buffers: shared hit=3 read=13
+   I/O Timings: shared read=0.765
+   ->  Bitmap Index Scan on stats_skier  (cost=0.00..4.50 rows=8 width=0) (actual time=0.639..0.644 rows=14 loops=1)
+         Index Cond: ((skier_id = 1) AND (season = 2026))
+         Buffers: shared hit=3 read=3
+         I/O Timings: shared read=0.599
+ Planning:
+   Buffers: shared hit=30 read=3
+   I/O Timings: shared read=1.134
+ Planning Time: 1.591 ms
+ Execution Time: 0.984 ms
+(14 rows)
+
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..28.22 rows=100 width=24) (actual time=0.222..6.056 rows=100 loops=1)
+   Buffers: shared hit=11 read=92
+   I/O Timings: shared read=5.690
+   ->  Index Scan using stats_leaderboard on skier_day_stats  (cost=0.42..21715.80 rows=78136 width=24) (actual time=0.221..6.041 rows=100 loops=1)
+         Index Cond: ((season = 2026) AND (resort_id = 1) AND (day_id = 1))
+         Buffers: shared hit=11 read=92
+         I/O Timings: shared read=5.690
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.070 ms
+ Execution Time: 6.092 ms
+(11 rows)
+
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on skier_resort_activity  (cost=4.49..35.71 rows=8 width=12) (actual time=0.677..0.841 rows=6 loops=1)
+   Recheck Cond: (skier_id = 1)
+   Heap Blocks: exact=6
+   Buffers: shared read=9
+   I/O Timings: shared read=0.773
+   ->  Bitmap Index Scan on skier_resort_activity_pkey  (cost=0.00..4.48 rows=8 width=0) (actual time=0.633..0.633 rows=6 loops=1)
+         Index Cond: (skier_id = 1)
+         Buffers: shared read=3
+         I/O Timings: shared read=0.617
+ Planning:
+   Buffers: shared hit=11 read=1
+   I/O Timings: shared read=0.696
+ Planning Time: 0.818 ms
+ Execution Time: 0.856 ms
+(14 rows)
+
+BEGIN
+SET
+                                                                                          QUERY PLAN                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=235886.21..235886.22 rows=1 width=8) (actual time=65.146..65.162 rows=1 loops=1)
+   Buffers: shared hit=2004 read=720
+   I/O Timings: shared read=14.753
+   ->  HashAggregate  (cost=235881.21..235883.21 rows=200 width=36) (actual time=65.122..65.146 rows=98 loops=1)
+         Group Key: m.block_id
+         Batches: 1  Memory Usage: 64kB
+         Buffers: shared hit=2004 read=720
+         I/O Timings: shared read=14.753
+         ->  Append  (cost=572.83..235030.44 rows=56718 width=83) (actual time=10.559..52.616 rows=49077 loops=1)
+               Buffers: shared hit=2004 read=720
+               I/O Timings: shared read=14.753
+               CTE limits
+                 ->  Limit  (cost=0.00..1.05 rows=1 width=16) (actual time=0.183..0.185 rows=1 loops=1)
+                       Buffers: shared hit=1
+                       ->  Seq Scan on mask_coverage  (cost=0.00..1.05 rows=1 width=16) (actual time=0.182..0.183 rows=1 loops=1)
+                             Filter: singleton
+                             Buffers: shared hit=1
+               ->  Nested Loop  (cost=571.78..6033.75 rows=16718 width=156) (actual time=10.558..47.627 rows=48979 loops=1)
+                     Buffers: shared hit=1999 read=715
+                     I/O Timings: shared read=14.194
+                     ->  CTE Scan on limits  (cost=0.00..0.02 rows=1 width=16) (actual time=0.185..0.190 rows=1 loops=1)
+                           Buffers: shared hit=1
+                     ->  Bitmap Heap Scan on skier_minute_masks m  (cost=571.78..5866.55 rows=16718 width=156) (actual time=10.364..42.572 rows=48979 loops=1)
+                           Recheck Cond: ((bucket >= limits.lo) AND (bucket < limits.hi))
+                           Heap Blocks: exact=2391
+                           Buffers: shared hit=1998 read=715
+                           I/O Timings: shared read=14.194
+                           ->  Bitmap Index Scan on skier_minute_masks_pkey  (cost=0.00..567.60 rows=16718 width=0) (actual time=10.071..10.075 rows=50100 loops=1)
+                                 Index Cond: ((bucket >= limits.lo) AND (bucket < limits.hi))
+                                 Buffers: shared read=322
+                                 I/O Timings: shared read=7.314
+               ->  HashAggregate  (cost=228012.05..228712.05 rows=40000 width=52) (actual time=1.423..1.701 rows=98 loops=1)
+                     Group Key: date_trunc('minute'::text, e.ingested_at, 'UTC'::text), ((e.skier_id / 1024))::integer
+                     Batches: 1  Memory Usage: 1617kB
+                     Buffers: shared hit=5 read=5
+                     I/O Timings: shared read=0.558
+                     ->  Result  (cost=0.44..184494.53 rows=2486715 width=20) (actual time=0.546..1.094 rows=751 loops=1)
+                           Buffers: shared hit=5 read=5
+                           I/O Timings: shared read=0.558
+                           ->  Append  (cost=0.44..140977.02 rows=2486715 width=16) (actual time=0.525..0.783 rows=751 loops=1)
+                                 Buffers: shared hit=5 read=5
+                                 I/O Timings: shared read=0.558
+                                 ->  Nested Loop  (cost=0.44..29785.26 rows=557144 width=16) (actual time=0.524..0.724 rows=751 loops=1)
+                                       Buffers: shared hit=2 read=5
+                                       I/O Timings: shared read=0.558
+                                       ->  CTE Scan on limits limits_1  (cost=0.00..0.02 rows=1 width=8) (actual time=0.005..0.005 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e  (cost=0.44..24213.80 rows=557144 width=16) (actual time=0.513..0.663 rows=751 loops=1)
+                                             Index Cond: ((ingested_at < limits_1.lo) AND (ingested_at >= (now() - '01:00:00'::interval)))
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=2 read=5
+                                             I/O Timings: shared read=0.558
+                                 ->  Nested Loop  (cost=0.44..98758.19 rows=1929571 width=16) (actual time=0.014..0.014 rows=0 loops=1)
+                                       Buffers: shared hit=3
+                                       ->  CTE Scan on limits limits_2  (cost=0.00..0.02 rows=1 width=16) (actual time=0.000..0.001 rows=1 loops=1)
+                                       ->  Index Only Scan using events_time_skier on swipe_events e_1  (cost=0.44..79462.46 rows=1929571 width=16) (actual time=0.011..0.011 rows=0 loops=1)
+                                             Index Cond: ((ingested_at >= GREATEST(limits_2.lo, limits_2.hi)) AND (ingested_at < now()))
+                                             Heap Fetches: 0
+                                             Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=257 read=12
+   I/O Timings: shared read=3.064
+ Planning Time: 4.402 ms
+ Execution Time: 65.320 ms
+(63 rows)
+
+COMMIT

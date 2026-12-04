@@ -104,26 +104,53 @@ public class ConsumerStoreTest {
     try (ConsumerStore reopened = new ConsumerStore(directory, "1", 20)) { assertEquals(0, reopened.processed()); }
   }
 
-  @Test public void batchPreservesIntermediateVersionsAndDeduplicatesWithinTransaction() throws Exception {
+  @Test public void batchRetainsEveryChangedSnapshotAndDeduplicatesWithinTransaction() throws Exception {
     Path directory=temporary.newFolder().toPath();
-    SwipeMessage first=event("1","7",200),second=event("1","7",100);
+    SwipeMessage first=event("1","7",200),second=event("1","7",100),third=event("1","8",60);
     try(ConsumerStore store=new ConsumerStore(directory,"1",20)) {
       List<ConsumerStore.ApplyResult> results=store.applyBatch(java.util.Arrays.asList(first,first,second));
       assertFalse(results.get(0).duplicate);assertTrue(results.get(1).duplicate);assertFalse(results.get(2).duplicate);
       assertEquals(2,store.processed());assertEquals(300,store.total("1","7"));
       List<ConsumerStore.PendingUpdate> pending=store.pendingUpdates(10);
-      assertEquals(2,pending.size());
+      assertEquals("One notification per Top-N change",2,pending.size());
       LeaderboardSnapshot one=skitrak.common.Json.decode(pending.get(0).payload,LeaderboardSnapshot.class);
-      LeaderboardSnapshot two=skitrak.common.Json.decode(pending.get(1).payload,LeaderboardSnapshot.class);
-      assertEquals(1,one.version);assertEquals(200,one.top.get(0).vertical);
-      assertEquals(2,two.version);assertEquals(300,two.top.get(0).vertical);
+      assertEquals(1,one.version);assertEquals(200,one.top.get(0).vertical);assertEquals(1,one.processed);
+      assertEquals(300,skitrak.common.Json.decode(pending.get(1).payload,LeaderboardSnapshot.class).top.get(0).vertical);
+      store.applyBatch(java.util.Collections.singletonList(third));
+      pending=store.pendingUpdates(10);
+      assertEquals(3,pending.size());
+      assertEquals(3,skitrak.common.Json.decode(pending.get(2).payload,LeaderboardSnapshot.class).version);
       store.markPublishedThrough(pending.get(0).id);
-      assertEquals(1,store.pendingOutbox()); // Unconfirmed suffix survives.
+      assertEquals(2,store.pendingOutbox()); // Unconfirmed suffix survives.
     }
     try(ConsumerStore reopened=new ConsumerStore(directory,"1",20)) {
-      assertEquals(2,reopened.processed());assertEquals(300,reopened.total("1","7"));
-      assertEquals(2,reopened.snapshot("1").version);assertEquals(1,reopened.pendingOutbox());
+      assertEquals(3,reopened.processed());assertEquals(300,reopened.total("1","7"));
+      assertEquals(3,reopened.snapshot("1").version);assertEquals(2,reopened.pendingOutbox());
       assertTrue(reopened.apply(first).duplicate);
+    }
+  }
+
+  @Test public void topNMatchesFullRecomputationAcrossManyBatches() throws Exception {
+    java.util.Random random=new java.util.Random(6650);
+    java.util.Map<String,Long> expected=new java.util.HashMap<>();
+    try(ConsumerStore store=new ConsumerStore(temporary.newFolder().toPath(),"1",5)) {
+      for(int batch=0;batch<200;batch++) {
+        List<SwipeMessage> events=new java.util.ArrayList<>();
+        for(int i=0;i<random.nextInt(8)+1;i++) {
+          SwipeMessage e=event("1",Integer.toString(random.nextInt(30)+1),60+random.nextInt(341));
+          events.add(e);expected.merge(e.skierID,(long)e.vertical,Long::sum);
+        }
+        store.applyBatch(events);
+        List<java.util.Map.Entry<String,Long>> ranked=new java.util.ArrayList<>(expected.entrySet());
+        ranked.sort((a,b)->{int c=Long.compare(b.getValue(),a.getValue());
+          return c!=0?c:Long.compare(Long.parseLong(a.getKey()),Long.parseLong(b.getKey()));});
+        LeaderboardSnapshot board=store.snapshot("1");
+        assertEquals(Math.min(5,ranked.size()),board.top.size());
+        for(int r=0;r<board.top.size();r++) {
+          assertEquals(ranked.get(r).getKey(),board.top.get(r).skierID);
+          assertEquals((long)ranked.get(r).getValue(),board.top.get(r).vertical);
+        }
+      }
     }
   }
 

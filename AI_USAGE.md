@@ -69,3 +69,60 @@ not hidden by reporting only a successful compile.
 - Confirm which generated code you reviewed, changed, or chose to keep, and why.
 - Add a genuine shared chat link or actual exported transcript if available. No
   fabricated transcript is included by this implementation.
+
+## Grading-feedback follow-up (2026-11-26)
+
+The user supplied Claude's draft changes and requested a review before authorizing fixes.
+The review identified unsafe poison classification by a rollback-only write probe,
+fail-open sampling, the absence of a shared hard Ready bound, and coalescing of required
+per-change notifications. The subsequent authorized patch keeps prepared statements and
+batched commits/confirms, restores every Top-N-change snapshot, confirms persistent
+quarantine copies before settling originals, treats unknown SQL failures as infrastructure,
+and pairs fail-closed local admission with a broker policy. Local regression evidence is
+saved separately under results/a2-grading-fixes; no new EC2 performance result is inferred.
+
+## Assignment 3 local implementation (2026-11-26)
+
+AI assistance was used for the PostgreSQL schema/query code, the independent
+consumer-v3 fork, reliable SQLite pending-write journal, batching, pool/breaker,
+HTTP query proxy, opt-in client analytics logging and local regression harnesses.
+No AWS deployment or cloud benchmark was performed for this implementation step.
+
+Accepted: (1) PostgreSQL with raw UUID dedupe plus query-specific summary tables,
+because the required exact time-window/grouping queries fit SQL; (2) durable local
+write-behind before ACK, reusing SQLite rather than relying on a volatile buffer.
+
+Rejected/corrected: (1) treating an empty RabbitMQ queue as completed persistence;
+the drain verifier now checks pending DB and failed-notification journal rows too;
+(2) treating a newest timestamp as read-your-own-writes evidence. Persisted responses
+explicitly state eventual consistency and descriptive timestamps, not a contiguous
+commit watermark. Also, the earlier A2 coalescing suggestion remains inappropriate
+for live leaderboard changes: A3 only coalesces DB aggregate increments, preserving
+ordered intermediate WebSocket snapshots.
+
+A concrete AI error found during implementation: the first Docker build omitted
+consumer-v3 from the repository's artifact-only .dockerignore allowlist. The build
+failed; the allowlist was corrected and the full local stack was rebuilt. The first
+client draft also reused the A2-only drain conditions; the DB-journal condition and
+regression were added before accepting end-to-end results.
+
+Review the actual tests and recorded logs before making performance claims. A local
+smoke run is not a500K/1M cloud result or a30-minute endurance test. No transcript or
+measurement is fabricated to satisfy the reflection rubric.
+
+### Local performance follow-up
+
+The assistant ran the progressive local tests and checked RabbitMQ, the SQLite
+journal and PostgreSQL separately. The first 500K run exposed a distinct-user
+query over budget and a larger DB journal than the broker Ready graph suggested.
+Those observations led to exact minute membership summaries, an explicit journal
+limit, and a regression for resuming a full journal without reconnecting.
+The assistant also changed the test driver to account for confirmed publishes on
+each ingest and to pace endurance without preallocating every event. The performance
+report records the tested revisions, datasets and outcomes. The student should review the design decisions and add their own assessment of the tradeoffs.
+
+The assistant also compared query plans on the same populated time window, then
+limited JIT tuning to the Metrics read transaction. A real HTTP probe found that
+Java 11 rejected the probe's UTC offset suffix. The reader now parses ISO offset
+timestamps, and a PostgreSQL regression verifies both the normalized time window
+and agreement between the individual and combined personal statistics.

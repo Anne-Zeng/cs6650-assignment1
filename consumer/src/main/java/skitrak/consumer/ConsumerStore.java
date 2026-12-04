@@ -36,6 +36,8 @@ public final class ConsumerStore implements AutoCloseable {
   private final FileLock lock;
   private final Connection connection;
   private final Map<String, DayState> days = new HashMap<>();
+  // Prepared once: the hot path previously re-prepared 3-5 statements for every swipe.
+  private final PreparedStatement selectInbox, insertInbox, upsertTotal, upsertSnapshot, insertOutbox;
   private long processed;
 
   public ConsumerStore(Path directory, String resortID, int topSize) throws IOException, SQLException {
@@ -68,6 +70,7 @@ public final class ConsumerStore implements AutoCloseable {
         sql.execute("CREATE TABLE IF NOT EXISTS totals (day_id TEXT NOT NULL, skier_id TEXT NOT NULL, vertical INTEGER NOT NULL, PRIMARY KEY(day_id,skier_id))");
         sql.execute("CREATE TABLE IF NOT EXISTS snapshots (day_id TEXT PRIMARY KEY, version INTEGER NOT NULL, payload TEXT NOT NULL)");
         sql.execute("CREATE TABLE IF NOT EXISTS outbox (id INTEGER PRIMARY KEY AUTOINCREMENT, day_id TEXT NOT NULL, version INTEGER NOT NULL, payload TEXT NOT NULL)");
+        sql.execute("CREATE TABLE IF NOT EXISTS write_probe (id INTEGER PRIMARY KEY)");
         try (ResultSet rows = sql.executeQuery("SELECT COUNT(*) FROM inbox")) {
           rows.next();
           processed = rows.getLong(1);
@@ -82,6 +85,18 @@ public final class ConsumerStore implements AutoCloseable {
     lockChannel = acquiredChannel;
     lock = acquiredLock;
     connection = opened;
+    try {
+      selectInbox = opened.prepareStatement("SELECT fingerprint FROM inbox WHERE event_id=?");
+      insertInbox = opened.prepareStatement("INSERT INTO inbox(event_id,fingerprint,day_id) VALUES(?,?,?)");
+      upsertTotal = opened.prepareStatement("INSERT INTO totals(day_id,skier_id,vertical) VALUES(?,?,?) ON CONFLICT(day_id,skier_id) DO UPDATE SET vertical=excluded.vertical");
+      upsertSnapshot = opened.prepareStatement("INSERT INTO snapshots(day_id,version,payload) VALUES(?,?,?) ON CONFLICT(day_id) DO UPDATE SET version=excluded.version,payload=excluded.payload");
+      insertOutbox = opened.prepareStatement("INSERT INTO outbox(day_id,version,payload) VALUES(?,?,?)");
+    } catch (SQLException e) {
+      opened.close();
+      acquiredLock.release();
+      acquiredChannel.close();
+      throw e;
+    }
   }
 
   /** A single-event transaction is also available for diagnostics and tests. */
@@ -89,19 +104,37 @@ public final class ConsumerStore implements AutoCloseable {
     return applyBatch(java.util.Collections.singletonList(event)).get(0);
   }
 
-  /** One durable commit per ordered batch. Readers cannot observe uncommitted in-memory state. */
+  /** One durable commit per batch; every changed Top-N retains its own ordered notification. */
   public synchronized List<ApplyResult> applyBatch(List<SwipeMessage> events) throws SQLException {
     List<ApplyResult> results = new ArrayList<>(events.size());
     if (events.isEmpty()) return results;
     long previousProcessed = processed;
     connection.setAutoCommit(false);
     try {
-      for (SwipeMessage event : events) results.add(applyInTransaction(event));
+      for (SwipeMessage event : events) {
+        Boolean changed = applyInTransaction(event);
+        DayState day = day(event.dayID);
+        LeaderboardSnapshot snapshot = buildSnapshot(event.dayID,
+            day.version + (Boolean.TRUE.equals(changed) ? 1 : 0), day.processed, day.top);
+        if (Boolean.TRUE.equals(changed)) {
+          String payload = Json.encode(snapshot);
+          upsertSnapshot.setString(1, event.dayID);
+          upsertSnapshot.setLong(2, snapshot.version);
+          upsertSnapshot.setString(3, payload);
+          upsertSnapshot.executeUpdate();
+          insertOutbox.setString(1, event.dayID);
+          insertOutbox.setLong(2, snapshot.version);
+          insertOutbox.setString(3, payload);
+          insertOutbox.executeUpdate();
+        }
+        day.version = snapshot.version;
+        day.snapshot = snapshot;
+        results.add(new ApplyResult(changed == null, copy(snapshot)));
+      }
       connection.commit();
       return results;
     } catch (SQLException | RuntimeException failure) {
       try { connection.rollback(); } catch (SQLException rollback) { failure.addSuppressed(rollback); }
-      // Reload from the rolled-back database on next access, including versions and Top-N.
       days.clear();
       processed = previousProcessed;
       throw failure;
@@ -110,64 +143,50 @@ public final class ConsumerStore implements AutoCloseable {
     }
   }
 
-  private ApplyResult applyInTransaction(SwipeMessage event) throws SQLException {
+  /** @return null for a duplicate, otherwise whether the displayed Top-N changed. */
+  private Boolean applyInTransaction(SwipeMessage event) throws SQLException {
     event.validate();
     if (!resortID.equals(event.resortID)) throw new IllegalArgumentException("Wrong resort partition");
     String fingerprint = event.semanticFingerprint();
-    try (PreparedStatement query = connection.prepareStatement("SELECT fingerprint FROM inbox WHERE event_id=?")) {
-      query.setString(1, event.eventId);
-      try (ResultSet rows = query.executeQuery()) {
-        if (rows.next()) {
-          if (!fingerprint.equals(rows.getString(1))) throw new ConflictingEventException(event.eventId);
-          return new ApplyResult(true, snapshot(event.dayID));
-        }
+    selectInbox.setString(1, event.eventId);
+    try (ResultSet rows = selectInbox.executeQuery()) {
+      if (rows.next()) {
+        if (!fingerprint.equals(rows.getString(1))) throw new ConflictingEventException(event.eventId);
+        return null;
       }
     }
     DayState day = day(event.dayID);
-    long newTotal = Math.addExact(day.totals.getOrDefault(event.skierID, 0L), event.vertical);
-    TreeSet<Score> nextTop = new TreeSet<>(RANKING);
-    nextTop.addAll(day.top);
     Long previous = day.totals.get(event.skierID);
-    if (previous != null) nextTop.remove(new Score(event.skierID, previous));
-    nextTop.add(new Score(event.skierID, newTotal));
-    if (nextTop.size() > topSize) nextTop.pollLast();
-    boolean changed = !sameScores(day.top, nextTop);
-    LeaderboardSnapshot nextSnapshot = buildSnapshot(event.dayID,
-        day.version + (changed ? 1 : 0), day.processed + 1, nextTop);
-    String payload = changed ? Json.encode(nextSnapshot) : null;
-    try (PreparedStatement insert = connection.prepareStatement("INSERT INTO inbox(event_id,fingerprint,day_id) VALUES(?,?,?)")) {
-      insert.setString(1, event.eventId);
-      insert.setString(2, fingerprint);
-      insert.setString(3, event.dayID);
-      insert.executeUpdate();
-    }
-    try (PreparedStatement upsert = connection.prepareStatement("INSERT INTO totals(day_id,skier_id,vertical) VALUES(?,?,?) ON CONFLICT(day_id,skier_id) DO UPDATE SET vertical=excluded.vertical")) {
-      upsert.setString(1, event.dayID);
-      upsert.setString(2, event.skierID);
-      upsert.setLong(3, newTotal);
-      upsert.executeUpdate();
-    }
-    if (changed) {
-      try (PreparedStatement upsert = connection.prepareStatement("INSERT INTO snapshots(day_id,version,payload) VALUES(?,?,?) ON CONFLICT(day_id) DO UPDATE SET version=excluded.version,payload=excluded.payload")) {
-        upsert.setString(1, event.dayID);
-        upsert.setLong(2, nextSnapshot.version);
-        upsert.setString(3, payload);
-        upsert.executeUpdate();
-      }
-      try (PreparedStatement insert = connection.prepareStatement("INSERT INTO outbox(day_id,version,payload) VALUES(?,?,?)")) {
-        insert.setString(1, event.dayID);
-        insert.setLong(2, nextSnapshot.version);
-        insert.setString(3, payload);
-        insert.executeUpdate();
-      }
+    long newTotal = Math.addExact(previous == null ? 0L : previous, event.vertical);
+    insertInbox.setString(1, event.eventId);
+    insertInbox.setString(2, fingerprint);
+    insertInbox.setString(3, event.dayID);
+    insertInbox.executeUpdate();
+    upsertTotal.setString(1, event.dayID);
+    upsertTotal.setString(2, event.skierID);
+    upsertTotal.setLong(3, newTotal);
+    upsertTotal.executeUpdate();
+    // In-place Top-N update, O(log N). A displayed skier's score always changes (vertical >= 60);
+    // anyone else changes the board only by entering it.
+    boolean changed;
+    Score updated = new Score(event.skierID, newTotal);
+    if (previous != null && day.top.remove(new Score(event.skierID, previous))) {
+      day.top.add(updated);
+      changed = true;
+    } else if (day.top.size() < topSize) {
+      day.top.add(updated);
+      changed = true;
+    } else if (RANKING.compare(updated, day.top.last()) < 0) {
+      day.top.add(updated);
+      day.top.pollLast();
+      changed = true;
+    } else {
+      changed = false;
     }
     day.totals.put(event.skierID, newTotal);
-    day.top = nextTop;
-    day.version = nextSnapshot.version;
     day.processed++;
-    day.snapshot = nextSnapshot;
     processed++;
-    return new ApplyResult(false, copy(nextSnapshot));
+    return changed;
   }
 
   public synchronized LeaderboardSnapshot snapshot(String dayID) throws SQLException {
@@ -268,14 +287,6 @@ public final class ConsumerStore implements AutoCloseable {
     copy.top = new ArrayList<>();
     for (LeaderboardEntry entry : original.top) copy.top.add(new LeaderboardEntry(entry.rank, entry.skierID, entry.vertical));
     return copy;
-  }
-
-  private static boolean sameScores(TreeSet<Score> first, TreeSet<Score> second) {
-    if (first.size() != second.size()) return false;
-    java.util.Iterator<Score> left = first.iterator();
-    java.util.Iterator<Score> right = second.iterator();
-    while (left.hasNext()) if (RANKING.compare(left.next(), right.next()) != 0) return false;
-    return true;
   }
 
   private static int compareSkierIds(String first, String second) {

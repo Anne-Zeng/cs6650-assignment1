@@ -1,0 +1,2169 @@
+{
+  "consistency": "eventual; persisted data only; no default read-your-own-writes guarantee",
+  "snapshot": {
+    "queried_at": "2026-12-04T02:35:24.338849Z",
+    "latest_persist_record_time": "2026-12-04T02:30:40.647763Z"
+  },
+  "window": {
+    "endExclusive": "2026-12-04T02:35:24.337925Z",
+    "timeBasis": "ingest reception timestamp; not synthetic run_minute",
+    "startInclusive": "2026-12-04T01:35:24.337925Z"
+  },
+  "scope": {
+    "topN": 100,
+    "dayID": 1,
+    "resortID": 1,
+    "skierID": 1,
+    "season": 2026
+  },
+  "skierStats": [
+    {
+      "resort_id": 2,
+      "day_id": 1,
+      "runs": 1,
+      "vertical": 223,
+      "last_activity": "2026-12-04T02:28:49.165771Z",
+      "favorite_lift": 27
+    },
+    {
+      "resort_id": 4,
+      "day_id": 1,
+      "runs": 1,
+      "vertical": 269,
+      "last_activity": "2026-12-04T02:29:44.749070Z",
+      "favorite_lift": 40
+    },
+    {
+      "resort_id": 5,
+      "day_id": 1,
+      "runs": 1,
+      "vertical": 397,
+      "last_activity": "2026-12-04T02:27:37.556356Z",
+      "favorite_lift": 6
+    },
+    {
+      "resort_id": 7,
+      "day_id": 1,
+      "runs": 1,
+      "vertical": 173,
+      "last_activity": "2026-12-04T02:27:38.909488Z",
+      "favorite_lift": 19
+    },
+    {
+      "resort_id": 9,
+      "day_id": 1,
+      "runs": 1,
+      "vertical": 183,
+      "last_activity": "2026-12-04T02:27:09.957509Z",
+      "favorite_lift": 10
+    }
+  ],
+  "skierTotals": {
+    "runs": 5,
+    "vertical": 1245
+  },
+  "favoriteLift": [
+    {
+      "lift_id": 6,
+      "runs": 1
+    }
+  ],
+  "leaderboard": [
+    {
+      "skier_id": 1099,
+      "vertical": 1953,
+      "runs": 6
+    },
+    {
+      "skier_id": 2653,
+      "vertical": 1878,
+      "runs": 7
+    },
+    {
+      "skier_id": 33602,
+      "vertical": 1847,
+      "runs": 5
+    },
+    {
+      "skier_id": 41467,
+      "vertical": 1817,
+      "runs": 6
+    },
+    {
+      "skier_id": 94376,
+      "vertical": 1814,
+      "runs": 6
+    },
+    {
+      "skier_id": 13578,
+      "vertical": 1812,
+      "runs": 5
+    },
+    {
+      "skier_id": 91212,
+      "vertical": 1763,
+      "runs": 6
+    },
+    {
+      "skier_id": 75452,
+      "vertical": 1689,
+      "runs": 5
+    },
+    {
+      "skier_id": 92794,
+      "vertical": 1622,
+      "runs": 5
+    },
+    {
+      "skier_id": 95237,
+      "vertical": 1609,
+      "runs": 5
+    },
+    {
+      "skier_id": 8592,
+      "vertical": 1608,
+      "runs": 5
+    },
+    {
+      "skier_id": 72177,
+      "vertical": 1564,
+      "runs": 7
+    },
+    {
+      "skier_id": 46488,
+      "vertical": 1556,
+      "runs": 6
+    },
+    {
+      "skier_id": 51379,
+      "vertical": 1536,
+      "runs": 5
+    },
+    {
+      "skier_id": 27313,
+      "vertical": 1516,
+      "runs": 5
+    },
+    {
+      "skier_id": 89211,
+      "vertical": 1509,
+      "runs": 6
+    },
+    {
+      "skier_id": 96866,
+      "vertical": 1509,
+      "runs": 5
+    },
+    {
+      "skier_id": 34376,
+      "vertical": 1507,
+      "runs": 5
+    },
+    {
+      "skier_id": 24257,
+      "vertical": 1506,
+      "runs": 4
+    },
+    {
+      "skier_id": 60247,
+      "vertical": 1506,
+      "runs": 4
+    },
+    {
+      "skier_id": 30058,
+      "vertical": 1490,
+      "runs": 4
+    },
+    {
+      "skier_id": 26574,
+      "vertical": 1484,
+      "runs": 7
+    },
+    {
+      "skier_id": 58504,
+      "vertical": 1472,
+      "runs": 4
+    },
+    {
+      "skier_id": 82857,
+      "vertical": 1471,
+      "runs": 5
+    },
+    {
+      "skier_id": 17284,
+      "vertical": 1468,
+      "runs": 4
+    },
+    {
+      "skier_id": 39945,
+      "vertical": 1462,
+      "runs": 4
+    },
+    {
+      "skier_id": 46305,
+      "vertical": 1458,
+      "runs": 5
+    },
+    {
+      "skier_id": 32204,
+      "vertical": 1449,
+      "runs": 4
+    },
+    {
+      "skier_id": 38068,
+      "vertical": 1448,
+      "runs": 4
+    },
+    {
+      "skier_id": 43794,
+      "vertical": 1445,
+      "runs": 4
+    },
+    {
+      "skier_id": 99571,
+      "vertical": 1444,
+      "runs": 5
+    },
+    {
+      "skier_id": 10070,
+      "vertical": 1440,
+      "runs": 6
+    },
+    {
+      "skier_id": 2471,
+      "vertical": 1436,
+      "runs": 4
+    },
+    {
+      "skier_id": 82252,
+      "vertical": 1435,
+      "runs": 4
+    },
+    {
+      "skier_id": 37879,
+      "vertical": 1428,
+      "runs": 5
+    },
+    {
+      "skier_id": 40259,
+      "vertical": 1428,
+      "runs": 5
+    },
+    {
+      "skier_id": 31952,
+      "vertical": 1425,
+      "runs": 5
+    },
+    {
+      "skier_id": 52903,
+      "vertical": 1422,
+      "runs": 4
+    },
+    {
+      "skier_id": 50303,
+      "vertical": 1417,
+      "runs": 4
+    },
+    {
+      "skier_id": 64014,
+      "vertical": 1414,
+      "runs": 4
+    },
+    {
+      "skier_id": 75364,
+      "vertical": 1407,
+      "runs": 4
+    },
+    {
+      "skier_id": 8523,
+      "vertical": 1406,
+      "runs": 4
+    },
+    {
+      "skier_id": 61544,
+      "vertical": 1404,
+      "runs": 4
+    },
+    {
+      "skier_id": 59495,
+      "vertical": 1403,
+      "runs": 5
+    },
+    {
+      "skier_id": 81867,
+      "vertical": 1400,
+      "runs": 5
+    },
+    {
+      "skier_id": 48925,
+      "vertical": 1398,
+      "runs": 5
+    },
+    {
+      "skier_id": 73127,
+      "vertical": 1398,
+      "runs": 5
+    },
+    {
+      "skier_id": 36433,
+      "vertical": 1386,
+      "runs": 4
+    },
+    {
+      "skier_id": 37741,
+      "vertical": 1377,
+      "runs": 4
+    },
+    {
+      "skier_id": 60687,
+      "vertical": 1377,
+      "runs": 4
+    },
+    {
+      "skier_id": 60490,
+      "vertical": 1372,
+      "runs": 4
+    },
+    {
+      "skier_id": 33799,
+      "vertical": 1360,
+      "runs": 5
+    },
+    {
+      "skier_id": 19287,
+      "vertical": 1358,
+      "runs": 4
+    },
+    {
+      "skier_id": 91938,
+      "vertical": 1352,
+      "runs": 5
+    },
+    {
+      "skier_id": 62672,
+      "vertical": 1349,
+      "runs": 4
+    },
+    {
+      "skier_id": 34417,
+      "vertical": 1346,
+      "runs": 5
+    },
+    {
+      "skier_id": 36809,
+      "vertical": 1339,
+      "runs": 5
+    },
+    {
+      "skier_id": 99199,
+      "vertical": 1326,
+      "runs": 4
+    },
+    {
+      "skier_id": 66891,
+      "vertical": 1324,
+      "runs": 5
+    },
+    {
+      "skier_id": 34632,
+      "vertical": 1322,
+      "runs": 4
+    },
+    {
+      "skier_id": 69027,
+      "vertical": 1322,
+      "runs": 4
+    },
+    {
+      "skier_id": 87938,
+      "vertical": 1320,
+      "runs": 6
+    },
+    {
+      "skier_id": 2332,
+      "vertical": 1317,
+      "runs": 4
+    },
+    {
+      "skier_id": 64913,
+      "vertical": 1316,
+      "runs": 4
+    },
+    {
+      "skier_id": 89203,
+      "vertical": 1316,
+      "runs": 4
+    },
+    {
+      "skier_id": 18574,
+      "vertical": 1315,
+      "runs": 4
+    },
+    {
+      "skier_id": 40195,
+      "vertical": 1309,
+      "runs": 5
+    },
+    {
+      "skier_id": 64021,
+      "vertical": 1304,
+      "runs": 5
+    },
+    {
+      "skier_id": 51881,
+      "vertical": 1294,
+      "runs": 6
+    },
+    {
+      "skier_id": 57820,
+      "vertical": 1294,
+      "runs": 4
+    },
+    {
+      "skier_id": 88391,
+      "vertical": 1294,
+      "runs": 4
+    },
+    {
+      "skier_id": 3128,
+      "vertical": 1291,
+      "runs": 5
+    },
+    {
+      "skier_id": 90124,
+      "vertical": 1290,
+      "runs": 6
+    },
+    {
+      "skier_id": 10784,
+      "vertical": 1285,
+      "runs": 4
+    },
+    {
+      "skier_id": 30379,
+      "vertical": 1285,
+      "runs": 4
+    },
+    {
+      "skier_id": 86084,
+      "vertical": 1283,
+      "runs": 4
+    },
+    {
+      "skier_id": 95034,
+      "vertical": 1283,
+      "runs": 5
+    },
+    {
+      "skier_id": 92529,
+      "vertical": 1278,
+      "runs": 6
+    },
+    {
+      "skier_id": 41763,
+      "vertical": 1277,
+      "runs": 4
+    },
+    {
+      "skier_id": 31717,
+      "vertical": 1275,
+      "runs": 5
+    },
+    {
+      "skier_id": 59225,
+      "vertical": 1274,
+      "runs": 4
+    },
+    {
+      "skier_id": 55107,
+      "vertical": 1262,
+      "runs": 4
+    },
+    {
+      "skier_id": 48513,
+      "vertical": 1260,
+      "runs": 4
+    },
+    {
+      "skier_id": 68892,
+      "vertical": 1260,
+      "runs": 5
+    },
+    {
+      "skier_id": 22374,
+      "vertical": 1254,
+      "runs": 4
+    },
+    {
+      "skier_id": 3819,
+      "vertical": 1252,
+      "runs": 4
+    },
+    {
+      "skier_id": 49778,
+      "vertical": 1248,
+      "runs": 5
+    },
+    {
+      "skier_id": 49261,
+      "vertical": 1244,
+      "runs": 4
+    },
+    {
+      "skier_id": 40267,
+      "vertical": 1242,
+      "runs": 4
+    },
+    {
+      "skier_id": 56048,
+      "vertical": 1241,
+      "runs": 4
+    },
+    {
+      "skier_id": 59371,
+      "vertical": 1237,
+      "runs": 4
+    },
+    {
+      "skier_id": 9356,
+      "vertical": 1236,
+      "runs": 4
+    },
+    {
+      "skier_id": 52420,
+      "vertical": 1235,
+      "runs": 6
+    },
+    {
+      "skier_id": 68362,
+      "vertical": 1233,
+      "runs": 4
+    },
+    {
+      "skier_id": 877,
+      "vertical": 1232,
+      "runs": 4
+    },
+    {
+      "skier_id": 10756,
+      "vertical": 1231,
+      "runs": 4
+    },
+    {
+      "skier_id": 77737,
+      "vertical": 1231,
+      "runs": 5
+    },
+    {
+      "skier_id": 8192,
+      "vertical": 1230,
+      "runs": 5
+    },
+    {
+      "skier_id": 9840,
+      "vertical": 1226,
+      "runs": 4
+    },
+    {
+      "skier_id": 97412,
+      "vertical": 1226,
+      "runs": 4
+    }
+  ],
+  "visitedResorts": [
+    {
+      "resort_id": 4,
+      "last_activity": "2026-12-04T02:29:44.749070Z"
+    },
+    {
+      "resort_id": 2,
+      "last_activity": "2026-12-04T02:28:49.165771Z"
+    },
+    {
+      "resort_id": 7,
+      "last_activity": "2026-12-04T02:27:38.909488Z"
+    },
+    {
+      "resort_id": 5,
+      "last_activity": "2026-12-04T02:27:37.556356Z"
+    },
+    {
+      "resort_id": 9,
+      "last_activity": "2026-12-04T02:27:09.957509Z"
+    }
+  ],
+  "activeSkiers": [
+    {
+      "unique_skiers": 99281
+    }
+  ],
+  "swipesPerSecond": [
+    {
+      "bucket": "2026-12-04T02:18:21Z",
+      "swipes": 491
+    },
+    {
+      "bucket": "2026-12-04T02:18:22Z",
+      "swipes": 968
+    },
+    {
+      "bucket": "2026-12-04T02:18:23Z",
+      "swipes": 1000
+    },
+    {
+      "bucket": "2026-12-04T02:18:24Z",
+      "swipes": 1030
+    },
+    {
+      "bucket": "2026-12-04T02:18:25Z",
+      "swipes": 808
+    },
+    {
+      "bucket": "2026-12-04T02:18:26Z",
+      "swipes": 987
+    },
+    {
+      "bucket": "2026-12-04T02:18:27Z",
+      "swipes": 959
+    },
+    {
+      "bucket": "2026-12-04T02:18:28Z",
+      "swipes": 933
+    },
+    {
+      "bucket": "2026-12-04T02:18:29Z",
+      "swipes": 934
+    },
+    {
+      "bucket": "2026-12-04T02:18:30Z",
+      "swipes": 948
+    },
+    {
+      "bucket": "2026-12-04T02:18:31Z",
+      "swipes": 942
+    },
+    {
+      "bucket": "2026-12-04T02:26:53Z",
+      "swipes": 628
+    },
+    {
+      "bucket": "2026-12-04T02:26:54Z",
+      "swipes": 1015
+    },
+    {
+      "bucket": "2026-12-04T02:26:55Z",
+      "swipes": 1040
+    },
+    {
+      "bucket": "2026-12-04T02:26:56Z",
+      "swipes": 989
+    },
+    {
+      "bucket": "2026-12-04T02:26:57Z",
+      "swipes": 1031
+    },
+    {
+      "bucket": "2026-12-04T02:26:58Z",
+      "swipes": 988
+    },
+    {
+      "bucket": "2026-12-04T02:26:59Z",
+      "swipes": 929
+    },
+    {
+      "bucket": "2026-12-04T02:27:00Z",
+      "swipes": 915
+    },
+    {
+      "bucket": "2026-12-04T02:27:01Z",
+      "swipes": 887
+    },
+    {
+      "bucket": "2026-12-04T02:27:02Z",
+      "swipes": 948
+    },
+    {
+      "bucket": "2026-12-04T02:27:03Z",
+      "swipes": 1013
+    },
+    {
+      "bucket": "2026-12-04T02:27:04Z",
+      "swipes": 952
+    },
+    {
+      "bucket": "2026-12-04T02:27:05Z",
+      "swipes": 960
+    },
+    {
+      "bucket": "2026-12-04T02:27:06Z",
+      "swipes": 1005
+    },
+    {
+      "bucket": "2026-12-04T02:27:07Z",
+      "swipes": 1007
+    },
+    {
+      "bucket": "2026-12-04T02:27:08Z",
+      "swipes": 996
+    },
+    {
+      "bucket": "2026-12-04T02:27:09Z",
+      "swipes": 953
+    },
+    {
+      "bucket": "2026-12-04T02:27:10Z",
+      "swipes": 1013
+    },
+    {
+      "bucket": "2026-12-04T02:27:11Z",
+      "swipes": 979
+    },
+    {
+      "bucket": "2026-12-04T02:27:12Z",
+      "swipes": 924
+    },
+    {
+      "bucket": "2026-12-04T02:27:13Z",
+      "swipes": 1004
+    },
+    {
+      "bucket": "2026-12-04T02:27:14Z",
+      "swipes": 994
+    },
+    {
+      "bucket": "2026-12-04T02:27:15Z",
+      "swipes": 985
+    },
+    {
+      "bucket": "2026-12-04T02:27:16Z",
+      "swipes": 1004
+    },
+    {
+      "bucket": "2026-12-04T02:27:17Z",
+      "swipes": 995
+    },
+    {
+      "bucket": "2026-12-04T02:27:18Z",
+      "swipes": 1024
+    },
+    {
+      "bucket": "2026-12-04T02:27:19Z",
+      "swipes": 931
+    },
+    {
+      "bucket": "2026-12-04T02:27:20Z",
+      "swipes": 952
+    },
+    {
+      "bucket": "2026-12-04T02:27:21Z",
+      "swipes": 1015
+    },
+    {
+      "bucket": "2026-12-04T02:27:22Z",
+      "swipes": 1027
+    },
+    {
+      "bucket": "2026-12-04T02:27:23Z",
+      "swipes": 998
+    },
+    {
+      "bucket": "2026-12-04T02:27:24Z",
+      "swipes": 978
+    },
+    {
+      "bucket": "2026-12-04T02:27:25Z",
+      "swipes": 877
+    },
+    {
+      "bucket": "2026-12-04T02:27:26Z",
+      "swipes": 1974
+    },
+    {
+      "bucket": "2026-12-04T02:27:27Z",
+      "swipes": 2926
+    },
+    {
+      "bucket": "2026-12-04T02:27:28Z",
+      "swipes": 2050
+    },
+    {
+      "bucket": "2026-12-04T02:27:29Z",
+      "swipes": 2207
+    },
+    {
+      "bucket": "2026-12-04T02:27:30Z",
+      "swipes": 2996
+    },
+    {
+      "bucket": "2026-12-04T02:27:31Z",
+      "swipes": 3024
+    },
+    {
+      "bucket": "2026-12-04T02:27:32Z",
+      "swipes": 3201
+    },
+    {
+      "bucket": "2026-12-04T02:27:33Z",
+      "swipes": 3411
+    },
+    {
+      "bucket": "2026-12-04T02:27:34Z",
+      "swipes": 2789
+    },
+    {
+      "bucket": "2026-12-04T02:27:35Z",
+      "swipes": 3356
+    },
+    {
+      "bucket": "2026-12-04T02:27:36Z",
+      "swipes": 2619
+    },
+    {
+      "bucket": "2026-12-04T02:27:37Z",
+      "swipes": 1988
+    },
+    {
+      "bucket": "2026-12-04T02:27:38Z",
+      "swipes": 2865
+    },
+    {
+      "bucket": "2026-12-04T02:27:39Z",
+      "swipes": 2541
+    },
+    {
+      "bucket": "2026-12-04T02:27:40Z",
+      "swipes": 3193
+    },
+    {
+      "bucket": "2026-12-04T02:27:41Z",
+      "swipes": 3412
+    },
+    {
+      "bucket": "2026-12-04T02:27:42Z",
+      "swipes": 2755
+    },
+    {
+      "bucket": "2026-12-04T02:27:43Z",
+      "swipes": 2722
+    },
+    {
+      "bucket": "2026-12-04T02:27:44Z",
+      "swipes": 3346
+    },
+    {
+      "bucket": "2026-12-04T02:27:45Z",
+      "swipes": 3450
+    },
+    {
+      "bucket": "2026-12-04T02:27:46Z",
+      "swipes": 3365
+    },
+    {
+      "bucket": "2026-12-04T02:27:47Z",
+      "swipes": 2290
+    },
+    {
+      "bucket": "2026-12-04T02:27:48Z",
+      "swipes": 2097
+    },
+    {
+      "bucket": "2026-12-04T02:27:49Z",
+      "swipes": 1736
+    },
+    {
+      "bucket": "2026-12-04T02:27:50Z",
+      "swipes": 1467
+    },
+    {
+      "bucket": "2026-12-04T02:27:51Z",
+      "swipes": 1732
+    },
+    {
+      "bucket": "2026-12-04T02:27:52Z",
+      "swipes": 1437
+    },
+    {
+      "bucket": "2026-12-04T02:27:53Z",
+      "swipes": 1724
+    },
+    {
+      "bucket": "2026-12-04T02:27:54Z",
+      "swipes": 1798
+    },
+    {
+      "bucket": "2026-12-04T02:27:55Z",
+      "swipes": 1858
+    },
+    {
+      "bucket": "2026-12-04T02:27:56Z",
+      "swipes": 1864
+    },
+    {
+      "bucket": "2026-12-04T02:27:57Z",
+      "swipes": 2091
+    },
+    {
+      "bucket": "2026-12-04T02:27:58Z",
+      "swipes": 2263
+    },
+    {
+      "bucket": "2026-12-04T02:27:59Z",
+      "swipes": 2365
+    },
+    {
+      "bucket": "2026-12-04T02:28:00Z",
+      "swipes": 1830
+    },
+    {
+      "bucket": "2026-12-04T02:28:01Z",
+      "swipes": 2166
+    },
+    {
+      "bucket": "2026-12-04T02:28:02Z",
+      "swipes": 1643
+    },
+    {
+      "bucket": "2026-12-04T02:28:03Z",
+      "swipes": 1001
+    },
+    {
+      "bucket": "2026-12-04T02:28:04Z",
+      "swipes": 1198
+    },
+    {
+      "bucket": "2026-12-04T02:28:05Z",
+      "swipes": 1467
+    },
+    {
+      "bucket": "2026-12-04T02:28:06Z",
+      "swipes": 2085
+    },
+    {
+      "bucket": "2026-12-04T02:28:07Z",
+      "swipes": 2920
+    },
+    {
+      "bucket": "2026-12-04T02:28:08Z",
+      "swipes": 2561
+    },
+    {
+      "bucket": "2026-12-04T02:28:09Z",
+      "swipes": 2340
+    },
+    {
+      "bucket": "2026-12-04T02:28:10Z",
+      "swipes": 2468
+    },
+    {
+      "bucket": "2026-12-04T02:28:11Z",
+      "swipes": 2454
+    },
+    {
+      "bucket": "2026-12-04T02:28:12Z",
+      "swipes": 2573
+    },
+    {
+      "bucket": "2026-12-04T02:28:13Z",
+      "swipes": 1762
+    },
+    {
+      "bucket": "2026-12-04T02:28:14Z",
+      "swipes": 1430
+    },
+    {
+      "bucket": "2026-12-04T02:28:15Z",
+      "swipes": 1593
+    },
+    {
+      "bucket": "2026-12-04T02:28:16Z",
+      "swipes": 1904
+    },
+    {
+      "bucket": "2026-12-04T02:28:17Z",
+      "swipes": 2016
+    },
+    {
+      "bucket": "2026-12-04T02:28:18Z",
+      "swipes": 2433
+    },
+    {
+      "bucket": "2026-12-04T02:28:19Z",
+      "swipes": 2423
+    },
+    {
+      "bucket": "2026-12-04T02:28:20Z",
+      "swipes": 2887
+    },
+    {
+      "bucket": "2026-12-04T02:28:21Z",
+      "swipes": 2721
+    },
+    {
+      "bucket": "2026-12-04T02:28:22Z",
+      "swipes": 2664
+    },
+    {
+      "bucket": "2026-12-04T02:28:23Z",
+      "swipes": 1905
+    },
+    {
+      "bucket": "2026-12-04T02:28:24Z",
+      "swipes": 1769
+    },
+    {
+      "bucket": "2026-12-04T02:28:25Z",
+      "swipes": 3374
+    },
+    {
+      "bucket": "2026-12-04T02:28:26Z",
+      "swipes": 3375
+    },
+    {
+      "bucket": "2026-12-04T02:28:27Z",
+      "swipes": 1949
+    },
+    {
+      "bucket": "2026-12-04T02:28:28Z",
+      "swipes": 2500
+    },
+    {
+      "bucket": "2026-12-04T02:28:29Z",
+      "swipes": 2227
+    },
+    {
+      "bucket": "2026-12-04T02:28:30Z",
+      "swipes": 1591
+    },
+    {
+      "bucket": "2026-12-04T02:28:31Z",
+      "swipes": 1691
+    },
+    {
+      "bucket": "2026-12-04T02:28:32Z",
+      "swipes": 1683
+    },
+    {
+      "bucket": "2026-12-04T02:28:33Z",
+      "swipes": 1726
+    },
+    {
+      "bucket": "2026-12-04T02:28:34Z",
+      "swipes": 1771
+    },
+    {
+      "bucket": "2026-12-04T02:28:35Z",
+      "swipes": 1709
+    },
+    {
+      "bucket": "2026-12-04T02:28:36Z",
+      "swipes": 2189
+    },
+    {
+      "bucket": "2026-12-04T02:28:37Z",
+      "swipes": 2120
+    },
+    {
+      "bucket": "2026-12-04T02:28:38Z",
+      "swipes": 2116
+    },
+    {
+      "bucket": "2026-12-04T02:28:39Z",
+      "swipes": 2096
+    },
+    {
+      "bucket": "2026-12-04T02:28:40Z",
+      "swipes": 1985
+    },
+    {
+      "bucket": "2026-12-04T02:28:41Z",
+      "swipes": 2319
+    },
+    {
+      "bucket": "2026-12-04T02:28:42Z",
+      "swipes": 2250
+    },
+    {
+      "bucket": "2026-12-04T02:28:43Z",
+      "swipes": 2461
+    },
+    {
+      "bucket": "2026-12-04T02:28:44Z",
+      "swipes": 1654
+    },
+    {
+      "bucket": "2026-12-04T02:28:45Z",
+      "swipes": 1728
+    },
+    {
+      "bucket": "2026-12-04T02:28:46Z",
+      "swipes": 2662
+    },
+    {
+      "bucket": "2026-12-04T02:28:47Z",
+      "swipes": 2424
+    },
+    {
+      "bucket": "2026-12-04T02:28:48Z",
+      "swipes": 2687
+    },
+    {
+      "bucket": "2026-12-04T02:28:49Z",
+      "swipes": 2845
+    },
+    {
+      "bucket": "2026-12-04T02:28:50Z",
+      "swipes": 2943
+    },
+    {
+      "bucket": "2026-12-04T02:28:51Z",
+      "swipes": 2844
+    },
+    {
+      "bucket": "2026-12-04T02:28:52Z",
+      "swipes": 2284
+    },
+    {
+      "bucket": "2026-12-04T02:28:53Z",
+      "swipes": 2254
+    },
+    {
+      "bucket": "2026-12-04T02:28:54Z",
+      "swipes": 1829
+    },
+    {
+      "bucket": "2026-12-04T02:28:55Z",
+      "swipes": 1769
+    },
+    {
+      "bucket": "2026-12-04T02:28:56Z",
+      "swipes": 2136
+    },
+    {
+      "bucket": "2026-12-04T02:28:57Z",
+      "swipes": 2584
+    },
+    {
+      "bucket": "2026-12-04T02:28:58Z",
+      "swipes": 2450
+    },
+    {
+      "bucket": "2026-12-04T02:28:59Z",
+      "swipes": 1980
+    },
+    {
+      "bucket": "2026-12-04T02:29:00Z",
+      "swipes": 2695
+    },
+    {
+      "bucket": "2026-12-04T02:29:01Z",
+      "swipes": 2385
+    },
+    {
+      "bucket": "2026-12-04T02:29:02Z",
+      "swipes": 1232
+    },
+    {
+      "bucket": "2026-12-04T02:29:03Z",
+      "swipes": 1713
+    },
+    {
+      "bucket": "2026-12-04T02:29:04Z",
+      "swipes": 2479
+    },
+    {
+      "bucket": "2026-12-04T02:29:05Z",
+      "swipes": 2745
+    },
+    {
+      "bucket": "2026-12-04T02:29:06Z",
+      "swipes": 2151
+    },
+    {
+      "bucket": "2026-12-04T02:29:07Z",
+      "swipes": 2903
+    },
+    {
+      "bucket": "2026-12-04T02:29:08Z",
+      "swipes": 3128
+    },
+    {
+      "bucket": "2026-12-04T02:29:09Z",
+      "swipes": 1762
+    },
+    {
+      "bucket": "2026-12-04T02:29:10Z",
+      "swipes": 2687
+    },
+    {
+      "bucket": "2026-12-04T02:29:11Z",
+      "swipes": 3354
+    },
+    {
+      "bucket": "2026-12-04T02:29:12Z",
+      "swipes": 2600
+    },
+    {
+      "bucket": "2026-12-04T02:29:13Z",
+      "swipes": 2744
+    },
+    {
+      "bucket": "2026-12-04T02:29:14Z",
+      "swipes": 2687
+    },
+    {
+      "bucket": "2026-12-04T02:29:15Z",
+      "swipes": 2466
+    },
+    {
+      "bucket": "2026-12-04T02:29:16Z",
+      "swipes": 2837
+    },
+    {
+      "bucket": "2026-12-04T02:29:17Z",
+      "swipes": 3135
+    },
+    {
+      "bucket": "2026-12-04T02:29:18Z",
+      "swipes": 2489
+    },
+    {
+      "bucket": "2026-12-04T02:29:19Z",
+      "swipes": 2621
+    },
+    {
+      "bucket": "2026-12-04T02:29:20Z",
+      "swipes": 3022
+    },
+    {
+      "bucket": "2026-12-04T02:29:21Z",
+      "swipes": 2274
+    },
+    {
+      "bucket": "2026-12-04T02:29:22Z",
+      "swipes": 3007
+    },
+    {
+      "bucket": "2026-12-04T02:29:23Z",
+      "swipes": 2546
+    },
+    {
+      "bucket": "2026-12-04T02:29:24Z",
+      "swipes": 2790
+    },
+    {
+      "bucket": "2026-12-04T02:29:25Z",
+      "swipes": 2708
+    },
+    {
+      "bucket": "2026-12-04T02:29:26Z",
+      "swipes": 2851
+    },
+    {
+      "bucket": "2026-12-04T02:29:27Z",
+      "swipes": 3050
+    },
+    {
+      "bucket": "2026-12-04T02:29:28Z",
+      "swipes": 2830
+    },
+    {
+      "bucket": "2026-12-04T02:29:29Z",
+      "swipes": 1910
+    },
+    {
+      "bucket": "2026-12-04T02:29:30Z",
+      "swipes": 2614
+    },
+    {
+      "bucket": "2026-12-04T02:29:31Z",
+      "swipes": 3056
+    },
+    {
+      "bucket": "2026-12-04T02:29:32Z",
+      "swipes": 3406
+    },
+    {
+      "bucket": "2026-12-04T02:29:33Z",
+      "swipes": 3068
+    },
+    {
+      "bucket": "2026-12-04T02:29:34Z",
+      "swipes": 2528
+    },
+    {
+      "bucket": "2026-12-04T02:29:35Z",
+      "swipes": 2857
+    },
+    {
+      "bucket": "2026-12-04T02:29:36Z",
+      "swipes": 2582
+    },
+    {
+      "bucket": "2026-12-04T02:29:37Z",
+      "swipes": 2164
+    },
+    {
+      "bucket": "2026-12-04T02:29:38Z",
+      "swipes": 3136
+    },
+    {
+      "bucket": "2026-12-04T02:29:39Z",
+      "swipes": 2166
+    },
+    {
+      "bucket": "2026-12-04T02:29:40Z",
+      "swipes": 2344
+    },
+    {
+      "bucket": "2026-12-04T02:29:41Z",
+      "swipes": 2607
+    },
+    {
+      "bucket": "2026-12-04T02:29:42Z",
+      "swipes": 2753
+    },
+    {
+      "bucket": "2026-12-04T02:29:43Z",
+      "swipes": 2291
+    },
+    {
+      "bucket": "2026-12-04T02:29:44Z",
+      "swipes": 3138
+    },
+    {
+      "bucket": "2026-12-04T02:29:45Z",
+      "swipes": 2346
+    },
+    {
+      "bucket": "2026-12-04T02:29:46Z",
+      "swipes": 2979
+    },
+    {
+      "bucket": "2026-12-04T02:29:47Z",
+      "swipes": 2419
+    },
+    {
+      "bucket": "2026-12-04T02:29:48Z",
+      "swipes": 2300
+    },
+    {
+      "bucket": "2026-12-04T02:29:49Z",
+      "swipes": 2921
+    },
+    {
+      "bucket": "2026-12-04T02:29:50Z",
+      "swipes": 2635
+    },
+    {
+      "bucket": "2026-12-04T02:29:51Z",
+      "swipes": 2655
+    },
+    {
+      "bucket": "2026-12-04T02:29:52Z",
+      "swipes": 3309
+    },
+    {
+      "bucket": "2026-12-04T02:29:53Z",
+      "swipes": 2764
+    },
+    {
+      "bucket": "2026-12-04T02:29:54Z",
+      "swipes": 3132
+    },
+    {
+      "bucket": "2026-12-04T02:29:55Z",
+      "swipes": 2459
+    },
+    {
+      "bucket": "2026-12-04T02:29:56Z",
+      "swipes": 2692
+    },
+    {
+      "bucket": "2026-12-04T02:29:57Z",
+      "swipes": 2101
+    },
+    {
+      "bucket": "2026-12-04T02:29:58Z",
+      "swipes": 2551
+    },
+    {
+      "bucket": "2026-12-04T02:29:59Z",
+      "swipes": 2709
+    },
+    {
+      "bucket": "2026-12-04T02:30:00Z",
+      "swipes": 2742
+    },
+    {
+      "bucket": "2026-12-04T02:30:01Z",
+      "swipes": 1731
+    },
+    {
+      "bucket": "2026-12-04T02:30:02Z",
+      "swipes": 1055
+    },
+    {
+      "bucket": "2026-12-04T02:30:03Z",
+      "swipes": 1152
+    },
+    {
+      "bucket": "2026-12-04T02:30:04Z",
+      "swipes": 1884
+    },
+    {
+      "bucket": "2026-12-04T02:30:05Z",
+      "swipes": 2198
+    },
+    {
+      "bucket": "2026-12-04T02:30:06Z",
+      "swipes": 2655
+    },
+    {
+      "bucket": "2026-12-04T02:30:07Z",
+      "swipes": 2274
+    },
+    {
+      "bucket": "2026-12-04T02:30:08Z",
+      "swipes": 2754
+    },
+    {
+      "bucket": "2026-12-04T02:30:09Z",
+      "swipes": 2892
+    },
+    {
+      "bucket": "2026-12-04T02:30:10Z",
+      "swipes": 2070
+    },
+    {
+      "bucket": "2026-12-04T02:30:11Z",
+      "swipes": 2584
+    },
+    {
+      "bucket": "2026-12-04T02:30:12Z",
+      "swipes": 2899
+    },
+    {
+      "bucket": "2026-12-04T02:30:13Z",
+      "swipes": 1952
+    },
+    {
+      "bucket": "2026-12-04T02:30:14Z",
+      "swipes": 2291
+    },
+    {
+      "bucket": "2026-12-04T02:30:15Z",
+      "swipes": 3037
+    },
+    {
+      "bucket": "2026-12-04T02:30:16Z",
+      "swipes": 3034
+    },
+    {
+      "bucket": "2026-12-04T02:30:17Z",
+      "swipes": 2481
+    },
+    {
+      "bucket": "2026-12-04T02:30:18Z",
+      "swipes": 2925
+    },
+    {
+      "bucket": "2026-12-04T02:30:19Z",
+      "swipes": 1958
+    },
+    {
+      "bucket": "2026-12-04T02:30:20Z",
+      "swipes": 2807
+    },
+    {
+      "bucket": "2026-12-04T02:30:21Z",
+      "swipes": 2436
+    },
+    {
+      "bucket": "2026-12-04T02:30:22Z",
+      "swipes": 1638
+    },
+    {
+      "bucket": "2026-12-04T02:30:23Z",
+      "swipes": 2490
+    },
+    {
+      "bucket": "2026-12-04T02:30:24Z",
+      "swipes": 2369
+    },
+    {
+      "bucket": "2026-12-04T02:30:25Z",
+      "swipes": 1837
+    },
+    {
+      "bucket": "2026-12-04T02:30:26Z",
+      "swipes": 2647
+    },
+    {
+      "bucket": "2026-12-04T02:30:27Z",
+      "swipes": 2932
+    },
+    {
+      "bucket": "2026-12-04T02:30:28Z",
+      "swipes": 1857
+    },
+    {
+      "bucket": "2026-12-04T02:30:29Z",
+      "swipes": 1229
+    },
+    {
+      "bucket": "2026-12-04T02:30:30Z",
+      "swipes": 1730
+    },
+    {
+      "bucket": "2026-12-04T02:30:31Z",
+      "swipes": 1415
+    },
+    {
+      "bucket": "2026-12-04T02:30:32Z",
+      "swipes": 1610
+    },
+    {
+      "bucket": "2026-12-04T02:30:33Z",
+      "swipes": 2971
+    },
+    {
+      "bucket": "2026-12-04T02:30:34Z",
+      "swipes": 3032
+    },
+    {
+      "bucket": "2026-12-04T02:30:35Z",
+      "swipes": 2227
+    },
+    {
+      "bucket": "2026-12-04T02:30:36Z",
+      "swipes": 2244
+    },
+    {
+      "bucket": "2026-12-04T02:30:37Z",
+      "swipes": 3083
+    },
+    {
+      "bucket": "2026-12-04T02:30:38Z",
+      "swipes": 2957
+    },
+    {
+      "bucket": "2026-12-04T02:30:39Z",
+      "swipes": 3041
+    },
+    {
+      "bucket": "2026-12-04T02:30:40Z",
+      "swipes": 1111
+    }
+  ],
+  "swipesPerMinute": [
+    {
+      "bucket": "2026-12-04T02:18:00Z",
+      "swipes": 10000
+    },
+    {
+      "bucket": "2026-12-04T02:26:00Z",
+      "swipes": 6620
+    },
+    {
+      "bucket": "2026-12-04T02:27:00Z",
+      "swipes": 110248
+    },
+    {
+      "bucket": "2026-12-04T02:28:00Z",
+      "swipes": 130418
+    },
+    {
+      "bucket": "2026-12-04T02:29:00Z",
+      "swipes": 158483
+    },
+    {
+      "bucket": "2026-12-04T02:30:00Z",
+      "swipes": 94231
+    }
+  ],
+  "mostActiveSkiers": [
+    {
+      "skier_id": 57003,
+      "vertical": 4733,
+      "runs": 20
+    },
+    {
+      "skier_id": 11074,
+      "vertical": 4211,
+      "runs": 13
+    },
+    {
+      "skier_id": 36008,
+      "vertical": 4203,
+      "runs": 16
+    },
+    {
+      "skier_id": 87940,
+      "vertical": 4077,
+      "runs": 15
+    },
+    {
+      "skier_id": 86707,
+      "vertical": 4075,
+      "runs": 15
+    },
+    {
+      "skier_id": 396,
+      "vertical": 4043,
+      "runs": 19
+    },
+    {
+      "skier_id": 54117,
+      "vertical": 4029,
+      "runs": 16
+    },
+    {
+      "skier_id": 81118,
+      "vertical": 4008,
+      "runs": 14
+    },
+    {
+      "skier_id": 5700,
+      "vertical": 3997,
+      "runs": 15
+    },
+    {
+      "skier_id": 4504,
+      "vertical": 3979,
+      "runs": 15
+    },
+    {
+      "skier_id": 76081,
+      "vertical": 3966,
+      "runs": 17
+    },
+    {
+      "skier_id": 3378,
+      "vertical": 3939,
+      "runs": 15
+    },
+    {
+      "skier_id": 74198,
+      "vertical": 3926,
+      "runs": 16
+    },
+    {
+      "skier_id": 51701,
+      "vertical": 3898,
+      "runs": 13
+    },
+    {
+      "skier_id": 7391,
+      "vertical": 3883,
+      "runs": 12
+    },
+    {
+      "skier_id": 56790,
+      "vertical": 3857,
+      "runs": 15
+    },
+    {
+      "skier_id": 35980,
+      "vertical": 3836,
+      "runs": 14
+    },
+    {
+      "skier_id": 96851,
+      "vertical": 3835,
+      "runs": 13
+    },
+    {
+      "skier_id": 51743,
+      "vertical": 3817,
+      "runs": 13
+    },
+    {
+      "skier_id": 58342,
+      "vertical": 3790,
+      "runs": 14
+    },
+    {
+      "skier_id": 66927,
+      "vertical": 3782,
+      "runs": 15
+    },
+    {
+      "skier_id": 38390,
+      "vertical": 3738,
+      "runs": 13
+    },
+    {
+      "skier_id": 29638,
+      "vertical": 3723,
+      "runs": 13
+    },
+    {
+      "skier_id": 64294,
+      "vertical": 3701,
+      "runs": 15
+    },
+    {
+      "skier_id": 1629,
+      "vertical": 3694,
+      "runs": 12
+    },
+    {
+      "skier_id": 74989,
+      "vertical": 3691,
+      "runs": 13
+    },
+    {
+      "skier_id": 71264,
+      "vertical": 3676,
+      "runs": 14
+    },
+    {
+      "skier_id": 93094,
+      "vertical": 3676,
+      "runs": 12
+    },
+    {
+      "skier_id": 42779,
+      "vertical": 3675,
+      "runs": 15
+    },
+    {
+      "skier_id": 16870,
+      "vertical": 3662,
+      "runs": 13
+    },
+    {
+      "skier_id": 81199,
+      "vertical": 3662,
+      "runs": 12
+    },
+    {
+      "skier_id": 34816,
+      "vertical": 3637,
+      "runs": 12
+    },
+    {
+      "skier_id": 75976,
+      "vertical": 3626,
+      "runs": 14
+    },
+    {
+      "skier_id": 44581,
+      "vertical": 3585,
+      "runs": 13
+    },
+    {
+      "skier_id": 18605,
+      "vertical": 3584,
+      "runs": 12
+    },
+    {
+      "skier_id": 69616,
+      "vertical": 3584,
+      "runs": 13
+    },
+    {
+      "skier_id": 68144,
+      "vertical": 3582,
+      "runs": 13
+    },
+    {
+      "skier_id": 52357,
+      "vertical": 3558,
+      "runs": 12
+    },
+    {
+      "skier_id": 8059,
+      "vertical": 3557,
+      "runs": 12
+    },
+    {
+      "skier_id": 65711,
+      "vertical": 3554,
+      "runs": 14
+    },
+    {
+      "skier_id": 83157,
+      "vertical": 3552,
+      "runs": 13
+    },
+    {
+      "skier_id": 68478,
+      "vertical": 3551,
+      "runs": 12
+    },
+    {
+      "skier_id": 83921,
+      "vertical": 3542,
+      "runs": 12
+    },
+    {
+      "skier_id": 70729,
+      "vertical": 3540,
+      "runs": 14
+    },
+    {
+      "skier_id": 56470,
+      "vertical": 3525,
+      "runs": 13
+    },
+    {
+      "skier_id": 42005,
+      "vertical": 3520,
+      "runs": 16
+    },
+    {
+      "skier_id": 33602,
+      "vertical": 3515,
+      "runs": 12
+    },
+    {
+      "skier_id": 65085,
+      "vertical": 3515,
+      "runs": 14
+    },
+    {
+      "skier_id": 49337,
+      "vertical": 3507,
+      "runs": 13
+    },
+    {
+      "skier_id": 8746,
+      "vertical": 3498,
+      "runs": 15
+    },
+    {
+      "skier_id": 54670,
+      "vertical": 3497,
+      "runs": 15
+    },
+    {
+      "skier_id": 64518,
+      "vertical": 3492,
+      "runs": 13
+    },
+    {
+      "skier_id": 22911,
+      "vertical": 3490,
+      "runs": 14
+    },
+    {
+      "skier_id": 97310,
+      "vertical": 3485,
+      "runs": 14
+    },
+    {
+      "skier_id": 79005,
+      "vertical": 3476,
+      "runs": 13
+    },
+    {
+      "skier_id": 22711,
+      "vertical": 3463,
+      "runs": 13
+    },
+    {
+      "skier_id": 74674,
+      "vertical": 3457,
+      "runs": 13
+    },
+    {
+      "skier_id": 72173,
+      "vertical": 3447,
+      "runs": 14
+    },
+    {
+      "skier_id": 83756,
+      "vertical": 3440,
+      "runs": 14
+    },
+    {
+      "skier_id": 82982,
+      "vertical": 3437,
+      "runs": 13
+    },
+    {
+      "skier_id": 29471,
+      "vertical": 3419,
+      "runs": 13
+    },
+    {
+      "skier_id": 1849,
+      "vertical": 3416,
+      "runs": 12
+    },
+    {
+      "skier_id": 73629,
+      "vertical": 3408,
+      "runs": 13
+    },
+    {
+      "skier_id": 78517,
+      "vertical": 3408,
+      "runs": 13
+    },
+    {
+      "skier_id": 58253,
+      "vertical": 3406,
+      "runs": 13
+    },
+    {
+      "skier_id": 86629,
+      "vertical": 3406,
+      "runs": 12
+    },
+    {
+      "skier_id": 61983,
+      "vertical": 3403,
+      "runs": 12
+    },
+    {
+      "skier_id": 82576,
+      "vertical": 3401,
+      "runs": 14
+    },
+    {
+      "skier_id": 33626,
+      "vertical": 3400,
+      "runs": 13
+    },
+    {
+      "skier_id": 89592,
+      "vertical": 3396,
+      "runs": 13
+    },
+    {
+      "skier_id": 76023,
+      "vertical": 3382,
+      "runs": 12
+    },
+    {
+      "skier_id": 71986,
+      "vertical": 3378,
+      "runs": 15
+    },
+    {
+      "skier_id": 78104,
+      "vertical": 3375,
+      "runs": 12
+    },
+    {
+      "skier_id": 98338,
+      "vertical": 3373,
+      "runs": 12
+    },
+    {
+      "skier_id": 92985,
+      "vertical": 3367,
+      "runs": 13
+    },
+    {
+      "skier_id": 18011,
+      "vertical": 3366,
+      "runs": 12
+    },
+    {
+      "skier_id": 39967,
+      "vertical": 3357,
+      "runs": 14
+    },
+    {
+      "skier_id": 13655,
+      "vertical": 3354,
+      "runs": 12
+    },
+    {
+      "skier_id": 98670,
+      "vertical": 3353,
+      "runs": 13
+    },
+    {
+      "skier_id": 84963,
+      "vertical": 3352,
+      "runs": 11
+    },
+    {
+      "skier_id": 51563,
+      "vertical": 3350,
+      "runs": 10
+    },
+    {
+      "skier_id": 81672,
+      "vertical": 3350,
+      "runs": 13
+    },
+    {
+      "skier_id": 51964,
+      "vertical": 3348,
+      "runs": 12
+    },
+    {
+      "skier_id": 68070,
+      "vertical": 3347,
+      "runs": 13
+    },
+    {
+      "skier_id": 24929,
+      "vertical": 3346,
+      "runs": 13
+    },
+    {
+      "skier_id": 48568,
+      "vertical": 3338,
+      "runs": 14
+    },
+    {
+      "skier_id": 9509,
+      "vertical": 3327,
+      "runs": 12
+    },
+    {
+      "skier_id": 91272,
+      "vertical": 3326,
+      "runs": 14
+    },
+    {
+      "skier_id": 97175,
+      "vertical": 3320,
+      "runs": 13
+    },
+    {
+      "skier_id": 61821,
+      "vertical": 3318,
+      "runs": 13
+    },
+    {
+      "skier_id": 8086,
+      "vertical": 3314,
+      "runs": 13
+    },
+    {
+      "skier_id": 55344,
+      "vertical": 3307,
+      "runs": 11
+    },
+    {
+      "skier_id": 15129,
+      "vertical": 3306,
+      "runs": 13
+    },
+    {
+      "skier_id": 45854,
+      "vertical": 3304,
+      "runs": 13
+    },
+    {
+      "skier_id": 18417,
+      "vertical": 3302,
+      "runs": 12
+    },
+    {
+      "skier_id": 42710,
+      "vertical": 3301,
+      "runs": 12
+    },
+    {
+      "skier_id": 40638,
+      "vertical": 3299,
+      "runs": 11
+    },
+    {
+      "skier_id": 72391,
+      "vertical": 3299,
+      "runs": 15
+    },
+    {
+      "skier_id": 47166,
+      "vertical": 3295,
+      "runs": 14
+    },
+    {
+      "skier_id": 34231,
+      "vertical": 3293,
+      "runs": 13
+    }
+  ],
+  "yesterdayByResort": {
+    "date": "2026-12-03",
+    "lastUpdatedAt": "2026-12-04T02:31:20.465254Z",
+    "timeZone": "UTC",
+    "resorts": []
+  },
+  "mostActiveResorts": [
+    {
+      "resort_id": 9,
+      "swipes": 51380,
+      "vertical": 11510174
+    },
+    {
+      "resort_id": 10,
+      "swipes": 51318,
+      "vertical": 11513161
+    },
+    {
+      "resort_id": 7,
+      "swipes": 51225,
+      "vertical": 11455051
+    },
+    {
+      "resort_id": 4,
+      "swipes": 51183,
+      "vertical": 11471883
+    },
+    {
+      "resort_id": 6,
+      "swipes": 50997,
+      "vertical": 11400261
+    },
+    {
+      "resort_id": 2,
+      "swipes": 50956,
+      "vertical": 11398385
+    },
+    {
+      "resort_id": 5,
+      "swipes": 50838,
+      "vertical": 11409124
+    },
+    {
+      "resort_id": 3,
+      "swipes": 50812,
+      "vertical": 11394624
+    },
+    {
+      "resort_id": 1,
+      "swipes": 50662,
+      "vertical": 11335369
+    },
+    {
+      "resort_id": 8,
+      "swipes": 50629,
+      "vertical": 11351872
+    }
+  ],
+  "participation": [
+    {
+      "weekday": 5,
+      "hour": 2,
+      "unique_skiers": 99281,
+      "swipes": 510000
+    }
+  ],
+  "swipesPerSecondTruncated": false,
+  "swipesPerMinuteTruncated": false,
+  "persistedEvents": {
+    "count": 520000
+  },
+  "queryLatencyMs": {
+    "skierStats": 0.959793,
+    "leaderboard": 0.211666,
+    "visitedResorts": 0.299002,
+    "activeSkiers": 4.09717,
+    "swipesPerSecond": 209.58198,
+    "swipesPerMinute": 241.162428,
+    "mostActiveSkiers": 554.944856,
+    "yesterdayByResort": 1.573516,
+    "mostActiveResorts": 280.215905,
+    "participation": 7.627604
+  }
+}

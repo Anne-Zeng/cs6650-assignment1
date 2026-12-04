@@ -1,5 +1,6 @@
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.UncheckedIOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -125,8 +126,10 @@ public class SwipeMetrics {
     }
     Files.createDirectories(path.toAbsolutePath().getParent());
 
-    try (BufferedWriter writer =
-        Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+    try (BufferedWriter writer = path.toString().endsWith(".gz")
+        ? new BufferedWriter(new OutputStreamWriter(new java.util.zip.GZIPOutputStream(
+            Files.newOutputStream(path), 64 * 1024), StandardCharsets.UTF_8))
+        : Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
 //responseTimestamp 保存响应完成时间，之后可以按完成时间统计每 10 秒的吞吐量
       writer.write(
           "timestamp,requestType,latency,statusCode,resortID,responseTimestamp"

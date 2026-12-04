@@ -140,3 +140,18 @@ The links below point to the `improve-metrics-buffering` branch and group the su
 - [Fresh EC2 test report](https://github.com/Anne-Zeng/cs6650-assignment1/blob/improve-metrics-buffering/output/assignment2-fresh-20261108T135433Z/report.md)
 - [Assignment 2 AI-use transcript](https://github.com/Anne-Zeng/cs6650-assignment1/blob/improve-metrics-buffering/transcripts/assignment2_ai_usage.md)
 - [AI usage summary](https://github.com/Anne-Zeng/cs6650-assignment1/blob/improve-metrics-buffering/AI_USAGE.md)
+
+
+## Grading-feedback fixes (2026-11-26)
+
+The current source restores one versioned outbox notification for every Top-N change,
+including changes within a batched transaction. Explicit poison messages use confirmed
+persistent mandatory quarantine before original ACK; unknown SQL/storage errors are not
+classified using a probe. Soft admission fails closed and uses local reservations plus
+per-resort and aggregate hysteresis. Install the shared broker reject-publish policy before
+resuming producers: see deployment/README.md. This safely lowers effective Ready capacity
+without redeclaring/deleting legacy queues, but requires a drained initial migration.
+
+New local evidence: [grading-fix regression](results/a2-grading-fixes/README.md).
+Historical EC2 figures and PDFs remain evidence of the old version, not measurements of
+these changes. Re-run the assignment's EC2 workloads to assess lag and sustained throughput.

@@ -1,0 +1,9 @@
+{
+  "samples": 1531,
+  "errors": 0,
+  "notes": [
+    "QPS and buffer hits use interval deltas; monitor queries contribute to QPS.",
+    "Docker CPU/memory/block I/O describe local containers; CPU may exceed100% across cores.",
+    "Sampled queue maxima can miss spikes. Lock wait is current sampled wait duration, not all completed wait times."
+  ]
+}

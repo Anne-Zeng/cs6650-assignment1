@@ -52,3 +52,11 @@ UNIT
 systemctl daemon-reload
 systemctl enable --now "skitrak-$role"
 printf 'Started %s. Restrict inbound ports using the security-group matrix in deployment/README.md.\n' "$role"
+
+if [[ "$role" == rabbitmq ]]; then
+  policy_script="$(dirname "$0")/apply-backpressure-policy.py"
+  [[ -f "$policy_script" ]] || { printf 'Copy apply-backpressure-policy.py beside this installer, then run it before enabling producers.\n' >&2; exit 1; }
+  docker exec skitrak-rabbitmq rabbitmqctl await_startup
+  vhost=$(docker exec skitrak-rabbitmq sh -c 'printf "%s" "${RABBITMQ_DEFAULT_VHOST:-/}"')
+  python3 "$policy_script" --container skitrak-rabbitmq --vhost "$vhost"
+fi

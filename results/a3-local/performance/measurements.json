@@ -1,0 +1,1240 @@
+[
+  {
+    "run": "load-tests/results/baseline-20261127T224321.678179Z",
+    "events": 500000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795819406.419,
+    "lastResponseEpoch": 1795819775.237,
+    "sendingSeconds": 368.829,
+    "httpRps": 1355.64,
+    "endToEndRps": 1351.57,
+    "drainSeconds": 1.014,
+    "attempts": 527173,
+    "throttles": 27173,
+    "httpMs": [
+      19.916,
+      68.573,
+      119.173
+    ],
+    "writeMs": [
+      50,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      200,
+      5000,
+      10000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 10000,
+    "actualBatch": 38.98027598035394,
+    "dbRowsBefore": 61149,
+    "dbRowsAfter": 561149,
+    "dbRowDelta": 500000,
+    "journalCompleted": 500000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 106,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 18.925542,
+      "leaderboard": 4.030041,
+      "visitedResorts": 7.218458,
+      "activeSkiers": 563.277834,
+      "swipesPerSecond": 139.335625,
+      "swipesPerMinute": 127.3525,
+      "mostActiveSkiers": 349.647209,
+      "mostActiveResorts": 42.273791,
+      "participation": 2052.751709
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 74.67480392156862,
+        "cpuPeak": 127.22,
+        "memoryMiBFirst": 57.08,
+        "memoryMiBLast": 205.0,
+        "memoryMiBPeak": 331.9,
+        "blockIoDeltaGB": [
+          0.94991,
+          5.1199713
+        ]
+      },
+      "consumer": {
+        "cpuMean": 114.88382352941177,
+        "cpuPeak": 193.57,
+        "memoryMiBFirst": 249.1,
+        "memoryMiBLast": 992.9,
+        "memoryMiBPeak": 1007.0,
+        "blockIoDeltaGB": [
+          0.07053,
+          12.5
+        ]
+      }
+    },
+    "quarterDbRps": [
+      1611.917212825815,
+      1484.5646451544692,
+      1260.636664472027,
+      1051.0280246361476
+    ],
+    "dbBytesStart": 37615283.0,
+    "dbBytesEnd": 404043443.0,
+    "dbQpsMedian": 463.53076453358216,
+    "hitRatioMedian": 0.9967116672447374,
+    "peakReady": 117.0,
+    "peakUnacked": 302.0,
+    "peakReadyPerResort": 41,
+    "peakPending": 6677.0,
+    "maxAgeMs": 8560.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": null
+  },
+  {
+    "run": "load-tests/results/stress-20261127T225944.556758Z",
+    "events": 1000000,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": {
+      "ingest-a3-1": 499473,
+      "ingest-a3-2": 500527
+    },
+    "firstAttemptEpoch": 1795820391.988,
+    "lastResponseEpoch": 1795822180.464,
+    "sendingSeconds": 1788.411,
+    "httpRps": 559.16,
+    "endToEndRps": 557.25,
+    "drainSeconds": 6.009,
+    "attempts": 2085576,
+    "throttles": 1084273,
+    "httpMs": [
+      7.527,
+      145.439,
+      307.956
+    ],
+    "writeMs": [
+      100,
+      2000,
+      5000
+    ],
+    "persistenceLagMs": [
+      2000,
+      60000,
+      60000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 92.910898448388,
+    "dbRowsBefore": 811149,
+    "dbRowsAfter": 1811149,
+    "dbRowDelta": 1000000,
+    "journalCompleted": 1000000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 435,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 11.542625,
+      "leaderboard": 9.577417,
+      "visitedResorts": 1.66,
+      "activeSkiers": 859.127334,
+      "swipesPerSecond": 1099.146917,
+      "swipesPerMinute": 580.386292,
+      "mostActiveSkiers": 1864.847917,
+      "mostActiveResorts": 743.209834,
+      "participation": 2224.131585
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 72.55569086651055,
+        "cpuPeak": 162.36,
+        "memoryMiBFirst": 328.8,
+        "memoryMiBLast": 186.9,
+        "memoryMiBPeak": 543.6,
+        "blockIoDeltaGB": [
+          23.42,
+          31.94
+        ]
+      },
+      "consumer": {
+        "cpuMean": 90.78372365339578,
+        "cpuPeak": 220.87,
+        "memoryMiBFirst": 305.4,
+        "memoryMiBLast": 1813.504,
+        "memoryMiBPeak": 1833.984,
+        "blockIoDeltaGB": [
+          11.29898,
+          26.1
+        ]
+      }
+    },
+    "quarterDbRps": [
+      728.8928728432655,
+      829.6193295212008,
+      376.73606384169,
+      287.94308836531775
+    ],
+    "dbBytesStart": 495679155.0,
+    "dbBytesEnd": 961525427.0,
+    "dbQpsMedian": 24.58543449963782,
+    "hitRatioMedian": 0.9231609866749914,
+    "peakReady": 299.0,
+    "peakUnacked": 304.0,
+    "peakReadyPerResort": 64,
+    "peakPending": 9455.0,
+    "maxAgeMs": 45881.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 3.2534751892089844
+  },
+  {
+    "run": "load-tests/results/batch-sweep/batch100-flush100/tuning-20261127T225205.124766Z",
+    "events": 50000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795819930.556,
+    "lastResponseEpoch": 1795819973.158,
+    "sendingSeconds": 42.633,
+    "httpRps": 1172.79,
+    "endToEndRps": 1156.02,
+    "drainSeconds": 0.59,
+    "attempts": 51996,
+    "throttles": 1996,
+    "httpMs": [
+      27.28,
+      87.425,
+      174.629
+    ],
+    "writeMs": [
+      50,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      500,
+      2000,
+      2000
+    ],
+    "batch": 100,
+    "flush": 100,
+    "journalLimit": 10000,
+    "actualBatch": 46.468401486988846,
+    "dbRowsBefore": 561149,
+    "dbRowsAfter": 611149,
+    "dbRowDelta": 50000,
+    "journalCompleted": 50000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 15,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 2.459208,
+      "leaderboard": 3.481458,
+      "visitedResorts": 1.141833,
+      "activeSkiers": 527.839166,
+      "swipesPerSecond": 111.9645,
+      "swipesPerMinute": 96.691542,
+      "mostActiveSkiers": 378.355834,
+      "mostActiveResorts": 55.522625,
+      "participation": 674.453333
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 79.3425,
+        "cpuPeak": 94.44,
+        "memoryMiBFirst": 231.1,
+        "memoryMiBLast": 323.2,
+        "memoryMiBPeak": 323.2,
+        "blockIoDeltaGB": [
+          0.051,
+          0.54
+        ]
+      },
+      "consumer": {
+        "cpuMean": 137.30583333333334,
+        "cpuPeak": 235.47,
+        "memoryMiBFirst": 342.7,
+        "memoryMiBLast": 762.7,
+        "memoryMiBPeak": 762.7,
+        "blockIoDeltaGB": [
+          0.0351,
+          0.869
+        ]
+      }
+    },
+    "quarterDbRps": [
+      707.755274040107,
+      1202.8974138970952,
+      1556.1562837933889,
+      979.3220661914904
+    ],
+    "dbBytesStart": 404035251.0,
+    "dbBytesEnd": 424236723.0,
+    "dbQpsMedian": 326.38916386203346,
+    "hitRatioMedian": 0.9837349770440724,
+    "peakReady": 54.0,
+    "peakUnacked": 166.0,
+    "peakReadyPerResort": 28,
+    "peakPending": 1378.0,
+    "maxAgeMs": 1368.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 5.0081634521484375
+  },
+  {
+    "run": "load-tests/results/batch-sweep/batch1000-flush100/tuning-20261127T225404.573988Z",
+    "events": 50000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795820049.463,
+    "lastResponseEpoch": 1795820096.273,
+    "sendingSeconds": 46.814,
+    "httpRps": 1068.06,
+    "endToEndRps": 1054.03,
+    "drainSeconds": 0.591,
+    "attempts": 51184,
+    "throttles": 1184,
+    "httpMs": [
+      31.53,
+      136.629,
+      231.876
+    ],
+    "writeMs": [
+      50,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      500,
+      1000,
+      2000
+    ],
+    "batch": 1000,
+    "flush": 100,
+    "journalLimit": 10000,
+    "actualBatch": 39.18495297805643,
+    "dbRowsBefore": 661149,
+    "dbRowsAfter": 711149,
+    "dbRowDelta": 50000,
+    "journalCompleted": 50000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 17,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 27.873791,
+      "leaderboard": 28.08375,
+      "visitedResorts": 0.733042,
+      "activeSkiers": 622.813625,
+      "swipesPerSecond": 118.245375,
+      "swipesPerMinute": 89.290333,
+      "mostActiveSkiers": 196.828417,
+      "mostActiveResorts": 59.740583,
+      "participation": 537.214625
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 80.78076923076924,
+        "cpuPeak": 100.88,
+        "memoryMiBFirst": 400.5,
+        "memoryMiBLast": 452.1,
+        "memoryMiBPeak": 452.1,
+        "blockIoDeltaGB": [
+          0.08,
+          0.37
+        ]
+      },
+      "consumer": {
+        "cpuMean": 152.93846153846152,
+        "cpuPeak": 266.69,
+        "memoryMiBFirst": 314.0,
+        "memoryMiBLast": 770.7,
+        "memoryMiBPeak": 770.7,
+        "blockIoDeltaGB": [
+          0.0435,
+          0.901
+        ]
+      }
+    },
+    "quarterDbRps": [
+      860.1520964239304,
+      838.9280385945173,
+      1226.9225762346439,
+      1466.6585319316423
+    ],
+    "dbBytesStart": 444462771.0,
+    "dbBytesEnd": 462575283.0,
+    "dbQpsMedian": 289.0893014205187,
+    "hitRatioMedian": 0.9802909832755033,
+    "peakReady": 96.0,
+    "peakUnacked": 123.0,
+    "peakReadyPerResort": 34,
+    "peakPending": 1270.0,
+    "maxAgeMs": 1221.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 4.869205474853516
+  },
+  {
+    "run": "load-tests/results/batch-sweep/batch1000-flush500/tuning-20261127T225508.585596Z",
+    "events": 50000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795820113.398,
+    "lastResponseEpoch": 1795820172.532,
+    "sendingSeconds": 59.138,
+    "httpRps": 845.48,
+    "endToEndRps": 832.49,
+    "drainSeconds": 0.902,
+    "attempts": 51055,
+    "throttles": 976,
+    "httpMs": [
+      34.187,
+      263.158,
+      747.754
+    ],
+    "writeMs": [
+      100,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      500,
+      1000,
+      2000
+    ],
+    "batch": 1000,
+    "flush": 500,
+    "journalLimit": 10000,
+    "actualBatch": 57.6036866359447,
+    "dbRowsBefore": 711149,
+    "dbRowsAfter": 761149,
+    "dbRowDelta": 50000,
+    "journalCompleted": 50000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 18,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 1.946417,
+      "leaderboard": 2.012584,
+      "visitedResorts": 0.907625,
+      "activeSkiers": 317.874166,
+      "swipesPerSecond": 114.52025,
+      "swipesPerMinute": 104.711417,
+      "mostActiveSkiers": 312.942667,
+      "mostActiveResorts": 100.354209,
+      "participation": 785.093042
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 70.21666666666667,
+        "cpuPeak": 118.33,
+        "memoryMiBFirst": 184.2,
+        "memoryMiBLast": 207.3,
+        "memoryMiBPeak": 207.3,
+        "blockIoDeltaGB": [
+          0.04,
+          0.31
+        ]
+      },
+      "consumer": {
+        "cpuMean": 144.77066666666667,
+        "cpuPeak": 300.61,
+        "memoryMiBFirst": 319.0,
+        "memoryMiBLast": 600.6,
+        "memoryMiBPeak": 600.6,
+        "blockIoDeltaGB": [
+          0.0142,
+          0.924
+        ]
+      }
+    },
+    "quarterDbRps": [
+      834.7149828287531,
+      339.8819279744171,
+      1005.4507319750024,
+      1372.764846029661
+    ],
+    "dbBytesStart": 462452403.0,
+    "dbBytesEnd": 479925939.0,
+    "dbQpsMedian": 205.79748886048756,
+    "hitRatioMedian": 0.9829883541419985,
+    "peakReady": 72.0,
+    "peakUnacked": 96.0,
+    "peakReadyPerResort": 38,
+    "peakPending": 706.0,
+    "maxAgeMs": 1834.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 4.841236114501953
+  },
+  {
+    "run": "load-tests/results/batch-sweep/batch500-flush100/tuning-20261127T225301.632130Z",
+    "events": 50000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795819986.925,
+    "lastResponseEpoch": 1795820032.233,
+    "sendingSeconds": 45.312,
+    "httpRps": 1103.47,
+    "endToEndRps": 1089.16,
+    "drainSeconds": 0.571,
+    "attempts": 51667,
+    "throttles": 1667,
+    "httpMs": [
+      30.147,
+      109.545,
+      191.977
+    ],
+    "writeMs": [
+      50,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      500,
+      1000,
+      2000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 10000,
+    "actualBatch": 39.24646781789639,
+    "dbRowsBefore": 611149,
+    "dbRowsAfter": 661149,
+    "dbRowDelta": 50000,
+    "journalCompleted": 50000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 16,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 20.801583,
+      "leaderboard": 13.491333,
+      "visitedResorts": 25.735834,
+      "activeSkiers": 348.015417,
+      "swipesPerSecond": 138.098709,
+      "swipesPerMinute": 82.686875,
+      "mostActiveSkiers": 168.953875,
+      "mostActiveResorts": 52.015875,
+      "participation": 597.595167
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 76.34692307692308,
+        "cpuPeak": 113.75,
+        "memoryMiBFirst": 320.7,
+        "memoryMiBLast": 359.0,
+        "memoryMiBPeak": 359.0,
+        "blockIoDeltaGB": [
+          0.07,
+          0.43
+        ]
+      },
+      "consumer": {
+        "cpuMean": 157.73,
+        "cpuPeak": 305.63,
+        "memoryMiBFirst": 316.1,
+        "memoryMiBLast": 705.7,
+        "memoryMiBPeak": 705.7,
+        "blockIoDeltaGB": [
+          0.04319,
+          0.879
+        ]
+      }
+    },
+    "quarterDbRps": [
+      1034.6434815057828,
+      911.9184643146175,
+      1198.9942931100618,
+      1241.4643449531668
+    ],
+    "dbBytesStart": 424113843.0,
+    "dbBytesEnd": 444585651.0,
+    "dbQpsMedian": 368.5283080308632,
+    "hitRatioMedian": 0.980643657761584,
+    "peakReady": 126.0,
+    "peakUnacked": 178.0,
+    "peakReadyPerResort": 37,
+    "peakPending": 611.0,
+    "maxAgeMs": 699.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 4.923145294189453
+  },
+  {
+    "run": "load-tests/results/batch-sweep/batch5000-flush1000/tuning-20261127T225622.735601Z",
+    "events": 50000,
+    "passed": true,
+    "threads": 128,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": null,
+    "firstAttemptEpoch": 1795820188.551,
+    "lastResponseEpoch": 1795820234.733,
+    "sendingSeconds": 46.186,
+    "httpRps": 1082.58,
+    "endToEndRps": 1050.71,
+    "drainSeconds": 1.357,
+    "attempts": 51035,
+    "throttles": 1035,
+    "httpMs": [
+      32.918,
+      107.84,
+      173.313
+    ],
+    "writeMs": [
+      100,
+      500,
+      500
+    ],
+    "persistenceLagMs": [
+      1000,
+      2000,
+      2000
+    ],
+    "batch": 5000,
+    "flush": 1000,
+    "journalLimit": 10000,
+    "actualBatch": 121.06537530266344,
+    "dbRowsBefore": 761149,
+    "dbRowsAfter": 811149,
+    "dbRowDelta": 50000,
+    "journalCompleted": 50000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 16,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 5.441917,
+      "leaderboard": 2.602667,
+      "visitedResorts": 1.055042,
+      "activeSkiers": 528.2195,
+      "swipesPerSecond": 136.551042,
+      "swipesPerMinute": 108.269334,
+      "mostActiveSkiers": 315.845041,
+      "mostActiveResorts": 75.847375,
+      "participation": 1122.471376
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 67.43230769230769,
+        "cpuPeak": 100.65,
+        "memoryMiBFirst": 185.4,
+        "memoryMiBLast": 327.7,
+        "memoryMiBPeak": 327.7,
+        "blockIoDeltaGB": [
+          0.03,
+          0.4
+        ]
+      },
+      "consumer": {
+        "cpuMean": 154.5523076923077,
+        "cpuPeak": 235.31,
+        "memoryMiBFirst": 303.2,
+        "memoryMiBLast": 784.1,
+        "memoryMiBPeak": 784.1,
+        "blockIoDeltaGB": [
+          0.04245,
+          0.903
+        ]
+      }
+    },
+    "quarterDbRps": [
+      831.4368710445368,
+      1092.1671403795092,
+      1197.3286821224638,
+      1186.3500086950605
+    ],
+    "dbBytesStart": 479803059.0,
+    "dbBytesEnd": 495793843.0,
+    "dbQpsMedian": 123.1515623834594,
+    "hitRatioMedian": 0.9832181448014495,
+    "peakReady": 55.0,
+    "peakUnacked": 221.0,
+    "peakReadyPerResort": 20,
+    "peakPending": 1450.0,
+    "maxAgeMs": 1816.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 4.9490814208984375
+  },
+  {
+    "run": "load-tests/results/final/baseline-20261127T233312.840093Z",
+    "events": 500000,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": {
+      "ingest-a3-1": 500000
+    },
+    "firstAttemptEpoch": 1795822398.084,
+    "lastResponseEpoch": 1795822884.928,
+    "sendingSeconds": 486.837,
+    "httpRps": 1027.04,
+    "endToEndRps": 1025.75,
+    "drainSeconds": 0.57,
+    "attempts": 524128,
+    "throttles": 24110,
+    "httpMs": [
+      16.528,
+      77.205,
+      172.422
+    ],
+    "writeMs": [
+      50,
+      200,
+      500
+    ],
+    "persistenceLagMs": [
+      200,
+      5000,
+      10000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 36.35834787667248,
+    "dbRowsBefore": 1811266,
+    "dbRowsAfter": 2311266,
+    "dbRowDelta": 500000,
+    "journalCompleted": 500000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 139,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 9.793959,
+      "leaderboard": 3.437834,
+      "visitedResorts": 2.80925,
+      "activeSkiers": 491.586542,
+      "swipesPerSecond": 1642.790001,
+      "swipesPerMinute": 709.923834,
+      "mostActiveSkiers": 769.26825,
+      "mostActiveResorts": 291.490541,
+      "participation": 318.981626
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 75.80711111111111,
+        "cpuPeak": 169.09,
+        "memoryMiBFirst": 149.9,
+        "memoryMiBLast": 510.7,
+        "memoryMiBPeak": 604.0,
+        "blockIoDeltaGB": [
+          2.3205,
+          5.11854
+        ]
+      },
+      "consumer": {
+        "cpuMean": 101.81511111111111,
+        "cpuPeak": 213.36,
+        "memoryMiBFirst": 379.6,
+        "memoryMiBLast": 607.9,
+        "memoryMiBPeak": 608.0,
+        "blockIoDeltaGB": [
+          0.178791,
+          10.4983
+        ]
+      }
+    },
+    "quarterDbRps": [
+      1049.978505970257,
+      1113.558509510445,
+      888.009311209264,
+      1062.7410594136218
+    ],
+    "dbBytesStart": 975074995.0,
+    "dbBytesEnd": 1159935667.0,
+    "dbQpsMedian": 392.71384145403914,
+    "hitRatioMedian": 0.9956092406698934,
+    "peakReady": 127.0,
+    "peakUnacked": 255.0,
+    "peakReadyPerResort": 39,
+    "peakPending": 5414.0,
+    "maxAgeMs": 8549.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 2.806316375732422
+  },
+  {
+    "run": "load-tests/results/final/stress-20261128T002007.657053Z",
+    "events": 1000000,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 0,
+    "nodeConfirmations": {
+      "ingest-a3-1": 499141,
+      "ingest-a3-2": 500859
+    },
+    "firstAttemptEpoch": 1795825222.779,
+    "lastResponseEpoch": 1795826673.123,
+    "sendingSeconds": 1450.228,
+    "httpRps": 689.55,
+    "endToEndRps": 687.69,
+    "drainSeconds": 3.825,
+    "attempts": 1058988,
+    "throttles": 58448,
+    "httpMs": [
+      28.674,
+      209.843,
+      475.421
+    ],
+    "writeMs": [
+      2000,
+      5000,
+      5000
+    ],
+    "persistenceLagMs": [
+      10000,
+      30000,
+      30000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 422.654268808115,
+    "dbRowsBefore": 3788342,
+    "dbRowsAfter": 4788342,
+    "dbRowDelta": 1000000,
+    "journalCompleted": 1000000,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 385,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 9.78575,
+      "leaderboard": 4.257167,
+      "visitedResorts": 1.426709,
+      "activeSkiers": 1476.057168,
+      "swipesPerSecond": 3117.82271,
+      "swipesPerMinute": 657.7565,
+      "mostActiveSkiers": 3428.77796,
+      "mostActiveResorts": 1475.766833,
+      "participation": 381.048834
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 86.42090909090909,
+        "cpuPeak": 174.06,
+        "memoryMiBFirst": 638.3,
+        "memoryMiBLast": 770.7,
+        "memoryMiBPeak": 809.6,
+        "blockIoDeltaGB": [
+          18.8,
+          27.1
+        ]
+      },
+      "consumer": {
+        "cpuMean": 97.51967914438502,
+        "cpuPeak": 218.32,
+        "memoryMiBFirst": 621.4,
+        "memoryMiBLast": 650.0,
+        "memoryMiBPeak": 692.1,
+        "blockIoDeltaGB": [
+          2.0,
+          24.9
+        ]
+      }
+    },
+    "quarterDbRps": [
+      684.3744995824443,
+      476.66259254688305,
+      850.7205724649243,
+      728.6751734330923
+    ],
+    "dbBytesStart": 1707398835.0,
+    "dbBytesEnd": 2051323571.0,
+    "dbQpsMedian": 24.91626981599319,
+    "hitRatioMedian": 0.9693457258260665,
+    "peakReady": 275.0,
+    "peakUnacked": 320.0,
+    "peakReadyPerResort": 64,
+    "peakPending": 9330.0,
+    "maxAgeMs": 38450.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 5,
+    "hostMinFreeGiB": 2.7336387634277344
+  },
+  {
+    "run": "load-tests/results/final/endurance-20261127T234146.586224Z",
+    "events": 1477076,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 820.5971093021549,
+    "nodeConfirmations": {
+      "ingest-a3-1": 738202,
+      "ingest-a3-2": 738874
+    },
+    "firstAttemptEpoch": 1795822914.503,
+    "lastResponseEpoch": 1795825179.276,
+    "sendingSeconds": 2192.014,
+    "httpRps": 673.84,
+    "endToEndRps": 671.83,
+    "drainSeconds": 6.41,
+    "attempts": 1495432,
+    "throttles": 17666,
+    "httpMs": [
+      16.744,
+      255.378,
+      486.082
+    ],
+    "writeMs": [
+      50,
+      500,
+      2000
+    ],
+    "persistenceLagMs": [
+      1000,
+      30000,
+      30000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 34.839984904236246,
+    "dbRowsBefore": 2311266,
+    "dbRowsAfter": 3788342,
+    "dbRowDelta": 1477076,
+    "journalCompleted": 1477076,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 593,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 13.519709,
+      "leaderboard": 7.835791,
+      "visitedResorts": 1.662042,
+      "activeSkiers": 930.380584,
+      "swipesPerSecond": 2647.188543,
+      "swipesPerMinute": 788.309459,
+      "mostActiveSkiers": 4211.125127,
+      "mostActiveResorts": 2331.676459,
+      "participation": 438.678667
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 81.86020618556701,
+        "cpuPeak": 165.76,
+        "memoryMiBFirst": 619.0,
+        "memoryMiBLast": 598.9,
+        "memoryMiBPeak": 783.8,
+        "blockIoDeltaGB": [
+          15.47,
+          27.95
+        ]
+      },
+      "consumer": {
+        "cpuMean": 99.68752577319587,
+        "cpuPeak": 367.48,
+        "memoryMiBFirst": 607.6,
+        "memoryMiBLast": 641.7,
+        "memoryMiBPeak": 675.9,
+        "blockIoDeltaGB": [
+          1.36,
+          41.6
+        ]
+      }
+    },
+    "quarterDbRps": [
+      798.2762308090878,
+      693.1237670114563,
+      502.6578185625955,
+      605.1254846127795
+    ],
+    "dbBytesStart": 1159935667.0,
+    "dbBytesEnd": 1707398835.0,
+    "dbQpsMedian": 138.06219757750944,
+    "hitRatioMedian": 0.9823488212229582,
+    "peakReady": 206.0,
+    "peakUnacked": 315.0,
+    "peakReadyPerResort": 51,
+    "peakPending": 9407.0,
+    "maxAgeMs": 52917.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 0.9766197204589844,
+    "firstToLastAttemptWallSeconds": 2264.7730000019073,
+    "longestSampleIntervalSeconds": 50.205392837524414,
+    "fiveMinuteWindows": [
+      {
+        "minutes": [
+          0,
+          5
+        ],
+        "dbRps": 800.2776649331711,
+        "pendingPeak": 2354,
+        "consumerMedianMiB": 598.7
+      },
+      {
+        "minutes": [
+          5,
+          10
+        ],
+        "dbRps": 796.5862049453231,
+        "pendingPeak": 3658,
+        "consumerMedianMiB": 558.35
+      },
+      {
+        "minutes": [
+          10,
+          15
+        ],
+        "dbRps": 703.7978664964832,
+        "pendingPeak": 3862,
+        "consumerMedianMiB": 587.5
+      },
+      {
+        "minutes": [
+          15,
+          20
+        ],
+        "dbRps": 666.4845851112227,
+        "pendingPeak": 4895,
+        "consumerMedianMiB": 538.1
+      },
+      {
+        "minutes": [
+          20,
+          25
+        ],
+        "dbRps": 446.3741944629838,
+        "pendingPeak": 8609,
+        "consumerMedianMiB": 527.9
+      },
+      {
+        "minutes": [
+          25,
+          30
+        ],
+        "dbRps": 588.1883884613984,
+        "pendingPeak": 7719,
+        "consumerMedianMiB": 517.9
+      },
+      {
+        "minutes": [
+          30,
+          35
+        ],
+        "dbRps": 612.3442242925128,
+        "pendingPeak": 9407,
+        "consumerMedianMiB": 647.9
+      }
+    ],
+    "firstThirtyMinutes": {
+      "sampledSeconds": 1800.4625160694122,
+      "completedJournalRows": 1200158,
+      "dbRps": 666.583163652895
+    }
+  },
+  {
+    "run": "load-tests/results/final/balanced-endurance/endurance-20261128T004454.421252Z",
+    "events": 990268,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 550.1482841589049,
+    "nodeConfirmations": {
+      "ingest-a3-1": 479706,
+      "ingest-a3-2": 510562
+    },
+    "firstAttemptEpoch": 1795826704.161,
+    "lastResponseEpoch": 1795828687.165,
+    "sendingSeconds": 1872.795,
+    "httpRps": 528.76,
+    "endToEndRps": 528.59,
+    "drainSeconds": 0.556,
+    "attempts": 995144,
+    "throttles": 2659,
+    "httpMs": [
+      9.328,
+      235.424,
+      507.518
+    ],
+    "writeMs": [
+      50,
+      500,
+      1000
+    ],
+    "persistenceLagMs": [
+      500,
+      5000,
+      10000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 19.81447465834284,
+    "dbRowsBefore": 4788342,
+    "dbRowsAfter": 5778610,
+    "dbRowDelta": 990268,
+    "journalCompleted": 990268,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 523,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 122.240833,
+      "leaderboard": 39.560833,
+      "visitedResorts": 15.431708,
+      "activeSkiers": 1995.349918,
+      "swipesPerSecond": 1502.577126,
+      "swipesPerMinute": 723.557459,
+      "mostActiveSkiers": 2475.051043,
+      "mostActiveResorts": 1706.372667,
+      "participation": 436.739833
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 80.25394941634241,
+        "cpuPeak": 161.68,
+        "memoryMiBFirst": 681.5,
+        "memoryMiBLast": 606.1,
+        "memoryMiBPeak": 760.7,
+        "blockIoDeltaGB": [
+          21.7,
+          24.9
+        ]
+      },
+      "consumer": {
+        "cpuMean": 90.82381322957198,
+        "cpuPeak": 214.57,
+        "memoryMiBFirst": 653.2,
+        "memoryMiBLast": 601.2,
+        "memoryMiBPeak": 701.3,
+        "blockIoDeltaGB": [
+          2.98,
+          30.0
+        ]
+      }
+    },
+    "quarterDbRps": [
+      389.3315201994169,
+      540.3903797717775,
+      519.1841993372124,
+      548.2247176349853
+    ],
+    "dbBytesStart": 2051323571.0,
+    "dbBytesEnd": 2361669299.0,
+    "dbQpsMedian": 297.8251497020424,
+    "hitRatioMedian": 0.9688011501081442,
+    "peakReady": 121.0,
+    "peakUnacked": 266.0,
+    "peakReadyPerResort": 36,
+    "peakPending": 3783.0,
+    "maxAgeMs": 84899.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 2.2388381958007812,
+    "firstToLastAttemptWallSeconds": 1983.0039999485016,
+    "longestSampleIntervalSeconds": 86.28264999389648,
+    "fiveMinuteWindows": [
+      {
+        "minutes": [
+          0,
+          5
+        ],
+        "dbRps": 321.076734174905,
+        "pendingPeak": 1238,
+        "consumerMedianMiB": 648.8499999999999
+      },
+      {
+        "minutes": [
+          5,
+          10
+        ],
+        "dbRps": 509.2789656023913,
+        "pendingPeak": 2564,
+        "consumerMedianMiB": 632.5
+      },
+      {
+        "minutes": [
+          10,
+          15
+        ],
+        "dbRps": 542.1893503067863,
+        "pendingPeak": 2489,
+        "consumerMedianMiB": 640.4000000000001
+      },
+      {
+        "minutes": [
+          15,
+          20
+        ],
+        "dbRps": 539.3765319565823,
+        "pendingPeak": 2330,
+        "consumerMedianMiB": 668.1
+      },
+      {
+        "minutes": [
+          20,
+          25
+        ],
+        "dbRps": 509.37118746646314,
+        "pendingPeak": 3783,
+        "consumerMedianMiB": 618.5
+      },
+      {
+        "minutes": [
+          25,
+          30
+        ],
+        "dbRps": 545.6386004154549,
+        "pendingPeak": 3308,
+        "consumerMedianMiB": 608.8
+      }
+    ],
+    "firstThirtyMinutes": {
+      "sampledSeconds": 1798.7891080379486,
+      "completedJournalRows": 889568,
+      "dbRps": 494.5371283520319
+    }
+  }
+]

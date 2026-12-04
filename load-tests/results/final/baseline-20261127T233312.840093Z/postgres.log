@@ -1,0 +1,5 @@
+2026-11-27 23:35:18.647 UTC [26] LOG:  checkpoint starting: wal
+2026-11-27 23:36:59.378 UTC [26] LOG:  checkpoint complete: wrote 40433 buffers (82.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=100.309 s, sync=0.292 s, total=100.732 s; sync files=73, longest=0.130 s, average=0.004 s; distance=537722 kB, estimate=537722 kB; lsn=1/5DBBCB78, redo lsn=1/4000B2C8
+2026-11-27 23:37:24.812 UTC [26] LOG:  checkpoint starting: wal
+2026-11-27 23:39:23.796 UTC [26] LOG:  checkpoint complete: wrote 39316 buffers (80.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=117.803 s, sync=0.843 s, total=118.985 s; sync files=35, longest=0.338 s, average=0.025 s; distance=540655 kB, estimate=540655 kB; lsn=1/7EBDF9E0, redo lsn=1/61006ED0
+2026-11-27 23:39:52.326 UTC [26] LOG:  checkpoint starting: wal

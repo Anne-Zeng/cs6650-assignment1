@@ -1,0 +1,14 @@
+Fri Dec  4 01:27:31 UTC 2026
+Linux 6.18.56-125.164.amzn2023.x86_64 x86_64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+               total        used        free      shared  buff/cache   available
+Mem:            3835         958         241          47        2635        2577
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   20G   11G  9.7G  52% /
+25.0.18
+skitrak-a3-ingest1-1 a3-smoke-ingest 127.0.0.1:18280->8080/tcp
+skitrak-a3-consumer-1 a3-smoke-consumer 127.0.0.1:18281->8081/tcp
+skitrak-a3-rabbitmq-1 rabbitmq:4.1-management 4369/tcp, 5671-5672/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 127.0.0.1:18272->15672/tcp
+skitrak-a3-postgres-1 postgres:17 127.0.0.1:15433->5432/tcp

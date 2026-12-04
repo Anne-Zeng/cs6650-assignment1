@@ -39,12 +39,13 @@ public class ConsumerBatchRuntimeTest {
       assertTrue(broker.confirmEntered.await(5,TimeUnit.SECONDS));
       assertTrue("No ACK before broadcast confirm",broker.acks.isEmpty());
       assertEquals(3,((Number)runtime.metrics().get("processed")).intValue());
-      assertEquals(3,((Number)runtime.metrics().get("pendingOutbox")).intValue());
-      assertEquals(300,runtime.snapshot(1,"1").top.get(0).vertical);
-      assertEquals(3,broker.published.size());
-      for(int i=0;i<3;i++) {
+      assertEquals(3, ((Number)runtime.metrics().get("pendingOutbox")).intValue());
+      assertEquals(300, runtime.snapshot(1,"1").top.get(0).vertical);
+      assertEquals(3, broker.published.size());
+      for (int i=0; i<3; i++) {
         LeaderboardSnapshot snapshot=Json.decode(broker.published.get(i),LeaderboardSnapshot.class);
-        assertEquals(i+1,snapshot.version);assertEquals(100*(i+1),snapshot.top.get(0).vertical);
+        assertEquals(i+1,snapshot.version);
+        assertEquals(100*(i+1),snapshot.top.get(0).vertical);
       }
       broker.releaseConfirm.countDown();
       assertTrue(broker.acked.await(5,TimeUnit.SECONDS));

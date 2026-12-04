@@ -1,0 +1,8 @@
+{
+  "consumer-v3/target/consumer-v3.jar": "5e0bc3361e7d3d60749e54c1cff66945a60685570f30ecbfdf7c0643195bf602",
+  "client-v2/target/client-v2.jar": "a1706255737fb751c3fb54d0f3c56ef2fe3928d7eec84c7087bb82c14d7627b6",
+  "deployment/compose.a3.yaml": "3ee1c3b62498b9498ec1c47aabc72a3cbbb759fd994fd1f4904fc018b524f961",
+  "database/schema.sql": "2c074b651b35453f32b8f29beb0f08e46ba980cf805c41b5253ee6be5d37d03e",
+  "load-tests/run.py": "0991781cf727d64692eda98a521143a2b18f9aa3e14777c083c2c32a1876f010",
+  "monitoring/collect_a3.py": "46898eb787a22aa0135672d04e519d0a816062a5bd681d8b0649e0bfc3d4d87c"
+}

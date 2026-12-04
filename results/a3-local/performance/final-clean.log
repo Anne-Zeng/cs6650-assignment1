@@ -1,0 +1,72 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] skitrak-parent                                                     [pom]
+[INFO] skitrak-common                                                     [jar]
+[INFO] server-v2                                                          [war]
+[INFO] skitrak-consumer                                                   [jar]
+[INFO] client-v2                                                          [jar]
+[INFO] skitrak-consumer-v3                                                [jar]
+[INFO] 
+[INFO] -----------------< cs6650.assignment2:skitrak-parent >------------------
+[INFO] Building skitrak-parent 2.0-SNAPSHOT                               [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ skitrak-parent ---
+[INFO] 
+[INFO] -----------------< cs6650.assignment2:skitrak-common >------------------
+[INFO] Building skitrak-common 2.0-SNAPSHOT                               [2/6]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ skitrak-common ---
+[INFO] Deleting /Users/anne/Desktop/CS6650distributedsystem/common/target
+[INFO] 
+[INFO] --------------------< cs6650.assignment2:server-v2 >--------------------
+[INFO] Building server-v2 2.0-SNAPSHOT                                    [3/6]
+[INFO]   from server-v2/pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ server-v2 ---
+[INFO] Deleting /Users/anne/Desktop/CS6650distributedsystem/server-v2/target
+[INFO] 
+[INFO] ----------------< cs6650.assignment2:skitrak-consumer >-----------------
+[INFO] Building skitrak-consumer 2.0-SNAPSHOT                             [4/6]
+[INFO]   from consumer/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ skitrak-consumer ---
+[INFO] Deleting /Users/anne/Desktop/CS6650distributedsystem/consumer/target
+[INFO] 
+[INFO] --------------------< cs6650.assignment2:client-v2 >--------------------
+[INFO] Building client-v2 2.0-SNAPSHOT                                    [5/6]
+[INFO]   from client-v2/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ client-v2 ---
+[INFO] Deleting /Users/anne/Desktop/CS6650distributedsystem/client-v2/target
+[INFO] 
+[INFO] ---------------< cs6650.assignment2:skitrak-consumer-v3 >---------------
+[INFO] Building skitrak-consumer-v3 2.0-SNAPSHOT                          [6/6]
+[INFO]   from consumer-v3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ skitrak-consumer-v3 ---
+[INFO] Deleting /Users/anne/Desktop/CS6650distributedsystem/consumer-v3/target
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for skitrak-parent 2.0-SNAPSHOT:
+[INFO] 
+[INFO] skitrak-parent ..................................... SUCCESS [  2.557 s]
+[INFO] skitrak-common ..................................... SUCCESS [  0.014 s]
+[INFO] server-v2 .......................................... SUCCESS [  0.031 s]
+[INFO] skitrak-consumer ................................... SUCCESS [  0.062 s]
+[INFO] client-v2 .......................................... SUCCESS [  0.035 s]
+[INFO] skitrak-consumer-v3 ................................ SUCCESS [  0.066 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.855 s
+[INFO] Finished at: 2026-11-27T15:31:09-08:00
+[INFO] ------------------------------------------------------------------------

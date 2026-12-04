@@ -1,0 +1,9 @@
+{
+  "purpose": "Recorded settings of the December 3, 2026 Oregon formal runs",
+  "topology": {"region":"us-west-2","ingest":["t3.micro","t3.micro"],"rabbitmq":"t3.medium","consumerAndPostgres":"t3.medium","client":"Mac","entry":"AWS Application Load Balancer"},
+  "database": {"engine":"PostgreSQL 17","shared_buffers":"128MB","shared_preload_libraries":"pg_stat_statements","track_io_timing":"on","log_lock_waits":"on","deadlock_timeout":"200ms"},
+  "consumer": {"maxHeapMiB":384,"messageDispatchThreads":4,"CONSUMER_THREADS":10,"CONSUMER_DYNAMIC_SCALING":false,"PREFETCH_COUNT":32,"ACK_BATCH_SIZE":16,"DB_WRITERS":2,"DB_POOL_SIZE":4,"DB_TIMEOUT_MS":2000,"DB_BATCH_SIZE":500,"DB_FLUSH_MS":100,"DB_BREAKER_FAILURES":3,"DB_BREAKER_OPEN_MS":3000,"JOURNAL_MAX_PENDING_PER_RESORT":1000,"QUERY_RATE_LIMIT":50,"RESORT_REPORT_REFRESH_SECONDS":300},
+  "ingest": {"maxHeapMiB":320,"BACKPRESSURE_HIGH_WATERMARK":32,"BACKPRESSURE_LOW_WATERMARK":16,"BACKPRESSURE_TOTAL_HIGH":400,"BACKPRESSURE_TOTAL_LOW":200,"BACKPRESSURE_MAX_WAIT_MS":0},
+  "broker": {"virtualHost":"skitrak-a3","readyCapPerRawQueue":64,"overflow":"reject-publish"},
+  "workloads": {"baselineThreads":128,"stressThreads":512,"enduranceThreads":512,"enduranceSeconds":1800,"referenceCompletedPerSecond":2293.508190307612,"enduranceTargetAttemptFraction":0.8}
+}

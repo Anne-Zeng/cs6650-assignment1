@@ -1,0 +1,79 @@
+[
+  {
+    "path": "load-tests/results/batch-sweep/batch100-flush100/smoke-20261127T023131.255598Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 100,
+    "flushMs": 100,
+    "observedE2E": 1262.1,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  },
+  {
+    "path": "load-tests/results/batch-sweep/batch1000-flush100/smoke-20261127T023205.232410Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 1000,
+    "flushMs": 100,
+    "observedE2E": 1200.8,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  },
+  {
+    "path": "load-tests/results/batch-sweep/batch1000-flush500/smoke-20261127T023222.069315Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 1000,
+    "flushMs": 500,
+    "observedE2E": 1392.1,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  },
+  {
+    "path": "load-tests/results/batch-sweep/batch500-flush100/smoke-20261127T023149.092579Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 500,
+    "flushMs": 100,
+    "observedE2E": 1474.87,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  },
+  {
+    "path": "load-tests/results/batch-sweep/batch5000-flush1000/smoke-20261127T023239.593046Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 5000,
+    "flushMs": 1000,
+    "observedE2E": 1445.95,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  },
+  {
+    "path": "load-tests/results/endurance-20261127T023325.591455Z",
+    "mode": "endurance",
+    "events": 800,
+    "passed": true,
+    "batch": 500,
+    "flushMs": 100,
+    "observedE2E": 68.46,
+    "monitorErrors": 0,
+    "classification": "10-second pacing regression only; input100 is a test control, not a measured maximum or formal endurance result"
+  },
+  {
+    "path": "load-tests/results/smoke-20261127T023048.760915Z",
+    "mode": "smoke",
+    "events": 10000,
+    "passed": true,
+    "batch": 500,
+    "flushMs": 100,
+    "observedE2E": 1146.53,
+    "monitorErrors": 0,
+    "classification": "local smoke regression only"
+  }
+]

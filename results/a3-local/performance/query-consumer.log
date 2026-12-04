@@ -1,0 +1,50 @@
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [consumer internal] load build definition from Dockerfile.consumer-v3
+#1 transferring dockerfile: 414B 0.0s done
+#1 DONE 0.0s
+
+#2 [consumer internal] load metadata for docker.io/library/eclipse-temurin:11-jre
+#2 DONE 1.0s
+
+#3 [consumer internal] load .dockerignore
+#3 transferring context: 451B done
+#3 DONE 0.0s
+
+#4 [consumer 1/4] FROM docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b
+#4 resolve docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b 0.0s done
+#4 DONE 0.0s
+
+#5 [consumer internal] load build context
+#5 transferring context: 17.09MB 0.2s done
+#5 DONE 0.2s
+
+#6 [consumer 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [consumer 3/4] RUN mkdir -p /data/consumer-v3 && chown -R 10001:10001 /data /app
+#7 CACHED
+
+#8 [consumer 4/4] COPY consumer-v3/target/consumer-v3.jar /app/consumer-v3.jar
+#8 DONE 0.1s
+
+#9 [consumer] exporting to image
+#9 exporting layers
+#9 exporting layers 0.5s done
+#9 exporting manifest sha256:8f5f87ff5cb16217e05f480de9ad5f84eabe591502595ba33ec15c0123420b6f done
+#9 exporting config sha256:e811b65ec6ca8a390140d17fb97124ffdb540a39203775cc01af17c35aedfaed done
+#9 exporting attestation manifest sha256:7cb54e604a45041f44f664257b9b9af7c2db221c1d49c8fe13ab7b6e3a9fde8a done
+#9 exporting manifest list sha256:8652a4032f3c0710ddb89ae709f6d1fe867f8138f1f1f3c4486fb59f21e41965 done
+#9 naming to docker.io/library/skitrak-a3-consumer:latest done
+#9 unpacking to docker.io/library/skitrak-a3-consumer:latest 0.1s done
+#9 DONE 0.6s
+
+#10 [consumer] resolving provenance for metadata file
+#10 DONE 0.0s
+ consumer  Built
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started

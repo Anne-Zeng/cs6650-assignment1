@@ -1,0 +1,12 @@
+{
+  "observedUTC": "2026-12-04T01:31:54.324970+00:00",
+  "report": {
+    "timeZone": "UTC",
+    "resorts": [],
+    "date": "2026-12-03",
+    "lastUpdatedAt": "2026-12-04T01:31:48.036365Z"
+  },
+  "persisted": {
+    "count": 10000
+  }
+}

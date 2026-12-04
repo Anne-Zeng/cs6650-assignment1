@@ -1,0 +1,29 @@
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started
+Passed; evidence: /Users/anne/Desktop/CS6650distributedsystem/load-tests/results/batch-sweep/batch100-flush100/tuning-20261127T225205.124766Z
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started
+Passed; evidence: /Users/anne/Desktop/CS6650distributedsystem/load-tests/results/batch-sweep/batch500-flush100/tuning-20261127T225301.632130Z
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started
+Passed; evidence: /Users/anne/Desktop/CS6650distributedsystem/load-tests/results/batch-sweep/batch1000-flush100/tuning-20261127T225404.573988Z
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started
+Passed; evidence: /Users/anne/Desktop/CS6650distributedsystem/load-tests/results/batch-sweep/batch1000-flush500/tuning-20261127T225508.585596Z
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started
+Passed; evidence: /Users/anne/Desktop/CS6650distributedsystem/load-tests/results/batch-sweep/batch5000-flush1000/tuning-20261127T225622.735601Z
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started

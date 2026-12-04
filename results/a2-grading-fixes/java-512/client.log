@@ -1,0 +1,173 @@
+Metrics mode: BUFFERED; seed=6650; Java=11.0.32.1
+Consumer baseline unique events: 3601
+HTTP transport: Apache HttpClient 5.6.4; events=10000, mainThreads=512
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Connected to resort 6
+Connected to resort 4
+Connected to resort 8
+Connected to resort 9
+Connected to resort 2
+Connected to resort 3
+Connected to resort 5
+Resort 9 connected in 44.211 ms
+Resort 4 connected in 45.508 ms
+Resort 6 connected in 45.104 ms
+Resort 8 connected in 44.347 ms
+Resort 2 connected in 45.903 ms
+Connected to resort 1
+Connected to resort 7
+Connected to resort 10
+Resort 3 connected in 45.905 ms
+Resort 5 connected in 45.624 ms
+Resort 10 connected in 46.683 ms
+Resort 1 connected in 51.633 ms
+Resort 7 connected in 46.847 ms
+Leaderboard JSON: {"resortID":"6","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.275351Z","version":0,"processed":0,"top":[]}
+Resort 6, update 1, server time: 2026-11-26T23:21:24.275351Z, received at: 2026-11-26T23:21:24.290223Z
+Leaderboard JSON: {"resortID":"9","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.277198Z","version":0,"processed":0,"top":[]}
+Resort 9, update 1, server time: 2026-11-26T23:21:24.277198Z, received at: 2026-11-26T23:21:24.302839Z
+Leaderboard JSON: {"resortID":"1","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.275349Z","version":0,"processed":0,"top":[]}
+Resort 1, update 1, server time: 2026-11-26T23:21:24.275349Z, received at: 2026-11-26T23:21:24.309897Z
+Leaderboard JSON: {"resortID":"7","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.275687Z","version":0,"processed":0,"top":[]}
+Resort 7, update 1, server time: 2026-11-26T23:21:24.275687Z, received at: 2026-11-26T23:21:24.310589Z
+Leaderboard JSON: {"resortID":"5","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.283124Z","version":0,"processed":0,"top":[]}
+Resort 5, update 1, server time: 2026-11-26T23:21:24.283124Z, received at: 2026-11-26T23:21:24.327294Z
+Leaderboard JSON: {"resortID":"2","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.282734Z","version":0,"processed":0,"top":[]}
+Resort 2, update 1, server time: 2026-11-26T23:21:24.282734Z, received at: 2026-11-26T23:21:24.328189Z
+Leaderboard JSON: {"resortID":"10","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.282741Z","version":0,"processed":0,"top":[]}
+Resort 10, update 1, server time: 2026-11-26T23:21:24.282741Z, received at: 2026-11-26T23:21:24.328869Z
+Leaderboard JSON: {"resortID":"8","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.283198Z","version":0,"processed":0,"top":[]}
+Resort 8, update 1, server time: 2026-11-26T23:21:24.283198Z, received at: 2026-11-26T23:21:24.329430Z
+Leaderboard JSON: {"resortID":"3","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.328476Z","version":0,"processed":0,"top":[]}
+Resort 3, update 1, server time: 2026-11-26T23:21:24.328476Z, received at: 2026-11-26T23:21:24.376886Z
+Leaderboard JSON: {"resortID":"4","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.328124Z","version":0,"processed":0,"top":[]}
+Resort 4, update 1, server time: 2026-11-26T23:21:24.328124Z, received at: 2026-11-26T23:21:24.377283Z
+Leaderboard JSON: {"resortID":"6","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.367968Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"79234","vertical":125}]}
+Resort 6, update 2, server time: 2026-11-26T23:21:24.367968Z, received at: 2026-11-26T23:21:24.387882Z
+Leaderboard JSON: {"resortID":"5","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368050Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"60096","vertical":104}]}
+Resort 5, update 2, server time: 2026-11-26T23:21:24.368050Z, received at: 2026-11-26T23:21:24.388286Z
+Leaderboard JSON: {"resortID":"6","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368181Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"79234","vertical":125},{"rank":2,"skierID":"40009","vertical":88}]}
+Resort 6, update 3, server time: 2026-11-26T23:21:24.368181Z, received at: 2026-11-26T23:21:24.407255Z
+Leaderboard JSON: {"resortID":"8","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368236Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"6519","vertical":104}]}
+Resort 8, update 2, server time: 2026-11-26T23:21:24.368236Z, received at: 2026-11-26T23:21:24.408899Z
+Leaderboard JSON: {"resortID":"5","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368328Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"86758","vertical":223},{"rank":2,"skierID":"60096","vertical":104}]}
+Resort 5, update 3, server time: 2026-11-26T23:21:24.368328Z, received at: 2026-11-26T23:21:24.416513Z
+Leaderboard JSON: {"resortID":"10","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.369240Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"25548","vertical":181}]}
+Resort 10, update 2, server time: 2026-11-26T23:21:24.369240Z, received at: 2026-11-26T23:21:24.417287Z
+Leaderboard JSON: {"resortID":"8","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368551Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"6519","vertical":104},{"rank":2,"skierID":"80075","vertical":99}]}
+Resort 8, update 3, server time: 2026-11-26T23:21:24.368551Z, received at: 2026-11-26T23:21:24.417501Z
+Leaderboard JSON: {"resortID":"2","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.367968Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"42268","vertical":267}]}
+Resort 2, update 2, server time: 2026-11-26T23:21:24.367968Z, received at: 2026-11-26T23:21:24.428325Z
+Leaderboard JSON: {"resortID":"2","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.368385Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"42268","vertical":267},{"rank":2,"skierID":"33184","vertical":204}]}
+Resort 2, update 3, server time: 2026-11-26T23:21:24.368385Z, received at: 2026-11-26T23:21:24.428998Z
+Leaderboard JSON: {"resortID":"10","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.369371Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"25548","vertical":181},{"rank":2,"skierID":"8409","vertical":88}]}
+Resort 10, update 3, server time: 2026-11-26T23:21:24.369371Z, received at: 2026-11-26T23:21:24.431831Z
+Leaderboard JSON: {"resortID":"4","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.389224Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"78521","vertical":74}]}
+Resort 4, update 2, server time: 2026-11-26T23:21:24.389224Z, received at: 2026-11-26T23:21:24.432544Z
+Leaderboard JSON: {"resortID":"4","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.389453Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"78521","vertical":74},{"rank":2,"skierID":"96780","vertical":74}]}
+Resort 4, update 3, server time: 2026-11-26T23:21:24.389453Z, received at: 2026-11-26T23:21:24.432727Z
+Leaderboard JSON: {"resortID":"1","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.389902Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"83540","vertical":104}]}
+Resort 1, update 2, server time: 2026-11-26T23:21:24.389902Z, received at: 2026-11-26T23:21:24.433152Z
+Leaderboard JSON: {"resortID":"1","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.390047Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"8222","vertical":104},{"rank":2,"skierID":"83540","vertical":104}]}
+Resort 1, update 3, server time: 2026-11-26T23:21:24.390047Z, received at: 2026-11-26T23:21:24.433346Z
+Leaderboard JSON: {"resortID":"7","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.388971Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"58391","vertical":74}]}
+Resort 7, update 2, server time: 2026-11-26T23:21:24.388971Z, received at: 2026-11-26T23:21:24.433578Z
+Leaderboard JSON: {"resortID":"7","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.389193Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"50810","vertical":204},{"rank":2,"skierID":"58391","vertical":74}]}
+Resort 7, update 3, server time: 2026-11-26T23:21:24.389193Z, received at: 2026-11-26T23:21:24.433751Z
+Leaderboard JSON: {"resortID":"3","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.394400Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"17378","vertical":214}]}
+Resort 3, update 2, server time: 2026-11-26T23:21:24.394400Z, received at: 2026-11-26T23:21:24.437774Z
+Leaderboard JSON: {"resortID":"3","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.394516Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"6047","vertical":397},{"rank":2,"skierID":"17378","vertical":214}]}
+Resort 3, update 3, server time: 2026-11-26T23:21:24.394516Z, received at: 2026-11-26T23:21:24.446895Z
+Leaderboard JSON: {"resortID":"9","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.415474Z","version":1,"processed":1,"top":[{"rank":1,"skierID":"33745","vertical":63}]}
+Resort 9, update 2, server time: 2026-11-26T23:21:24.415474Z, received at: 2026-11-26T23:21:24.479127Z
+Leaderboard JSON: {"resortID":"9","dayID":"1","serverTimestamp":"2026-11-26T23:21:24.451428Z","version":2,"processed":2,"top":[{"rank":1,"skierID":"20783","vertical":223},{"rank":2,"skierID":"33745","vertical":63}]}
+Resort 9, update 3, server time: 2026-11-26T23:21:24.451428Z, received at: 2026-11-26T23:21:24.487263Z
+Generation time: 0.020 seconds
+
+--- Warmup ---
+Successful: 320
+Failed: 0
+Runtime: 0.375 seconds
+
+--- Main ---
+Successful: 9680
+Failed: 0
+Runtime: 6.103 seconds
+Main throughput: 1586.141255 swipes/sec
+
+--- Total ingest ---
+Successful: 10000
+Failed: 0
+Remaining in queue: 0
+Runtime: 6.477 seconds
+Throughput: 1543.83 swipes/sec
+
+--- Throughput per resort ---
+Resort 1: successful=970, throughput=149.75 swipes/sec
+Resort 2: successful=1044, throughput=161.18 swipes/sec
+Resort 3: successful=963, throughput=148.67 swipes/sec
+Resort 4: successful=1077, throughput=166.27 swipes/sec
+Resort 5: successful=990, throughput=152.84 swipes/sec
+Resort 6: successful=985, throughput=152.07 swipes/sec
+Resort 7: successful=1024, throughput=158.09 swipes/sec
+Resort 8: successful=968, throughput=149.44 swipes/sec
+Resort 9: successful=980, throughput=151.30 swipes/sec
+Resort 10: successful=999, throughput=154.23 swipes/sec
+
+--- HTTP transport: Apache HttpClient 5.6.4 ---
+Application request attempts: 10586
+Application request retries: 586
+TCP connect attempts: 512
+TCP connections established: 512
+TCP connect attempts without success: 0
+TCP connections established during application retries: 0
+HTTP reconnection definition: new TCP opens during application retries; not all replacement/idle-expiry connections.
+Pool before close: leased=0, available=442, pending=0, max=512
+Sampled pool peaks (50 ms + attempt completion): leased=511, available=483, pending=0
+
+--- Client backpressure (server 429 = queue above watermark) ---
+Backpressure responses (429): 586
+Backoff time across threads: 182.606 s; permit wait across threads: 2149.451 s
+Concurrency limit: max=512, lowest=27, final=37
+Events failed after backpressure deadline (120000 ms): 0
+Pipeline drain and final WebSocket verification: 0.454 seconds
+End-to-end throughput: 1440.10 swipes/sec
+HTTP attempts recorded: 10586
+CSV saved to: /Users/anne/Desktop/CS6650distributedsystem/results/a2-grading-fixes/java-512/results/swipes-1795735284181.csv
+Push CSV saved to: /Users/anne/Desktop/CS6650distributedsystem/results/a2-grading-fixes/java-512/results/pushes-1795735284181.csv
+
+--- WebSocket subscriptions ---
+Resort 1: updates=96, connections=1, reconnections=0, avgConnectMs=51.633
+Resort 2: updates=118, connections=1, reconnections=0, avgConnectMs=45.903
+Resort 3: updates=91, connections=1, reconnections=0, avgConnectMs=45.905
+Resort 4: updates=107, connections=1, reconnections=0, avgConnectMs=45.508
+Resort 5: updates=115, connections=1, reconnections=0, avgConnectMs=45.624
+Resort 6: updates=96, connections=1, reconnections=0, avgConnectMs=45.104
+Resort 7: updates=96, connections=1, reconnections=0, avgConnectMs=46.847
+Resort 8: updates=90, connections=1, reconnections=0, avgConnectMs=44.347
+Resort 9: updates=113, connections=1, reconnections=0, avgConnectMs=44.211
+Resort 10: updates=112, connections=1, reconnections=0, avgConnectMs=46.683
+Total leaderboard updates: 1034
+
+--- HTTP attempt latency ---
+Samples: 10586
+Mean: 48.780 ms
+Median: 22.379 ms
+p95: 199.071 ms
+p99: 553.302 ms
+Min: 0.612 ms
+Max: 941.838 ms
+
+--- WebSocket snapshot-to-receipt time difference ---
+Initial snapshots excluded from summary (retained in CSV): 10
+Negative update samples (clock offset): 0
+Cross-host clock offset is included; these are not calibrated one-way network latencies.
+Samples: 1024
+Mean: 53.982 ms
+Median: 27.956 ms
+p95: 201.410 ms
+p99: 260.385 ms
+
+Total program runtime: 7.640 seconds

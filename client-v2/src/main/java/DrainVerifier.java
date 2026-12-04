@@ -32,6 +32,12 @@ public final class DrainVerifier {
       if (!metrics.has(required)) throw new IllegalStateException("Consumer metrics lacks " + required
           + "; cannot establish a drained pipeline");
     }
+    if(metrics.has("persistenceEnabled") && metrics.get("persistenceEnabled").getAsBoolean()) {
+      for(String key:new String[]{"pendingDatabaseWrites","pendingFailedWriteNotifications"}) {
+        if(!metrics.has(key))throw new IllegalStateException("A3 consumer metrics lacks "+key);
+        if(metrics.get(key).getAsLong()!=0)return false;
+      }
+    }
     return metrics.get("healthy").getAsBoolean()
         && metrics.get("queueMetricsUpdatedAt").getAsLong() > 0
         && metrics.get("queueMetricsAgeMs").getAsLong() >= 0
@@ -74,11 +80,13 @@ public final class DrainVerifier {
       int timeoutSeconds) throws Exception {
     long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(timeoutSeconds);
     IOException lastFailure = null;
+    long deadLettered = -1;
     while (System.nanoTime() < deadline) {
       try {
         JsonObject metrics = get("/metrics");
         boolean pipelineIdle = idle(metrics);
         long processed = metrics.get("processed").getAsLong();
+        if (metrics.has("deadLettered")) deadLettered = metrics.get("deadLettered").getAsLong();
         if (processed > expectedExact) throw new IllegalStateException("Unexpected processed-count increase: expected "
             + expectedExact + ", observed " + processed + ". Isolate the benchmark or investigate ambiguous outcomes.");
         if (pipelineIdle && processed == expectedExact) {
@@ -107,6 +115,7 @@ public final class DrainVerifier {
       Thread.sleep(100);
     }
     throw new IllegalStateException("Pipeline did not drain with exact counts and matching final WebSocket snapshots within "
-        + timeoutSeconds + " seconds", lastFailure);
+        + timeoutSeconds + " seconds" + (deadLettered > 0 ? "; consumer has dead-lettered " + deadLettered
+        + " message(s) since start, inspect resort.N.dead" : ""), lastFailure);
   }
 }

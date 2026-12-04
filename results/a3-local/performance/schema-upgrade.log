@@ -1,0 +1,29 @@
+NOTICE:  relation "schema_version" already exists, skipping
+NOTICE:  relation "swipe_events" already exists, skipping
+CREATE TABLE
+CREATE TABLE
+NOTICE:  relation "events_time_skier" already exists, skipping
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+NOTICE:  relation "events_persisted_time" already exists, skipping
+NOTICE:  relation "skier_day_stats" already exists, skipping
+NOTICE:  relation "stats_skier" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "stats_leaderboard" already exists, skipping
+NOTICE:  relation "skier_lift_stats" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+NOTICE:  relation "lifts_skier" already exists, skipping
+NOTICE:  relation "skier_resort_activity" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "resort_minute_stats" already exists, skipping
+CREATE TABLE
+INSERT 0 0
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+DO
+CREATE FUNCTION
+INSERT 0 1

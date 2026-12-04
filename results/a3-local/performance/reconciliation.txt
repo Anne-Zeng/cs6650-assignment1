@@ -1,0 +1,14 @@
+BEGIN
+ raw_rows | raw_vertical | skier_runs | lift_runs | minute_runs | totals_match 
+----------+--------------+------------+-----------+-------------+--------------
+  5788610 |   1295970097 |    5788610 |   5788610 |     5788610 | t
+(1 row)
+
+      label      | raw_distinct | summary_distinct | swipes  | summary_swipes | exact_match 
+-----------------+--------------+------------------+---------+----------------+-------------
+ latest hour     |        99998 |            99998 | 1990377 |        1990377 | t
+ historical hour |       100001 |           100001 | 2150805 |        2150805 | t
+ minute boundary |         1107 |             1107 |    1111 |           1111 | t
+(3 rows)
+
+COMMIT

@@ -1,5 +1,7 @@
 # CS6650 Assignment 1 — SkiTrak
 
+Assignment 3 local setup, persistence and performance evidence are in [README_A3.md](README_A3.md).
+
 Assignment 2 implementation and startup instructions: [README_A2.md](README_A2.md).
 The original Assignment 1 modules and historical evidence below are retained.
 

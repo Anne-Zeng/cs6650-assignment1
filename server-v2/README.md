@@ -47,7 +47,32 @@ Endpoints:
 | `WS_SEND_QUEUE_SIZE` | `16` | Pending snapshots per session, in addition to one in-flight send |
 | `SNAPSHOT_RESYNC_INTERVAL_MS` | `5000` | Authoritative refresh for active subscriptions; repairs missed ephemeral updates |
 | `QUEUE_TTL_MS` | `86400000` | Shared durable swipe-queue TTL |
-| `QUEUE_MAX_LENGTH` | `100000` | Shared raw-queue limit; overflow rejects publishing |
+| `QUEUE_MAX_LENGTH` | `100000` | Shared raw-queue limit; overflow rejects publishing (a broker nack is answered with 429) |
+| `BACKPRESSURE_ENABLED` | `true` | Admission control from live RabbitMQ queue depth |
+| `BACKPRESSURE_HIGH_WATERMARK` | `32` | Per-resort Ready count that closes that resort's gate |
+| `BACKPRESSURE_LOW_WATERMARK` | `high/2` | Ready count that reopens it (hysteresis) |
+| `BACKPRESSURE_POLL_MS` | `100` | Queue-depth sampling interval (dedicated broker connection, passive declares) |
+| `BACKPRESSURE_MAX_WAIT_MS` | `0` | How long a request for a closed resort is held before 429 |
+| `BACKPRESSURE_STALE_MS` | `2000` | Without a fresh sample, admission fails closed even if publishing still works |
+| `BACKPRESSURE_RETRY_AFTER_MS` | `250` | Retry hint sent as `X-Retry-After-Ms` (and rounded-up `Retry-After`) |
+
+## Backpressure
+
+Each ingest maintains hysteresis on per-resort Ready estimates (32/16) and the aggregate
+(400/200, `BACKPRESSURE_TOTAL_HIGH/LOW`). Admissions reserve local estimated capacity until
+the next sample. Sampling errors or stale samples deny admission; they do not imply the
+separate producer connection failed. Default gate wait is zero, returning 429 immediately.
+Client retries preserve identity and use deadline-bounded AIMD. This is soft admission control,
+not an atomic quota shared among servers.
+
+Before starting producers, run `python3 deployment/apply-backpressure-policy.py` on the
+broker host (EC2 container name `skitrak-rabbitmq`, local `skitrak-a2-rabbitmq-1`). Local-up
+installs this automatically. The policy defaults to 64 Ready messages for each raw queue,
+640 aggregate, with reject-publish. It is independent of the number of ingest nodes. Existing
+immutable queue arguments stay compatible; no deletion/redeclaration is required. The helper
+refuses to lower capacity while raw Ready/unacked messages exist: stop producers and drain
+first. Policy is retained over broker restarts. Do not apply the limit to dead-letter/WS queues.
+Broker rejection is never returned as 201. Latency and HTTP overload retries still need measuring.
 
 Production uses the supplied official lift table bundled in `common`; an explicit
 `LIFT_VERTICAL_FILE` overrides it and is validated for all 40 lifts. Demo mode is

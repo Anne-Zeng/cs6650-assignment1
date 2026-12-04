@@ -1,0 +1,7 @@
+{
+  "consumer-v3/target/consumer-v3.jar": "06ea4f7385a273bf543de2902db8a0c38756b8df2927d3643e97f9799cff5aeb",
+  "client-v2/target/client-v2.jar": "a1706255737fb751c3fb54d0f3c56ef2fe3928d7eec84c7087bb82c14d7627b6",
+  "database/schema.sql": "03cd49ed4f3cdb71f9b001e8a6fab7164d6cdc6df1cbd89ede4092d32dc681ec",
+  "consumer-v3/src/main/java/skitrak/consumerv3/StatsQueries.java": "ce81e900d003c2b06221136cdb4683282461d65c67b1ecaca55e3a945362ab78",
+  "monitoring/probe_a3_queries.py": "c6c1b81d3e58b29aca5ed8de74a4f54fc1a212a09e050ac9de22465368691c3a"
+}

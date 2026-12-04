@@ -1,0 +1,61 @@
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=80118.10..80118.11 rows=1 width=8) (actual time=398.618..398.619 rows=1 loops=1)
+   Buffers: shared hit=56406 read=3033 written=215, temp read=735 written=737
+   I/O Timings: shared read=165.809 write=5.164, temp read=1.100 write=15.700
+   ->  Sort  (cost=77619.76..78868.93 rows=499669 width=8) (actual time=343.108..376.099 rows=500000 loops=1)
+         Sort Key: skier_id
+         Sort Method: external merge  Disk: 5880kB
+         Buffers: shared hit=56406 read=3033 written=215, temp read=735 written=737
+         I/O Timings: shared read=165.809 write=5.164, temp read=1.100 write=15.700
+         ->  Index Only Scan using events_time_skier on swipe_events  (cost=0.43..23492.55 rows=499669 width=8) (actual time=0.585..248.976 rows=500000 loops=1)
+               Index Cond: ((ingested_at >= (now() - '01:00:00'::interval)) AND (ingested_at < now()))
+               Heap Fetches: 58622
+               Buffers: shared hit=56403 read=3033 written=215
+               I/O Timings: shared read=165.809 write=5.164
+ Planning:
+   Buffers: shared hit=137 read=3
+   I/O Timings: shared read=0.141
+ Planning Time: 1.704 ms
+ Execution Time: 399.231 ms
+(18 rows)
+
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=26546.05..26546.06 rows=1 width=8) (actual time=160.208..160.209 rows=1 loops=1)
+   Buffers: shared hit=59436
+   ->  HashAggregate  (cost=24741.73..25543.65 rows=80192 width=8) (actual time=150.535..156.674 rows=99281 loops=1)
+         Group Key: swipe_events.skier_id
+         Batches: 1  Memory Usage: 7185kB
+         Buffers: shared hit=59436
+         ->  Index Only Scan using events_time_skier on swipe_events  (cost=0.43..23492.55 rows=499669 width=8) (actual time=0.014..45.539 rows=500000 loops=1)
+               Index Cond: ((ingested_at >= (now() - '01:00:00'::interval)) AND (ingested_at < now()))
+               Heap Fetches: 58622
+               Buffers: shared hit=59436
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.165 ms
+ Execution Time: 160.320 ms
+(14 rows)
+
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=12414.15..12414.16 rows=1 width=8) (actual time=208.829..208.830 rows=1 loops=1)
+   Buffers: shared hit=889 read=1690 written=1477
+   I/O Timings: shared read=32.655 write=25.753
+   ->  HashAggregate  (cost=10440.11..11317.46 rows=87735 width=8) (actual time=198.423..205.200 rows=99281 loops=1)
+         Group Key: skier_resort_activity.skier_id
+         Batches: 1  Memory Usage: 7185kB
+         Buffers: shared hit=889 read=1690 written=1477
+         I/O Timings: shared read=32.655 write=25.753
+         ->  Seq Scan on skier_resort_activity  (cost=0.00..9457.74 rows=392948 width=8) (actual time=0.022..111.316 rows=393035 loops=1)
+               Filter: (last_activity >= (now() - '01:00:00'::interval))
+               Rows Removed by Filter: 36
+               Buffers: shared hit=889 read=1690 written=1477
+               I/O Timings: shared read=32.655 write=25.753
+ Planning:
+   Buffers: shared hit=38
+ Planning Time: 0.184 ms
+ Execution Time: 208.891 ms
+(17 rows)
+

@@ -16,7 +16,8 @@ public final class HealthServlet extends HttpServlet {
     m.put("serverId", rt.serverId); m.put("status", rt.ready() ? "UP" : "NOT_READY"); m.put("demoLifts", rt.lifts.isDemo());
     m.put("producerReady", rt.producerPool.ready()); m.put("backplaneReady", rt.hub.ready());
     m.put("producerChannelsAvailable", rt.producerPool.available()); m.put("producerConnectionsEstablished", rt.producerPool.connectionsEstablished());
-    m.put("requests", SwipeServlet.requests.sum()); m.put("invalid", SwipeServlet.invalid.sum());
+    m.put("requests", SwipeServlet.requests.sum()); m.put("invalid", SwipeServlet.invalid.sum()); m.put("throttled", SwipeServlet.throttled.sum());
+    m.put("backpressure", rt.gate.metrics());
     m.put("publishesConfirmed", rt.publisher.confirmed.sum()); m.put("publishesFailed", rt.publisher.failed.sum()); m.put("unroutable", rt.publisher.unroutable.sum());
     m.put("publishFailureReasons", rt.publisher.failureCounts());
     m.put("localSessions", rt.hub.sessionCount()); m.put("backplaneBindings", rt.hub.bindingCount());

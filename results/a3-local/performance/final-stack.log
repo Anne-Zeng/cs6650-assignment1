@@ -1,0 +1,62 @@
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [consumer internal] load build definition from Dockerfile.consumer-v3
+#1 transferring dockerfile: 414B 0.0s done
+#1 DONE 0.0s
+
+#2 [consumer internal] load metadata for docker.io/library/eclipse-temurin:11-jre
+#2 DONE 1.2s
+
+#3 [consumer internal] load .dockerignore
+#3 transferring context: 451B done
+#3 DONE 0.0s
+
+#4 [consumer 1/4] FROM docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b
+#4 resolve docker.io/library/eclipse-temurin:11-jre@sha256:7db5776af2396377c8aae2aa124712da7b72a5b6b014c17d77ae37eb5276f37b 0.0s done
+#4 DONE 0.0s
+
+#5 [consumer internal] load build context
+#5 transferring context: 17.09MB 0.2s done
+#5 DONE 0.2s
+
+#6 [consumer 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [consumer 3/4] RUN mkdir -p /data/consumer-v3 && chown -R 10001:10001 /data /app
+#7 CACHED
+
+#8 [consumer 4/4] COPY consumer-v3/target/consumer-v3.jar /app/consumer-v3.jar
+#8 DONE 0.2s
+
+#9 [consumer] exporting to image
+#9 exporting layers
+#9 exporting layers 0.7s done
+#9 exporting manifest sha256:4011d263e9963317e915cace4791f166647cb38383f04a232f5a3ce4edc70d35 0.0s done
+#9 exporting config sha256:8a43f1df4072f01ac397f47f224ccb3e044ef2602a7f32ff32b48418a636d1fc 0.0s done
+#9 exporting attestation manifest sha256:81fd72068d1133ea8887d4b96ffbc731ff202a9a4dbe21b380ee889f5d56aff6 0.0s done
+#9 exporting manifest list sha256:43bd0b86778cbeef8d80da630e45ea4e89a2c101fc15f3b05adc097def3276fd done
+#9 naming to docker.io/library/skitrak-a3-consumer:latest done
+#9 unpacking to docker.io/library/skitrak-a3-consumer:latest
+#9 unpacking to docker.io/library/skitrak-a3-consumer:latest 0.2s done
+#9 DONE 1.0s
+
+#10 [consumer] resolving provenance for metadata file
+#10 DONE 0.0s
+ consumer  Built
+ Container skitrak-a3-rabbitmq-1  Running
+ Container skitrak-a3-consumer-1  Stopping
+ Container skitrak-a3-consumer-1  Stopped
+ Container skitrak-a3-postgres-1  Recreate
+ Container skitrak-a3-postgres-1  Recreated
+ Container skitrak-a3-consumer-1  Recreate
+ Container skitrak-a3-consumer-1  Recreated
+ Container skitrak-a3-postgres-1  Starting
+ Container skitrak-a3-postgres-1  Started
+ Container skitrak-a3-rabbitmq-1  Waiting
+ Container skitrak-a3-postgres-1  Waiting
+ Container skitrak-a3-rabbitmq-1  Healthy
+ Container skitrak-a3-postgres-1  Healthy
+ Container skitrak-a3-consumer-1  Starting
+ Container skitrak-a3-consumer-1  Started

@@ -68,4 +68,14 @@ class SwipePublisherTest {
     }
   }
 
+  @Test void brokerNackKeepsTheHealthyChannelInThePool() throws Exception {
+    try (ChannelPool pool = pool()) {
+      when(channel.waitForConfirms(anyLong())).thenReturn(false);
+      SwipePublisher publisher = new SwipePublisher(pool, 100, 100);
+      assertThrows(SwipePublisher.BrokerNackException.class, () -> publisher.publish(event()));
+      assertTrue(pool.ready(), "a nack must not invalidate the producer connection");
+      assertEquals(1, pool.available());
+      assertEquals(1, pool.connectionsEstablished());
+    }
+  }
 }

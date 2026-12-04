@@ -4,6 +4,8 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntSupplier;
+import java.util.function.Supplier;
 import java.nio.file.Path;
 // coordinates event generation, subscriptions, warmup, main-phase workers, resource cleanup, and final metrics
 //reporting.
@@ -49,31 +51,32 @@ public class LoadClient {
     DrainVerifier verifier = new DrainVerifier(consumerUrl);
     long processedBefore = verifier.awaitIdle(drainTimeoutSeconds);
     System.out.println("Consumer baseline unique events: " + processedBefore);
+    PersistedMetricsReporter persistedReporter=Boolean.parseBoolean(System.getProperty("skitrak.a3",System.getenv().getOrDefault("A3_MODE","false")))
+        ?new PersistedMetricsReporter(baseUrl,Path.of("results")):null;
+    if(persistedReporter!=null)persistedReporter.begin();
     baseUrl = baseUrl.replaceAll("/+$", "");
     String wsBaseUrl = baseUrl.startsWith("https://")
         ? "wss://" + baseUrl.substring("https://".length()) : "ws://" + baseUrl.substring("http://".length());
     System.out.printf("HTTP transport: Apache HttpClient 5.6.4; events=%d, mainThreads=%d%n",
         eventCount, mainThreads);
 
-    //创建一个共享的线程安全队列，因为128 个线程同时从同一个队列取事件，需要避免两个线程取到同一个事件
-    BlockingQueue<SwipeEvent> queue =//SwipeEvent 表示队列存放的是刷卡事件
-        new ArrayBlockingQueue<>(eventCount);//eventCount 是队列容量 ArrayBlockingQueue 内部处理线程同步，不用自己加锁
-
     long generationStart = System.nanoTime();
-
-    //然后把同一个 queue 交给生成器：创建线程和生成任务
-    Thread generator = new Thread(
-        new SwipeGenerator(queue, eventCount, resortCount, 2026, 1, seed),
-        "swipe-generator"
-    );
-
-    //启动线程，由新线程执行 SwipeGenerator.run()生成事件并放入队列
-    generator.start();
-    //当前 main 线程等待生成线程结束
-    generator.join();
-
-    if (queue.size() != eventCount) {
-      throw new IllegalStateException("Event generation incomplete");
+    Supplier<SwipeEvent> nextEvent;
+    IntSupplier remaining;
+    if (Boolean.getBoolean("skitrak.generateOnDemand")) {
+      SwipeGenerator.Sequence sequence = new SwipeGenerator.Sequence(eventCount, resortCount, 2026, 1, seed);
+      nextEvent = sequence::next;
+      remaining = sequence::remaining;
+      System.out.println("Events generated on demand during ingest");
+    } else {
+      BlockingQueue<SwipeEvent> queue = new ArrayBlockingQueue<>(eventCount);
+      Thread generator = new Thread(new SwipeGenerator(queue, eventCount, resortCount, 2026, 1, seed),
+          "swipe-generator");
+      generator.start();
+      generator.join();
+      if (queue.size() != eventCount) throw new IllegalStateException("Event generation incomplete");
+      nextEvent = queue::poll;
+      remaining = queue::size;
     }
 
     double generationSeconds = secondsSince(generationStart);
@@ -88,6 +91,9 @@ public class LoadClient {
     AtomicInteger failed = new AtomicInteger();
     SwipeMetrics metrics = new SwipeMetrics(metricsMode);
     PushMetrics pushMetrics = new PushMetrics();
+    // 所有阶段共享一个背压控制器：上限为最大线程数，服务器返回 429 时自动降低在途请求数。
+    BackpressureController backpressure =
+        new BackpressureController(Math.max(warmupThreads, mainThreads));
 
     List<LeaderboardConnection> subscribers = new ArrayList<>();
     String runId = Long.toString(System.currentTimeMillis());
@@ -133,7 +139,7 @@ public class LoadClient {
 
       runPhase(
           warmupThreads, eventsPerWarmupThread,
-          queue, client, baseUrl, successful, failed, metrics
+          nextEvent, remaining, client, baseUrl, successful, failed, metrics, backpressure
       );
 
       // 共享一个阶段分界点，避免计时范围重叠。
@@ -147,7 +153,7 @@ public class LoadClient {
 
       runPhase(
           mainThreads, Integer.MAX_VALUE,
-          queue, client, baseUrl, successful, failed, metrics
+          nextEvent, remaining, client, baseUrl, successful, failed, metrics, backpressure
       );
 
       //两个阶段在计算上满足：预热时间 + 主阶段时间 = 总发送时间
@@ -184,20 +190,29 @@ public class LoadClient {
       System.out.println("\n--- Total ingest ---");
       System.out.println("Successful: " + successful.get());
       System.out.println("Failed: " + failed.get());
-      System.out.println("Remaining in queue: " + queue.size());
+      System.out.println("Remaining in queue: " + remaining.getAsInt());
       System.out.printf("Runtime: %.3f seconds%n", ingestSeconds);
       System.out.printf("Throughput: %.2f swipes/sec%n",//打印整体吞吐量
           successful.get() / ingestSeconds);//它衡量的是发送期间每秒成功完成多少条。完整运行时间单独报告，便于看清初始化和导出开销
       metrics.printResortThroughput(ingestSeconds, resortCount);
       client.printSummary();
+      backpressure.printSummary();
       long drainStarted = System.nanoTime();
       java.util.Map<Integer, com.google.gson.JsonObject> finalSnapshots = verifier.await(
           processedBefore + successful.get(), subscribers, drainTimeoutSeconds);
       System.out.printf("Pipeline drain and final WebSocket verification: %.3f seconds%n", secondsSince(drainStarted));
-      System.out.printf("End-to-end throughput: %.2f swipes/sec%n", successful.get() / secondsSince(ingestStart));
+      double endToEndSeconds = secondsSince(ingestStart);
+      System.out.printf("End-to-end throughput: %.2f swipes/sec%n", successful.get() / endToEndSeconds);
       java.nio.file.Files.createDirectories(Path.of("results"));
+      if (persistedReporter != null) {
+        java.util.Map<String,Object> timing = java.util.Map.of("sendingSeconds", ingestSeconds,
+            "endToEndSeconds", endToEndSeconds, "successful", successful.get(),
+            "attempts", client.getRequestAttempts(), "dbCompletedPerSecond", successful.get()/endToEndSeconds);
+        java.nio.file.Files.writeString(Path.of("results","ingest-timing.json"),new com.google.gson.Gson().toJson(timing));
+      }
       java.nio.file.Files.writeString(Path.of("results", "final-snapshots-" + System.currentTimeMillis() + ".json"),
           new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(finalSnapshots));
+      if(persistedReporter!=null)persistedReporter.finish(successful.get());
       if (failed.get() > 0) throw new IllegalStateException("Run contained " + failed.get()
           + " finally failed logical events; inspect ambiguous outcomes by eventId");
     } finally {//发送结束后关闭订阅，避免后台继续重连。
@@ -206,7 +221,8 @@ public class LoadClient {
         connection.close();
       }
       // Preserve attempt/push evidence even when drain or business checks fail.
-      metrics.writeCsv(Path.of("results", "swipes-" + runId + ".csv"));
+      String suffix = Boolean.getBoolean("skitrak.compressAttempts") ? ".csv.gz" : ".csv";
+      metrics.writeCsv(Path.of("results", "swipes-" + runId + suffix));
       pushMetrics.writeCsv(Path.of("results", "pushes-" + runId + ".csv"));
     }
 
@@ -252,12 +268,14 @@ public class LoadClient {
   private static void runPhase(
       int threads,
       int maxEventsPerTask,
-      BlockingQueue<SwipeEvent> queue,
+      Supplier<SwipeEvent> nextEvent,
+      IntSupplier remaining,
       HttpTransport client,
       String baseUrl,
       AtomicInteger successful,
       AtomicInteger failed,
-      SwipeMetrics metrics
+      SwipeMetrics metrics,
+      BackpressureController backpressure
   ) throws InterruptedException {
 
     ExecutorService executor =
@@ -266,7 +284,7 @@ public class LoadClient {
     List<Future<?>> tasks = new ArrayList<>();
 
     int completedBefore = successful.get() + failed.get();
-    int queuedBefore = queue.size();
+    int queuedBefore = remaining.getAsInt();
 
     int expected = (int) Math.min(
         (long) queuedBefore,
@@ -276,14 +294,15 @@ public class LoadClient {
     try {
       for (int i = 0; i < threads; i++) {
         tasks.add(executor.submit(new SwipeSender(
-            queue, client, baseUrl,
-            successful, failed, maxEventsPerTask, metrics
+            nextEvent, client, baseUrl,
+            successful, failed, maxEventsPerTask, metrics, backpressure
         )));
       }
 
       executor.shutdown();
 
-      if (!executor.awaitTermination(30, TimeUnit.MINUTES)) {
+      long phaseTimeout = Long.getLong("skitrak.phaseTimeoutSeconds", 1800);
+      if (!executor.awaitTermination(phaseTimeout, TimeUnit.SECONDS)) {
         throw new IllegalStateException("Phase timed out");
       }
 
@@ -302,11 +321,11 @@ public class LoadClient {
           successful.get() + failed.get() - completedBefore;
 
       if (completed != expected
-          || queue.size() != queuedBefore - expected) {
+          || remaining.getAsInt() != queuedBefore - expected) {
         throw new IllegalStateException(
             "Incomplete phase: expected=" + expected
                 + ", completed=" + completed
-                + ", remaining=" + queue.size()
+                + ", remaining=" + remaining.getAsInt()
         );
       }
 

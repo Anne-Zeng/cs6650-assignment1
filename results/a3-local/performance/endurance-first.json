@@ -1,0 +1,174 @@
+[
+  {
+    "run": "load-tests/results/final/endurance-20261127T234146.586224Z",
+    "events": 1477076,
+    "passed": true,
+    "threads": 512,
+    "targetAttemptRps": 820.5971093021549,
+    "nodeConfirmations": {
+      "ingest-a3-1": 738202,
+      "ingest-a3-2": 738874
+    },
+    "firstAttemptEpoch": 1795822914.503,
+    "lastResponseEpoch": 1795825179.276,
+    "sendingSeconds": 2192.014,
+    "httpRps": 673.84,
+    "endToEndRps": 671.83,
+    "drainSeconds": 6.41,
+    "attempts": 1495432,
+    "throttles": 17666,
+    "httpMs": [
+      16.744,
+      255.378,
+      486.082
+    ],
+    "writeMs": [
+      50,
+      500,
+      2000
+    ],
+    "persistenceLagMs": [
+      1000,
+      30000,
+      30000
+    ],
+    "batch": 500,
+    "flush": 100,
+    "journalLimit": 1000,
+    "actualBatch": 34.839984904236246,
+    "dbRowsBefore": 2311266,
+    "dbRowsAfter": 3788342,
+    "dbRowDelta": 1477076,
+    "journalCompleted": 1477076,
+    "deltaDeadLetters": 0,
+    "deltaFailedWrites": 0,
+    "drained": true,
+    "sampleCount": 593,
+    "monitorErrors": 0,
+    "queryLatencyMs": {
+      "skierStats": 13.519709,
+      "leaderboard": 7.835791,
+      "visitedResorts": 1.662042,
+      "activeSkiers": 930.380584,
+      "swipesPerSecond": 2647.188543,
+      "swipesPerMinute": 788.309459,
+      "mostActiveSkiers": 4211.125127,
+      "mostActiveResorts": 2331.676459,
+      "participation": 438.678667
+    },
+    "resources": {
+      "postgres": {
+        "cpuMean": 81.86020618556701,
+        "cpuPeak": 165.76,
+        "memoryMiBFirst": 619.0,
+        "memoryMiBLast": 598.9,
+        "memoryMiBPeak": 783.8,
+        "blockIoDeltaGB": [
+          15.47,
+          27.95
+        ]
+      },
+      "consumer": {
+        "cpuMean": 99.68752577319587,
+        "cpuPeak": 367.48,
+        "memoryMiBFirst": 607.6,
+        "memoryMiBLast": 641.7,
+        "memoryMiBPeak": 675.9,
+        "blockIoDeltaGB": [
+          1.36,
+          41.6
+        ]
+      }
+    },
+    "quarterDbRps": [
+      798.2762308090878,
+      693.1237670114563,
+      502.6578185625955,
+      605.1254846127795
+    ],
+    "dbBytesStart": 1159935667.0,
+    "dbBytesEnd": 1707398835.0,
+    "dbQpsMedian": 138.06219757750944,
+    "hitRatioMedian": 0.9823488212229582,
+    "peakReady": 206.0,
+    "peakUnacked": 315.0,
+    "peakReadyPerResort": 51,
+    "peakPending": 9407.0,
+    "maxAgeMs": 52917.0,
+    "poolWaitPeak": 0.0,
+    "poolActivePeak": 3.0,
+    "lockWaitMsPeak": 0.0,
+    "activeConnectionsPeak": 4,
+    "hostMinFreeGiB": 0.9766197204589844,
+    "fiveMinuteWindows": [
+      {
+        "minutes": [
+          0,
+          5
+        ],
+        "dbRps": 800.2776649331711,
+        "pendingPeak": 2354,
+        "consumerMedianMiB": 598.7
+      },
+      {
+        "minutes": [
+          5,
+          10
+        ],
+        "dbRps": 796.5862049453231,
+        "pendingPeak": 3658,
+        "consumerMedianMiB": 558.35
+      },
+      {
+        "minutes": [
+          10,
+          15
+        ],
+        "dbRps": 703.7978664964832,
+        "pendingPeak": 3862,
+        "consumerMedianMiB": 587.5
+      },
+      {
+        "minutes": [
+          15,
+          20
+        ],
+        "dbRps": 666.4845851112227,
+        "pendingPeak": 4895,
+        "consumerMedianMiB": 538.1
+      },
+      {
+        "minutes": [
+          20,
+          25
+        ],
+        "dbRps": 446.3741944629838,
+        "pendingPeak": 8609,
+        "consumerMedianMiB": 527.9
+      },
+      {
+        "minutes": [
+          25,
+          30
+        ],
+        "dbRps": 588.1883884613984,
+        "pendingPeak": 7719,
+        "consumerMedianMiB": 517.9
+      },
+      {
+        "minutes": [
+          30,
+          35
+        ],
+        "dbRps": 612.3442242925128,
+        "pendingPeak": 9407,
+        "consumerMedianMiB": 647.9
+      }
+    ],
+    "firstThirtyMinutes": {
+      "sampledSeconds": 1800.4625160694122,
+      "completedJournalRows": 1200158,
+      "dbRps": 666.583163652895
+    }
+  }
+]

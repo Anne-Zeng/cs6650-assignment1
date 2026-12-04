@@ -82,9 +82,10 @@ also specifically requests screenshots. Render the recorded CSV with
 matplotlib in a virtual environment. Raw `.dead` queues are recorded separately
 from the ten main resort queues.
 
-Queue-depth threshold is not the same as the configured queue limit: a capacity
-limit of100000 protects the broker while the measured operating target remains
-<1000. Set TTL longer than the entire test/recovery window. Monitor dead letters
+The grading-fix deployment retains legacy immutable queue arguments but installs a
+reject-publish policy of64 Ready messages per raw queue (640 across ten queues).
+Per-node sampling is soft admission control; the broker policy is the shared hard cap.
+Measure unacked/outbox and lag separately. Set TTL longer than the test/recovery window. Monitor dead letters
 and expirations; those do not count as successful processing. Consumer lag p95/p99
 and receivedAt−serverTimestamp use different timing boundaries. Synchronize EC2
 clocks and do not clamp negative cross-host timestamp differences into fake zero

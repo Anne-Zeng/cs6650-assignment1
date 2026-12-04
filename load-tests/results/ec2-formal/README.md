@@ -1,0 +1,13 @@
+# Assignment 3 submission evidence
+
+[Combined design and performance PDF](../../../output/pdf/assignment3-design-and-performance.pdf) · [Machine-readable EC2 measurements](measurements.json) · [Measured EC2 configuration](../../configs/oregon-formal.json)
+
+| Run | Source manifest | Recorded evidence |
+|---|---|---|
+| Baseline | [500,000 events](../../../results/a3-ec2/formal/baseline-20261204T022647.567002Z/baseline-20261204T022651.013136Z/run.json) | [Client screenshot](../../../results/a3-ec2/formal/baseline-20261204T022647.567002Z/client-metrics.png), [RabbitMQ](../../../results/a3-ec2/formal/baseline-20261204T022647.567002Z/baseline-rabbitmq.png) |
+| Stress | [1,000,000 events](../../../results/a3-ec2/formal/stress-20261204T023518.276012Z/stress-20261204T023521.704330Z/run.json) | [Client screenshot](../../../results/a3-ec2/formal/stress-20261204T023518.276012Z/client-metrics.png), [RabbitMQ](../../../results/a3-ec2/formal/stress-20261204T023518.276012Z/stress-rabbitmq.png) |
+| Endurance | [3,302,653 events](../../../results/a3-ec2/formal/endurance-20261204T024915.471497Z/endurance-20261204T024918.886404Z/run.json) | [Client log](../../../results/a3-ec2/formal/endurance-20261204T024915.471497Z/endurance-20261204T024918.886404Z/client.log), [complete Metrics JSON](../../../results/a3-ec2/formal/endurance-20261204T024915.471497Z/endurance-20261204T024918.886404Z/results/analytics-results.json), [client screenshot](../../../results/a3-ec2/formal/endurance-20261204T024915.471497Z/client-metrics.png), [RabbitMQ](../../../results/a3-ec2/formal/endurance-20261204T024915.471497Z/endurance-rabbitmq-early.png) |
+
+The source directories also retain the per-attempt CSVs, database-before and final leaderboard snapshots, monitoring time series and actual EC2 resource samples. The [local batch sweep](../../../results/a3-local/performance/baseline-and-tuning.json) and [local read probes](../../../results/a3-local/performance/query-probes.json) use a different environment. The [local two-ingest endurance reference](../../../results/a3-local/performance/balanced-endurance-reference.json) records its own denominator.
+
+From the repository root, run `python3 monitoring/build_a3_submission.py` with ReportLab installed. This reads the saved logs, verifies each client's logged JSON against its response file, reconciles committed event growth, and regenerates the PDF and measurements. The first 30-minute rate uses the samples nearest the first attempt and the 30-minute boundary. Quarter and five-minute rates use the same completed-journal counter. End-to-end rate uses total unique successes divided by sending plus drain and final leaderboard verification time.

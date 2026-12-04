@@ -28,3 +28,7 @@
 /data/
 /tmp/pdfs/
 /deployment/artifacts/
+
+# Local Assignment 3 credentials and database backups.
+/database/backups/
+!/deployment/.env.a3.example

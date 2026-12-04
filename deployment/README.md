@@ -109,6 +109,33 @@ for an entire load generator would bias all requests to one target.
 
 ## Backplane and correctness
 
+### Grading-fix rollout (2026-11-26)
+
+Quiesce ingest producers and drain the existing raw queues before lowering broker capacity.
+Do not delete queues or volumes. Copy `apply-backpressure-policy.py` with the EC2 role installer.
+On the broker host run:
+
+```bash
+python3 apply-backpressure-policy.py --container skitrak-rabbitmq --vhost /
+```
+
+The policy limits only `resort.1` through `resort.10` to 64 Ready messages each, uses
+reject-publish and takes precedence over a larger legacy queue-argument maximum. The helper
+refuses an unsafe nonempty migration; an already matching policy can be verified during a
+restart with retained backlog. Inspect effective policies if other higher-priority policies
+exist. Local `local-up.sh` installs/verifies this policy before starting application services.
+
+Deploy the rebuilt consumer and ingest images, with prefetch32 and soft watermarks32/16,
+then resume clients. Broker capacity is shared across all ingest instances, whereas each
+ingest's sampled gate/local reservations are only an early throttling mechanism. Default
+gate waiting is zero and stale/failed depth samples reject new work. No 201 is returned for
+an unconfirmed or rejected publish. Normal message retries retain their identity.
+
+This bound concerns Ready messages; prefetch, unacked deliveries, outbox and client waiting
+must be measured separately. Queue capacity alone does not establish the100ms lag target.
+Historical EC2 measurements describe the old code; rerun required cloud workloads after rollout.
+
+
 The common topology declares `skitrak.exchange` (topic), queues `resort.1`–`resort.10`,
 and `leaderboard.topic` (topic). Raw swipe keys are `resort.N`; leaderboard keys
 are `lb.N`. Each WebSocket node declares its own exclusive queue and binds only

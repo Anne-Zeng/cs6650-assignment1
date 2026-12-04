@@ -1,0 +1,10 @@
+{
+  "sourceRun": "load-tests/results/final/baseline-20261127T233312.840093Z",
+  "completedEvents": 500000,
+  "endToEndSeconds": 487.44992575,
+  "referenceRps": 1025.7463866276935,
+  "fraction": 0.8,
+  "targetAttemptRps": 820.5971093021549,
+  "durationSeconds": 1800,
+  "scope": "Sustained final-build 512-thread single-ingest baseline. Endurance uses the same shared broker, consumer and DB through two ingests."
+}

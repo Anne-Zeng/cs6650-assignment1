@@ -1,0 +1,18 @@
+{
+  "os": "macOS-26.5.2-arm64-arm-64bit",
+  "hostCpus": "8",
+  "hostMemoryBytes": "8589934592",
+  "docker": "28.0.4; CPUs=8; memoryBytes=4109803520",
+  "backendImages": {
+    "skitrak-a3-rabbitmq-1": "sha256:e1763bfb4a15f9646f9bad2fbae857f4499614577d1165450331189efdb6ea3b",
+    "skitrak-a3-postgres-1": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "skitrak-a3-consumer-1": "sha256:858be327e8b2891f0ca101f764b751d1662556ee2a443105fcf7f87a79f4b7e6",
+    "skitrak-a3-ingest1-1": "sha256:e3398563364a101c7f8f2200c32d7077e6452b2f2b1dd6cb41d88bc48f49987d",
+    "skitrak-a3-ingest2-1": "sha256:a3d5c31afc2fe348c0ba06181dabb84bd0dbc1edf2fa7be21bd9dcedb7e60c15"
+  },
+  "payloads": {
+    "client-v2/target/client-v2.jar": "947a1c058cabc19f6acef0a5fb27e5ef0eab862178e7511ad7fda5932e2b1422",
+    "consumer-v3/target/consumer-v3.jar": "0e84c1494758b65d66231e7e367a23b7dcc21f925b4019938b35f10d22cf7399",
+    "load-tests/configs/httpd-local.conf": "3069b1c79bbb04525b545895596b72fd5399d270dc5e31cde055b3121fc3f780"
+  }
+}

@@ -52,7 +52,9 @@ public final class SwipePublisher {
         if (!lease.channel().waitForConfirms(confirmTimeout)) throw new BrokerNackException();
         if (lease.returned() != null) { unroutable.increment(); throw new UnroutableException(); }
         confirmed.increment();
-      } catch (UnroutableException error) { throw error;
+      } catch (UnroutableException | BrokerNackException error) {
+        // Channel is still healthy: a nack (e.g. reject-publish at the queue cap) is a broker answer, not a fault.
+        throw error;
       } catch (IOException | TimeoutException | RuntimeException error) {
         lease.invalidate(); throw error;
       } catch (InterruptedException error) { lease.invalidate(); throw error; }
