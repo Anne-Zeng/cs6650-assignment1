@@ -86,7 +86,7 @@ saved separately under results/a2-grading-fixes; no new EC2 performance result i
 AI assistance was used for the PostgreSQL schema/query code, the independent
 consumer-v3 fork, reliable SQLite pending-write journal, batching, pool/breaker,
 HTTP query proxy, opt-in client analytics logging and local regression harnesses.
-No AWS deployment or cloud benchmark was performed for this implementation step.
+This initial implementation was tested locally. The subsequent formal baseline, stress and endurance tests ran on AWS EC2 in Oregon. [EC2 results](load-tests/results/ec2-formal/README.md)
 
 Accepted: (1) PostgreSQL with raw UUID dedupe plus query-specific summary tables,
 because the required exact time-window/grouping queries fit SQL; (2) durable local
